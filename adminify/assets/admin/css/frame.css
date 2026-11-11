@@ -17,6 +17,22 @@ html[frame-adminify-iframe=true] #wpfooter {
 }
 
 /**
+ * Body scroll-lock crashes Chrome inside an iframe.
+ *
+ * Gravity Forms locks the page behind its dialogs (template library on "New Form",
+ * "Add New") with inline `position: fixed; overflow-y: scroll` on <body>. In a
+ * framed document Chrome kills the whole tab ("Aw, Snap!") on that - while the
+ * library opens on `gf_new_form`, or when "Create Form" then navigates the frame.
+ * Top-level pages are unaffected. Either property alone can trigger it, depending
+ * on whether the page is taller than the frame, so neutralise both. Keep the
+ * body in flow; the dialog overlay still covers the page.
+ */
+html[frame-adminify-iframe=true] body[style*="position: fixed"] {
+  position: static !important;
+  overflow-y: visible !important;
+}
+
+/**
  * Pre-publish panel in the block editor - duplicate Publish button.
  *
  * Core anchors the panel below the admin bar - `top: 46px` below 782px where the

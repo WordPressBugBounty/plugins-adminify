@@ -262,6 +262,7 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         public static function pxlbsadminify_deactivation_hook() {
             delete_option( 'pxlbsadminify_activation_time' );
             delete_option( 'pxlbsadminify_customizer_flush_url' );
+            wp_clear_scheduled_hook( Pro_Upgrade::SYNC_HOOK );
         }
 
         /**

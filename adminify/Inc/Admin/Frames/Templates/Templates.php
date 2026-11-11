@@ -64,6 +64,7 @@ $pxlbsadminify_favicon = apply_filters('pxlbsadminify/frame/favicon', $pxlbsadmi
             + 'html[frame-adminify-iframe="true"][frame-adminify-app="true"] #adminmenumain,'
             + 'html[frame-adminify-iframe="true"][frame-adminify-app="true"] #wpadminbar,'
             + 'html[frame-adminify-iframe="true"] #frame-adminify-app { display: none !important; }'
+            + 'html[frame-adminify-iframe="true"] body[style*="position: fixed"] { position: static !important; overflow-y: visible !important; }'
             + 'html[frame-adminify-iframe="true"][frame-adminify-app="true"] #wpcontent,'
             + 'html[frame-adminify-iframe="true"][frame-adminify-app="true"] #wpfooter {'
             + 'display: block !important; margin-left: 0 !important; margin-right: 0 !important; }';
