@@ -1,4 +1,7 @@
 == Changelog ==
+= Adminify - 4.3.6 (11-12-2026) =
+* Improved: Verified compatibility with WordPress 7.2.
+
 = Adminify - 4.3.5 (11-11-2026) =
 * Fixed: Gravity Forms "New Form" and "Create Form" crashed the browser tab ("Aw, Snap!") in the Adminify UI.
 
