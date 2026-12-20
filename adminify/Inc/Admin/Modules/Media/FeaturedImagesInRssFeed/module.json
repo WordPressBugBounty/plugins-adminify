@@ -1,0 +1,14 @@
+{
+  "slug": "featured-images-in-rss-feed",
+  "name": "Featured Images in RSS Feed",
+  "description": "Add each post's featured image to the top of its RSS feed item.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\FeaturedImagesInRssFeed\\FeaturedImagesInRssFeed",
+  "legacy_path": [
+    "media_attachments",
+    "thumbnails_rss_feed"
+  ],
+  "links": {
+    "docs": "/adminify/media/featured-images-in-rss-feed"
+  }
+}

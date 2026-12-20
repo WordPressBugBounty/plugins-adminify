@@ -1,0 +1,9 @@
+{
+  "slug": "disable-random-redirect",
+  "name": "Disable Random Redirect",
+  "description": "Turn off WordPress 7.2's /random/ and ?random links, which send anyone to a random published post, including ones you never linked to.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\DisableRandomRedirect\\DisableRandomRedirect",
+  "pro": true,
+  "related": ["content/public-draft-preview", "seo/redirects"]
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "remove-gravatar-query-strings",
+  "name": "Remove Gravatar Query Strings",
+  "description": "Strip the query string from Gravatar image URLs.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\RemoveGravatarQueryStrings\\RemoveGravatarQueryStrings"
+}

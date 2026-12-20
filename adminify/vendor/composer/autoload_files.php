@@ -6,10 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    '5189c6d5b9c8517fbc453ec40c58452a' => $baseDir . '/Inc/utils.php',
-    '34c5fc9655255b8fa7a1e9632c06b1ae' => $baseDir . '/Inc/base-data.php',
-    'adeaa94eec06b40a42b2e2e061053214' => $baseDir . '/Inc/base-model.php',
-    '37870f01b7ccb21f1175477a3751244b' => $baseDir . '/Inc/functions.php',
-    'd587ea660013068298f2143dfe2fb265' => $baseDir . '/Inc/Admin/AdminSettings.php',
-    'ea0318e2e0e20d57e526c2b466e8a285' => $baseDir . '/Libs/adminify-framework/adminify-framework.php',
+    'a4a119a56e50fbb293281d9a48007e0e' => $vendorDir . '/symfony/polyfill-php80/bootstrap.php',
+    '0174385c3be07e86008907d06ee66531' => $vendorDir . '/sabberworm/php-css-parser/src/Rule/Rule.php',
+    '98aea6e41b9cb79b379b10f37ba1f0b7' => $vendorDir . '/sabberworm/php-css-parser/src/RuleSet/RuleContainer.php',
 );

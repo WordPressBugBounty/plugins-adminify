@@ -1,0 +1,8 @@
+{
+  "slug": "local-google-fonts",
+  "name": "Local Google Fonts",
+  "description": "Serve the Google Fonts your pages use from this site: faster pages, and no visitor data sent to Google.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\LocalGoogleFonts\\LocalGoogleFonts",
+  "pro": true
+}

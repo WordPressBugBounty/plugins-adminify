@@ -1,0 +1,16 @@
+{
+  "slug": "hide-screen-options-help-tab",
+  "name": "Hide Screen Options & Help Tab",
+  "description": "Hide the Screen Options and Help tabs at the top of wp-admin screens.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\HideScreenOptionsHelpTab\\HideScreenOptionsHelpTab",
+  "pro": true,
+  "legacy_path": [
+    "screen_help_tab",
+    "enable_for_screen"
+  ],
+  "links": {
+    "video": "https://www.youtube.com/watch?v=49Cd3dYzYHs&list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8&index=4",
+    "docs": "/adminify/admin/hide-screen-options-help-tab"
+  }
+}

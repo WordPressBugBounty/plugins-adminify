@@ -1,0 +1,7 @@
+{
+  "slug": "active-plugins-first",
+  "name": "Display Active Plugins First",
+  "description": "List active plugins at the top of the Plugins screen, inactive ones below them.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\ActivePluginsFirst\\ActivePluginsFirst"
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "indexnow",
+  "name": "IndexNow",
+  "description": "Tells search engines the moment a post is published, changed or removed, through IndexNow, and sends any addresses by hand, with a history of each send.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\Indexnow\\Indexnow",
+  "pro": true,
+  "page": "wp-adminify-indexnow"
+}

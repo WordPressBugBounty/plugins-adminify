@@ -1,0 +1,10 @@
+{
+  "slug": "page-taxonomies",
+  "name": "Categories & Tags for Pages",
+  "description": "Give pages the categories and tags posts already have, and let those archives list them.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\PageTaxonomies\\PageTaxonomies",
+  "pro": true,
+  "position": 8,
+  "related": ["content/post-type-switcher", "admin/admin-columns"]
+}

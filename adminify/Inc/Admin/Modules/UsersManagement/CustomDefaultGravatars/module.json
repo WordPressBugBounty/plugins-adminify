@@ -1,0 +1,14 @@
+{
+  "slug": "custom-default-gravatars",
+  "name": "Custom Default Gravatars",
+  "description": "Add your own images to the Default Avatar choices under Settings › Discussion.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\UsersManagement\\CustomDefaultGravatars\\CustomDefaultGravatars",
+  "legacy_path": [
+    "custom_gravatar",
+    "enable"
+  ],
+  "links": {
+    "docs": "/adminify/users-management/custom-default-gravatars"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "download-zip",
+  "name": "Download as ZIP",
+  "description": "Download a plugin, a theme or a handful of uploads as one archive, from the screen they are already on, no file manager and no SFTP.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Utilities\\DownloadZip\\DownloadZip",
+  "pro": true,
+  "related": ["utilities/backup", "media/media-cleanup", "utilities/rollback"]
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "comment-honeypot",
+  "name": "Comment Spam Honeypot",
+  "description": "Stop comment spam from bots with a hidden field and a short delay, no captcha for real visitors.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\CommentHoneypot\\CommentHoneypot",
+  "pro": true
+}

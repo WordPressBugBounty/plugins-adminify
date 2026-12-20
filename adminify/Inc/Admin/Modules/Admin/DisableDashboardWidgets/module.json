@@ -1,0 +1,10 @@
+{
+  "slug": "disable-dashboard-widgets",
+  "name": "Disable Dashboard Widgets",
+  "description": "Hide the Dashboard widgets you choose, At a Glance, Activity, Quick Draft, news and any a plugin adds.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\DisableDashboardWidgets\\DisableDashboardWidgets",
+  "links": {
+    "docs": "/adminify/admin/disable-dashboard-widgets"
+  }
+}

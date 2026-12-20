@@ -1,0 +1,252 @@
+@charset "UTF-8";
+/*
+ * Admin UI Builder, Default UI — menu modes and submenu styles.
+ * Body classes come from Concerns\DefaultUi::default_ui_body_class(); the
+ * Styles tab adds its own rules inline.
+ */
+/* Rounded: rounded items, with the hover and active colours on the item. */
+body.adminify-menu-rounded #adminmenu > li.menu-top > a.menu-top {
+  margin: 2px 8px;
+  border-radius: 8px;
+}
+
+body.adminify-menu-rounded #adminmenu li.menu-top:hover,
+body.adminify-menu-rounded #adminmenu li.opensub {
+  background-color: transparent;
+}
+
+body.adminify-menu-rounded #adminmenu li.menu-top:hover > a.menu-top,
+body.adminify-menu-rounded #adminmenu li.opensub > a.menu-top {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.adminify-menu-rounded #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu:after,
+body.adminify-menu-rounded #adminmenu li.current a.menu-top:after {
+  display: none;
+}
+
+body.adminify-menu-rounded #adminmenu .wp-has-current-submenu .wp-submenu {
+  /* WordPress fixes it at the menu's width; with the margins it would overflow. */
+  width: auto;
+  margin: 2px 8px 4px;
+  border-radius: 8px;
+}
+
+body.adminify-menu-rounded #adminmenu .wp-submenu a {
+  border-radius: 6px;
+}
+
+/*
+ * Accordion / Toggle: submenus open in place on click instead of flying out.
+ * Only on the full-width menu — folded and mobile keep WordPress's own.
+ */
+@media screen and (min-width: 783px) {
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu .wp-submenu,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu .wp-submenu {
+    display: none;
+    position: static;
+    top: auto;
+    left: auto;
+    width: auto;
+    min-width: 0;
+    margin: 0 !important;
+    border: 0;
+    box-shadow: none;
+  }
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu.adminify-open .wp-submenu,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu.adminify-open .wp-submenu {
+    display: block;
+  }
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu.adminify-closed .wp-submenu,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu.adminify-closed .wp-submenu {
+    display: none;
+  }
+  /* The flyout's pointer. */
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu:hover:after,
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within:after,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu:hover:after,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within:after {
+    display: none;
+  }
+  /* A caret that turns when the submenu is open. */
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu > a.menu-top .wp-menu-name:after,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu > a.menu-top .wp-menu-name:after {
+    content: "\f140";
+    float: right;
+    font: normal 16px/1 dashicons;
+    opacity: 0.6;
+    speak: never;
+  }
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-submenu.adminify-open > a.menu-top .wp-menu-name:after,
+  body.adminify-submenu-accordion:not(.folded) #adminmenu li.wp-has-current-submenu:not(.adminify-closed) > a.menu-top .wp-menu-name:after,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-submenu.adminify-open > a.menu-top .wp-menu-name:after,
+  body.adminify-submenu-toggle:not(.folded) #adminmenu li.wp-has-current-submenu:not(.adminify-closed) > a.menu-top .wp-menu-name:after {
+    content: "\f142";
+  }
+}
+/*
+ * The theme's colour preset on WordPress's own menu, toolbar and page
+ * (Concerns/DefaultUi.php adds body.adminify-preset and the variables).
+ * :where() keeps WordPress's own weight, so the Styles tab's colours, printed after, win.
+ */
+body.adminify-preset {
+  background: var(--pxlbsadminify-preset-background);
+}
+
+:where(body.adminify-preset) #adminmenuback,
+:where(body.adminify-preset) #adminmenuwrap,
+:where(body.adminify-preset) #adminmenu {
+  background: var(--pxlbsadminify-menu-bg);
+}
+
+:where(body.adminify-preset) #adminmenu a,
+:where(body.adminify-preset) #adminmenu div.wp-menu-image:before,
+:where(body.adminify-preset) #collapse-button {
+  color: var(--pxlbsadminify-menu-text-color);
+}
+
+:where(body.adminify-preset) #adminmenu li.menu-top:hover,
+:where(body.adminify-preset) #adminmenu li.opensub > a.menu-top,
+:where(body.adminify-preset) #adminmenu li > a.menu-top:focus {
+  background: var(--pxlbsadminify-menu-hover-bg);
+  color: var(--pxlbsadminify-menu-text-hover-color);
+}
+
+:where(body.adminify-preset) #adminmenu li.menu-top:hover div.wp-menu-image:before,
+:where(body.adminify-preset) #adminmenu li.opensub div.wp-menu-image:before,
+:where(body.adminify-preset) #collapse-button:hover {
+  color: var(--pxlbsadminify-menu-text-hover-color);
+}
+
+:where(body.adminify-preset) #adminmenu li.current a.menu-top,
+:where(body.adminify-preset) #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+:where(body.adminify-preset) #adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head,
+:where(body.adminify-preset) .folded #adminmenu li.current.menu-top {
+  background: var(--pxlbsadminify-menu-active-bg);
+  color: var(--pxlbsadminify-menu-active-color);
+}
+
+:where(body.adminify-preset) #adminmenu li.current div.wp-menu-image:before,
+:where(body.adminify-preset) #adminmenu .wp-has-current-submenu div.wp-menu-image:before {
+  color: var(--pxlbsadminify-menu-active-color);
+}
+
+/* The notch beside the item in use points at the page. */
+:where(body.adminify-preset) #adminmenu li.current a.menu-top:after,
+:where(body.adminify-preset) #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu:after {
+  border-right-color: var(--pxlbsadminify-preset-background);
+}
+
+:where(body.adminify-preset) #adminmenu .wp-submenu,
+:where(body.adminify-preset) #adminmenu .wp-has-current-submenu .wp-submenu,
+:where(body.adminify-preset) #adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+:where(body.adminify-preset) #adminmenu a.wp-has-current-submenu:focus + .wp-submenu {
+  background: var(--pxlbsadminify-submenu-wrapper-bg);
+}
+
+:where(body.adminify-preset) #adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover:after,
+:where(body.adminify-preset) #adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within:after {
+  border-right-color: var(--pxlbsadminify-submenu-wrapper-bg);
+}
+
+:where(body.adminify-preset) #adminmenu .wp-submenu a {
+  color: var(--pxlbsadminify-submenu-text-color);
+}
+
+:where(body.adminify-preset) #adminmenu .wp-submenu a:hover,
+:where(body.adminify-preset) #adminmenu .wp-submenu a:focus {
+  background: var(--pxlbsadminify-submenu-hover-bg);
+  color: var(--pxlbsadminify-submenu-text-hover-color);
+}
+
+:where(body.adminify-preset) #adminmenu .wp-submenu li.current a,
+:where(body.adminify-preset) #adminmenu .wp-submenu li.current a:hover {
+  background: var(--pxlbsadminify-submenu-active-bg);
+  color: var(--pxlbsadminify-submenu-active-color);
+}
+
+:where(body.adminify-preset) #adminmenu .awaiting-mod,
+:where(body.adminify-preset) #adminmenu .update-plugins,
+:where(body.adminify-preset) #adminmenu .menu-counter {
+  background: var(--pxlbsadminify-notif-bg-color);
+  color: var(--pxlbsadminify-notif-color);
+}
+
+/* The toolbar, in the menu's colours. */
+:where(body.adminify-preset) #wpadminbar {
+  background: var(--pxlbsadminify-menu-bg);
+}
+
+:where(body.adminify-preset) #wpadminbar .ab-item,
+:where(body.adminify-preset) #wpadminbar a.ab-item,
+:where(body.adminify-preset) #wpadminbar > #wp-toolbar span.ab-label,
+:where(body.adminify-preset) #wpadminbar > #wp-toolbar span.noticon,
+:where(body.adminify-preset) #wpadminbar .ab-icon,
+:where(body.adminify-preset) #wpadminbar .ab-icon:before,
+:where(body.adminify-preset) #wpadminbar .ab-item:before,
+:where(body.adminify-preset) #wpadminbar .ab-item:after {
+  color: var(--pxlbsadminify-menu-text-color);
+}
+
+:where(body.adminify-preset) #wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+:where(body.adminify-preset) #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+:where(body.adminify-preset) #wpadminbar .ab-top-menu > li.hover > .ab-item {
+  background: var(--pxlbsadminify-menu-hover-bg);
+  color: var(--pxlbsadminify-menu-text-hover-color);
+}
+
+:where(body.adminify-preset) #wpadminbar .menupop .ab-sub-wrapper,
+:where(body.adminify-preset) #wpadminbar .shortlink-input {
+  background: var(--pxlbsadminify-submenu-wrapper-bg);
+}
+
+:where(body.adminify-preset) #wpadminbar .quicklinks .menupop ul li a,
+:where(body.adminify-preset) #wpadminbar .quicklinks .menupop ul li .ab-item {
+  color: var(--pxlbsadminify-submenu-text-color);
+}
+
+:where(body.adminify-preset) #wpadminbar .quicklinks .menupop ul li a:hover,
+:where(body.adminify-preset) #wpadminbar .quicklinks .menupop ul li a:focus {
+  color: var(--pxlbsadminify-submenu-text-hover-color);
+}
+
+:where(body.adminify-preset) #wpadminbar .ab-top-menu .menupop .ab-sub-wrapper .ab-item:hover,
+:where(body.adminify-preset) #wpadminbar .ab-top-menu > li:hover > .ab-item .ab-icon:before,
+:where(body.adminify-preset) #wpadminbar .ab-top-menu > li.hover > .ab-item .ab-icon:before {
+  color: var(--pxlbsadminify-menu-text-hover-color);
+}
+
+/* The theme's admin bar height and gap (Runtime\AdminBar); the phone bar keeps WordPress's 46px. */
+@media screen and (min-width: 783px) {
+  html.wp-toolbar:has(body.pxlbsadminify-bar-height) {
+    padding-top: var(--pxlbsadminify-bar-height);
+  }
+  body.pxlbsadminify-bar-height #wpadminbar {
+    height: var(--pxlbsadminify-bar-height);
+  }
+  /* Padded, not flexed: flex drops the space in "Howdy, admin". Items keep their 32px line:
+     taller bars pad it, shorter ones pull it up and clip what overhangs. */
+  body.pxlbsadminify-bar-height #wpadminbar .quicklinks > ul > li > .ab-item,
+  body.pxlbsadminify-bar-height #wpadminbar .quicklinks > ul > li > .ab-empty-item {
+    padding-top: max(0px, (var(--pxlbsadminify-bar-height) - 32px) / 2);
+    padding-bottom: max(0px, (var(--pxlbsadminify-bar-height) - 32px) / 2);
+    margin-top: min(0px, (var(--pxlbsadminify-bar-height) - 32px) / 2);
+    clip-path: inset(max(0px, (32px - var(--pxlbsadminify-bar-height)) / 2) 0);
+  }
+  body.pxlbsadminify-bar-gap #wpadminbar .quicklinks > ul > li + li {
+    margin-left: var(--pxlbsadminify-bar-gap);
+  }
+  /* Floated right, so the gap goes on the other side. */
+  body.pxlbsadminify-bar-gap #wpadminbar .quicklinks > .ab-top-secondary > li + li {
+    margin-left: 0;
+    margin-right: var(--pxlbsadminify-bar-gap);
+  }
+  /* Admin Bar Editor's bottom position offsets the page for a 32px bar; with a height, the bar's own. */
+  html.wp-toolbar:has(body.pxlbsadminify-bar-bottom.pxlbsadminify-bar-height) {
+    padding-top: 0;
+  }
+  body.jlt-admin-bar.pxlbsadminify-bar-bottom.pxlbsadminify-bar-height {
+    margin-top: 0;
+    padding-bottom: var(--pxlbsadminify-bar-height);
+  }
+}

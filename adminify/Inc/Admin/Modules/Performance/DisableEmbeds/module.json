@@ -1,0 +1,11 @@
+{
+  "slug": "disable-embeds",
+  "name": "Disable Embeds",
+  "description": "Turn off oEmbed: no embed discovery, embed endpoint, embed script or /embed/ URLs.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\DisableEmbeds\\DisableEmbeds",
+  "pro": true,
+  "legacy_path": [
+    "disable_embeds"
+  ]
+}

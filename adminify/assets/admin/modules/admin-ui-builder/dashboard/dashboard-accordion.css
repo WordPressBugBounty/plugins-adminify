@@ -1,0 +1,156 @@
+/*
+ * The Accordion layout, on the Dashboard (Runtime\Dashboard enqueues it) and on the builder's
+ * canvas (Containers.tsx imports it). Its Styles arrive as --pxlbsadminify-acc-* variables (Layout::accordion_vars(),
+ * edit.ts accordionVars()); unset, each style's defaults below stand.
+ */
+.pxlbsadminify-widget--accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  gap: var(--pxlbsadminify-acc-gap, 8px);
+}
+
+.pxlbsadminify-accordion__item {
+  margin: 0;
+  border-style: solid;
+  border-style: var(--pxlbsadminify-acc-border-style, solid);
+  border-width: 1px;
+  border-width: var(--pxlbsadminify-acc-border-width, 1px);
+  border-color: #dedee7;
+  border-color: var(--pxlbsadminify-acc-border-color, #dedee7);
+  border-radius: 10px;
+  border-radius: var(--pxlbsadminify-acc-radius, 10px);
+  background: #fff;
+}
+
+.pxlbsadminify-accordion__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  padding: var(--pxlbsadminify-acc-padding, 12px 16px);
+  background: none;
+  background: var(--pxlbsadminify-acc-bg, none);
+  color: #1d2327;
+  color: var(--pxlbsadminify-acc-color, #1d2327);
+  font-size: 14px;
+  font-size: var(--pxlbsadminify-acc-font-size, 14px);
+  font-weight: 600;
+  font-weight: var(--pxlbsadminify-acc-font-weight, 600);
+  border-radius: inherit;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+.pxlbsadminify-accordion__header::-webkit-details-marker {
+  display: none;
+}
+
+.pxlbsadminify-accordion__item[open] > .pxlbsadminify-accordion__header {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  background: none;
+  background: var(--pxlbsadminify-acc-active-bg, var(--pxlbsadminify-acc-bg, none));
+  color: #1d2327;
+  color: var(--pxlbsadminify-acc-active-color, var(--pxlbsadminify-acc-color, #1d2327));
+}
+
+.pxlbsadminify-accordion__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pxlbsadminify-accordion__panel {
+  padding: 4px 16px 16px;
+  border-bottom-right-radius: inherit;
+  border-bottom-left-radius: inherit;
+  background: none;
+  background: var(--pxlbsadminify-acc-panel-bg, none);
+}
+
+/* Joined: one box, the items divided by its border. */
+.pxlbsadminify-widget--accordion[data-style=joined] {
+  gap: 0;
+}
+
+.pxlbsadminify-widget--accordion[data-style=joined] .pxlbsadminify-accordion__item {
+  border-radius: 0;
+}
+
+.pxlbsadminify-widget--accordion[data-style=joined] .pxlbsadminify-accordion__item + .pxlbsadminify-accordion__item {
+  border-top-width: 0;
+}
+
+.pxlbsadminify-widget--accordion[data-style=joined] .pxlbsadminify-accordion__item:first-child {
+  border-top-left-radius: 10px;
+  border-top-left-radius: var(--pxlbsadminify-acc-radius, 10px);
+  border-top-right-radius: 10px;
+  border-top-right-radius: var(--pxlbsadminify-acc-radius, 10px);
+}
+
+.pxlbsadminify-widget--accordion[data-style=joined] .pxlbsadminify-accordion__item:last-child {
+  border-bottom-right-radius: 10px;
+  border-bottom-right-radius: var(--pxlbsadminify-acc-radius, 10px);
+  border-bottom-left-radius: 10px;
+  border-bottom-left-radius: var(--pxlbsadminify-acc-radius, 10px);
+}
+
+/* The icon: a chevron that turns, or a plus whose upright bar goes when open. */
+.pxlbsadminify-accordion__icon {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.pxlbsadminify-widget--accordion[data-icon=none] .pxlbsadminify-accordion__icon {
+  display: none;
+}
+
+.pxlbsadminify-widget--accordion[data-icon-position=start] .pxlbsadminify-accordion__header {
+  flex-direction: row-reverse;
+}
+
+.pxlbsadminify-widget--accordion[data-icon=chevron] .pxlbsadminify-accordion__icon::before {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+  content: "";
+}
+
+.pxlbsadminify-widget--accordion[data-icon=chevron] [open] > summary .pxlbsadminify-accordion__icon::before {
+  top: 4px;
+  transform: rotate(-135deg);
+}
+
+.pxlbsadminify-widget--accordion[data-icon=plus] .pxlbsadminify-accordion__icon::before,
+.pxlbsadminify-widget--accordion[data-icon=plus] .pxlbsadminify-accordion__icon::after {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.15s;
+  content: "";
+}
+
+.pxlbsadminify-widget--accordion[data-icon=plus] .pxlbsadminify-accordion__icon::after {
+  transform: rotate(90deg);
+}
+
+.pxlbsadminify-widget--accordion[data-icon=plus] [open] > summary .pxlbsadminify-accordion__icon::after {
+  transform: rotate(0deg);
+}

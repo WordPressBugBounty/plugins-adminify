@@ -1,0 +1,7 @@
+{
+  "slug": "disable-emojis",
+  "name": "Disable Emojis",
+  "description": "Stop loading WordPress's emoji script and styles on the front end, in wp-admin and in the editor.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\DisableEmojis\\DisableEmojis"
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "rollback",
+  "name": "Plugin & Theme Rollback",
+  "description": "Put a plugin or theme from WordPress.org back to an earlier version, as a row action, when an update goes wrong.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Utilities\\Rollback\\Rollback"
+}

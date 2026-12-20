@@ -1,0 +1,15 @@
+{
+  "slug": "heartbeat-control",
+  "name": "Heartbeat Control",
+  "description": "Slow down or switch off the WordPress Heartbeat on the dashboard, post editor and front end.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\HeartbeatControl\\HeartbeatControl",
+  "pro": true,
+  "legacy_path": [
+    "heartbeat_api",
+    "enabled"
+  ],
+  "links": {
+    "docs": "/adminify/performance/heartbeat-control"
+  }
+}

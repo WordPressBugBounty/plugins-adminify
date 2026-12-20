@@ -1,0 +1,9 @@
+{
+  "slug": "registration-date-column",
+  "name": "Registration Date Column",
+  "description": "Show when each user signed up, as a sortable column on the Users screen.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\UsersManagement\\RegistrationDateColumn\\RegistrationDateColumn",
+  "pro": true,
+  "page_url": "users.php"
+}

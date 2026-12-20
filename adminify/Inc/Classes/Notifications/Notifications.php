@@ -1,9 +1,16 @@
 <?php
+/**
+ * Loads the notifications and handles their actions.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications
+ * @since 3.2.0
+ */
 
 namespace PXLBSAdminify\Inc\Classes\Notifications;
 
 use PXLBSAdminify\Inc\Classes\Notifications\Base\Date;
-use PXLBSAdminify\Inc\Classes\Helper;
+use PXLBSAdminify\Inc\Classes\Pro_Upgrade;
+use PXLBSAdminify\Inc\Helpers\Utils;
 
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,9 +38,9 @@ class Notifications {
 	public function __construct() {
 		$this->manager = new Manager();
 
-		$this->slug = Helper::slug_cleanup();
+		$this->slug = Utils::slug_cleanup();
 
-		add_action('admin_print_scripts', array($this, 'init_notifications'), 99999999);
+		add_action( 'admin_print_scripts', array( $this, 'init_notifications' ), 99999999 );
 
 		add_action( 'pxlbsadminify_display_notice', array( $this, 'display_notice' ), 10, 2 );
 		add_action( 'pxlbsadminify_display_popup', array( $this, 'display_popup' ), 10, 2 );
@@ -44,14 +51,14 @@ class Notifications {
 	/**
 	 * Notification Action
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function pxlbsadminify_notification_action() {
 		check_ajax_referer( 'pxlbsadminify_notification_nonce' );
 
 		// Security check - only administrators can manage notifications
-		if (!current_user_can('manage_options')) {
-			wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'adminify')));
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'adminify' ) ) );
 		}
 
 		$action_type       = ! empty( $_REQUEST['action_type'] ) ? sanitize_key( $_REQUEST['action_type'] ) : '';
@@ -74,7 +81,7 @@ class Notifications {
 				}
 				$notification->fire( $trigger_time, $notification_type )->save();
 			} else {
-				$count++;
+				++$count;
 				$notification->maybe_delay( $this->date_increment( $trigger_time, $this->conflict_days * $count ) )->save();
 			}
 		}
@@ -88,7 +95,7 @@ class Notifications {
 	 *
 	 * @param [type] $type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function setup_notifications_by_type( $type ) {
 		// $trigger_time should be today .
@@ -121,19 +128,18 @@ class Notifications {
 	/**
 	 * Notification initialization
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
-	public function init_notifications()
-	{
-		add_action('admin_notices', array($this, 'setup_notifications'));
-		add_action('network_admin_notices', array($this, 'setup_notifications'));
+	public function init_notifications() {
+		add_action( 'admin_notices', array( $this, 'setup_notifications' ) );
+		add_action( 'network_admin_notices', array( $this, 'setup_notifications' ) );
 	}
 
 
 	/**
 	 * Notification setup
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function setup_notifications() {
 		$this->setup_notifications_by_type( 'notice' );
@@ -149,7 +155,7 @@ class Notifications {
 	 * @param [type] $trigger_time .
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function display_notice( $notice, $trigger_time ) {
 		$notice->notice_header();
@@ -166,37 +172,46 @@ class Notifications {
 	 * @param [type] $trigger_time .
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function display_popup( $popup, $trigger_time ) {
+		// Only those who can dismiss it, and who get its assets.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return '';
+		}
+
 		// Premium users only see a campaign flagged "Show For Premium".
 		if ( jltwp_adminify()->can_use_premium_code() && ! wp_validate_boolean( $popup->get_content( 'show_for_premium' ) ) ) {
 			return '';
 		}
 
+		// Classic settings screen or the dashboard. The v5 panel is kept clear of
+		// promos and notices.
 		$screen = get_current_screen();
-		if( !in_array($screen->id, ['toplevel_page_wp-adminify-settings', 'dashboard']) ) return; 
-		
+		if ( ! $screen || ( 'dashboard' !== $screen->id && false === strpos( $screen->id, 'wp-adminify-settings-old' ) ) ) {
+			return;
+		}
+
 		$image_url = $popup->get_content( 'image_url' );
 
 		?>
 
-		<div class="wp-adminify-popup" id="wp-adminify-popup" data-plugin="<?php echo esc_attr( $this->slug ); ?>" tabindex="1">
+		<div class="pxlbsadminify-popup" id="pxlbsadminify-popup" data-plugin="<?php echo esc_attr( $this->slug ); ?>" tabindex="1">
 
-			<div class="wp-adminify-popup-overlay"></div>
+			<div class="pxlbsadminify-popup-overlay"></div>
 
-			<div class="wp-adminify-popup-modal" style="background-image: url('<?php echo esc_url( $image_url ); ?>'); --wp-adminify-popup-color: <?php echo esc_attr( $popup->get_content( 'btn_color' ) ); ?>;">
+			<div class="pxlbsadminify-popup-modal" style="background-image: url('<?php echo esc_url( $image_url ); ?>'); --pxlbsadminify-popup-color: <?php echo esc_attr( $popup->get_content( 'btn_color' ) ); ?>;">
 
 				<!-- close  -->
-				<div class="wp-adminify-popup-modal-close popup-dismiss">×</div>
+				<div class="pxlbsadminify-popup-modal-close popup-dismiss">×</div>
 
 				<!-- content section  -->
-				<div class="wp-adminify-popup-modal-footer">
+				<div class="pxlbsadminify-popup-modal-footer">
 
 					<!-- countdown  -->
-					<div class="wp-adminify-popup-countdown" style="display: none;">
-						<span class="wp-adminify-popup-countdown-text"><?php echo esc_html__( 'Deal Ends In', 'adminify' ); ?></span>
-						<div class="wp-adminify-popup-countdown-time">
+					<div class="pxlbsadminify-popup-countdown" data-seconds="<?php echo esc_attr( Pro_Upgrade::seconds_left( $popup->get_content( 'end_date' ) ) ); ?>" style="display: none;">
+						<span class="pxlbsadminify-popup-countdown-text"><?php echo esc_html__( 'Deal Ends In', 'adminify' ); ?></span>
+						<div class="pxlbsadminify-popup-countdown-time">
 							<div>
 								<span data-counter="days">00</span>
 								<span><?php echo esc_html__( 'Days', 'adminify' ); ?></span>
@@ -220,12 +235,12 @@ class Notifications {
 					</div>
 
 					<!-- button  -->
-					<a class="wp-adminify-popup-button" style="color: #fff !important" target="_blank" href="<?php echo esc_url($popup->get_content('button_url')); ?>">
+					<a class="pxlbsadminify-popup-button" style="color: #fff !important" target="_blank" href="<?php echo esc_url( $popup->get_content( 'button_url' ) ); ?>">
 						<?php
-						if (jltwp_adminify()->can_use_premium_code()) {
-							echo esc_html__('Upgrade Now', 'adminify');
+						if ( jltwp_adminify()->can_use_premium_code() ) {
+							echo esc_html__( 'Upgrade Now', 'adminify' );
 						} else {
-							echo esc_html($popup->get_content('button_text'));
+							echo esc_html( $popup->get_content( 'button_text' ) );
 						}
 						?>
 					</a>
@@ -238,7 +253,7 @@ class Notifications {
 
 				evt.preventDefault();
 
-				$this.closest('.wp-adminify-popup').fadeOut(200);
+				$this.closest('.pxlbsadminify-popup').fadeOut(200);
 
 				jQuery.post('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', {
 					action: 'pxlbsadminify_notification_action',
@@ -250,12 +265,12 @@ class Notifications {
 			}
 
 			// Notice Dismiss
-			jQuery('body').on('click', '.wp-adminify-popup .popup-dismiss', function(evt) {
+			jQuery('body').on('click', '.pxlbsadminify-popup .popup-dismiss', function(evt) {
 				pxlbsadminify_popup_action(evt, jQuery(this), 'dismiss');
 			});
 
 			// Notice Disable
-			jQuery('body').on('click', '.wp-adminify-popup .popup-disable', function(evt) {
+			jQuery('body').on('click', '.pxlbsadminify-popup .popup-disable', function(evt) {
 				pxlbsadminify_popup_action(evt, jQuery(this), 'disable');
 			});
 		</script>

@@ -1,4 +1,10 @@
 <?php
+/**
+ * Base for models built from data.
+ *
+ * @package PXLBSAdminify\Inc
+ * @since 1.0.1
+ */
 
 namespace PXLBSAdminify\Inc;
 
@@ -6,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Base for models built from data.
+ */
 abstract class Base_Model extends Base_Data {
 
 	protected function init( $data ) {

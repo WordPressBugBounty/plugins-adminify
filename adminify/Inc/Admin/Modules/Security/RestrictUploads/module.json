@@ -1,0 +1,8 @@
+{
+  "slug": "restrict-uploads",
+  "name": "Restrict Upload Types",
+  "description": "Allow only the file types you choose in the media library, images, PDFs, office files, and refuse every other upload.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\RestrictUploads\\RestrictUploads",
+  "pro": true
+}

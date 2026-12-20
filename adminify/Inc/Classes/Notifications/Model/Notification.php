@@ -1,4 +1,11 @@
 <?php
+/**
+ * Base for notifications: intervals, state and dismissal.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications\Model
+ * @since 3.2.0
+ */
+
 namespace PXLBSAdminify\Inc\Classes\Notifications\Model;
 
 use PXLBSAdminify\Inc\Classes\Notifications\Base\Date;
@@ -29,7 +36,7 @@ abstract class Notification {
 	/**
 	 * Construct method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function __construct() {
 		$this->init();
@@ -38,7 +45,7 @@ abstract class Notification {
 	/**
 	 * Init method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function init() {
 		$data = $this->get();
@@ -67,7 +74,7 @@ abstract class Notification {
 	/**
 	 * build method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function build() {
 		foreach ( $this->get_intervals() as $index => $day ) {
@@ -94,7 +101,7 @@ abstract class Notification {
 	 * @param [type] $trigger_time .
 	 * @param [type] $notification_type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function fire( $trigger_time, $notification_type ) {
 		update_option( "pxlbsadminify_{$notification_type}_last_interact", $trigger_time );
@@ -103,7 +110,7 @@ abstract class Notification {
 		$this->intervals[ $this->current_interval ]['fired'] = true;
 
 		// Set the next interval as Current Interval .
-		$this->current_interval++;
+		++$this->current_interval;
 
 		// Return if notification is inactive .
 		if ( ! $this->is_active ) {
@@ -126,7 +133,7 @@ abstract class Notification {
 	 *
 	 * @param [type] $trigger_time .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function maybe_delay( $trigger_time ) {
 		$diff = abs( $this->date_diff( $this->next_exec_time, $trigger_time ) );
@@ -148,7 +155,7 @@ abstract class Notification {
 	/**
 	 * Save method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function save() {
 		update_option(
@@ -164,7 +171,7 @@ abstract class Notification {
 	/**
 	 * Get method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function get() {
 		return get_option( $this->get_key() );
@@ -173,7 +180,7 @@ abstract class Notification {
 	/**
 	 * Delete method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function delete() {
 		delete_option( $this->get_key() );
@@ -182,7 +189,7 @@ abstract class Notification {
 	/**
 	 * Get ID
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function get_id() {
 		$calss_name = ( new ReflectionClass( $this ) )->getShortName();
@@ -193,7 +200,7 @@ abstract class Notification {
 	/**
 	 * Get intervals method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function get_intervals() {
 		$interval = (array) $this->intervals();
@@ -205,14 +212,14 @@ abstract class Notification {
 	/**
 	 * Get key method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	abstract public function get_key();
 
 	/**
 	 * Get intervals method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	abstract public function intervals();
 }

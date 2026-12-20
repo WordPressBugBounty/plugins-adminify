@@ -1,0 +1,13 @@
+{
+  "slug": "disable-feed-links",
+  "name": "Disable Feed Links",
+  "description": "Turn off RSS, Atom and RDF feeds and redirect feed URLs to the home page.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\DisableFeedLinks\\DisableFeedLinks",
+  "legacy_path": [
+    "security_feed"
+  ],
+  "links": {
+    "docs": "/adminify/content/disable-feed-links"
+  }
+}

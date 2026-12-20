@@ -1,0 +1,4 @@
+import{t as e}from"./FieldHead-MEXyvbEL.js";import{t}from"./i18n-BsTxT5Ii.js";import{i as n}from"./button-I57SgONi.js";import{t as r}from"./vendor-react-Bss6qGM2.js";var i=r(),a={extra_urls:[]};function o({value:r,onChange:o}){let s={...a,...r},c=Array.isArray(s.extra_urls)?s.extra_urls:[];return(0,i.jsx)(`div`,{className:`flex flex-col gap-4`,children:(0,i.jsxs)(`div`,{className:`flex flex-col gap-1.5`,children:[(0,i.jsx)(e,{title:t(`Additional Self-Ping URLs`,`adminify`),hint:t(`Pings to links starting with any of these are dropped too. One URL per line.`,`adminify`)}),(0,i.jsx)(n,{"aria-label":t(`Additional Self-Ping URLs`,`adminify`),value:c.join(`
+`),onChange:e=>o({...r,extra_urls:e.target.value.split(`
+`)}),rows:5,placeholder:`https://staging.example.com
+https://example.net`})]})})}var s={defaults:a,Panel:o};export{s as default};

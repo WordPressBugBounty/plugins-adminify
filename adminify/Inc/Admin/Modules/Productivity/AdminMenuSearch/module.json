@@ -1,0 +1,15 @@
+{
+  "slug": "admin-menu-search",
+  "name": "Admin Menu Search",
+  "description": "Add a search box to the top of the admin menu to find any menu or submenu item by name.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Productivity\\AdminMenuSearch\\AdminMenuSearch",
+  "pro": true,
+  "legacy_path": [
+    "menu_layout_settings",
+    "menu_search"
+  ],
+  "links": {
+    "docs": "/adminify/productivity/admin-menu-search"
+  }
+}

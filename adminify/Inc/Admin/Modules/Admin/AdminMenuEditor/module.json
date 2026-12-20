@@ -1,0 +1,11 @@
+{
+  "slug": "admin-menu-editor",
+  "name": "Admin Menu Editor",
+  "description": "Reorder, rename, re-icon and hide wp-admin menu items.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminMenuEditor\\AdminMenuEditor",
+  "links": {
+    "docs": "/adminify/admin/admin-menu-editor"
+  },
+  "position": 2
+}

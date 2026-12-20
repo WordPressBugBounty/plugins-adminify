@@ -1,0 +1,97 @@
+"use strict";
+(() => {
+  // dev/admin/modules/post-types-order/post-types-order.js
+  (function($) {
+    $(".wp-list-table").wrap('<div class="adminify-table-responsive-wrapper"></div>');
+    var titleWidth = $(".wp-list-table td.title").first().width();
+    $(".wp-list-table td.title, .wp-list-table th#title").css("width", titleWidth + "px");
+    $("#adminify-pto-media #sortable").sortable({
+      tolerance: "pointer",
+      cursor: "pointer",
+      items: "li",
+      axis: "y",
+      revert: true,
+      placeholder: "placeholder",
+      nested: "ul",
+      update: function(e, ui) {
+        $.post(
+          ajaxurl,
+          {
+            action: "pxlbsadminify_update_post_types_order",
+            order: $("#adminify-pto-media #sortable").sortable("serialize"),
+            security: PXLBSADMINIFY_PTO.nonce
+          },
+          function() {
+            $("#adminify-ajax-response").html(
+              '<div class="message updated"><p>Media Order Updated</p></div>'
+            );
+            $("#adminify-ajax-response div").delay(2e3).hide("slow");
+          }
+        );
+      }
+    });
+    $("#sortable").disableSelection();
+    $("table.posts #the-list, table.pages #the-list, table.media #the-list").sortable({
+      items: "tr",
+      axis: "y",
+      containment: "parent",
+      forceHelperSize: true,
+      forcePlaceholderSize: true,
+      revert: true,
+      tolerance: "pointer",
+      distance: 1,
+      helper: adminifyPTOHelper,
+      placeholder: "ui-sortable-placeholder",
+      update: function(e, ui) {
+        $.post(ajaxurl, {
+          action: "pxlbsadminify_update_post_types_order",
+          order: $("#the-list").sortable("serialize"),
+          security: PXLBSADMINIFY_PTO.nonce
+        });
+      }
+    });
+    $("#the-list").disableSelection();
+    var site_table_tr = $("table.sites #the-list tr");
+    site_table_tr.each(function() {
+      var ret = null;
+      var url = $(this).find("td.blogname a").attr("href");
+      parameters = url.split("?");
+      if (parameters.length > 1) {
+        var params = parameters[1].split("&");
+        var paramsArray = [];
+        for (var i = 0; i < params.length; i++) {
+          var neet = params[i].split("=");
+          paramsArray.push(neet[0]);
+          paramsArray[neet[0]] = neet[1];
+        }
+        ret = paramsArray["id"];
+      }
+      $(this).attr("id", "site-" + ret);
+    });
+    $("table.sites #the-list").sortable({
+      items: "tr",
+      axis: "y",
+      containment: "parent",
+      forceHelperSize: true,
+      forcePlaceholderSize: true,
+      revert: true,
+      tolerance: "pointer",
+      distance: 1,
+      helper: adminifyPTOHelper,
+      placeholder: "ui-sortable-placeholder",
+      update: function(e, ui) {
+        $.post(ajaxurl, {
+          action: "pxlbsadminify_update_post_types_order_sites",
+          order: $("#the-list").sortable("serialize"),
+          security: PXLBSADMINIFY_PTO.nonce
+        });
+      }
+    });
+    var adminifyPTOHelper = function(e, ui) {
+      ui.children().children().each(function() {
+        $(this).width($(this).width());
+      });
+      return ui;
+    };
+  })(jQuery);
+})();

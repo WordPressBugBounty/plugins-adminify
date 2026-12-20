@@ -1,0 +1,9 @@
+{
+  "slug": "own-content-only",
+  "name": "Own Content Only",
+  "description": "Chosen roles see only what they wrote: their posts on the list screens, their uploads in the library, and everybody else's refused rather than merely hidden.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\OwnContentOnly\\OwnContentOnly",
+  "pro": true,
+  "related": ["content/frontend-views", "users_management/disable-account", "admin/admin-columns"]
+}

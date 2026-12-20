@@ -1,0 +1,7 @@
+{
+  "slug": "hide-plugins",
+  "name": "Hide Plugins",
+  "description": "Keep chosen plugins off the Plugins screen for everybody but the accounts you name.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\HidePlugins\\HidePlugins"
+}

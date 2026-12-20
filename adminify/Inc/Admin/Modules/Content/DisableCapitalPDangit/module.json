@@ -1,0 +1,7 @@
+{
+  "slug": "disable-capital-p-dangit",
+  "name": "Disable Capital \"P\" Dangit",
+  "description": "Stop WordPress changing \"Wordpress\" to \"WordPress\" in titles, content, comments and widgets.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\DisableCapitalPDangit\\DisableCapitalPDangit"
+}

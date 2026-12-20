@@ -1,0 +1,8 @@
+{
+  "slug": "svg-upload",
+  "name": "SVG Upload",
+  "description": "Upload SVG files to the Media Library, cleaned of scripts before they are saved, for the roles you choose.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\SvgUpload\\SvgUpload",
+  "pro": true
+}

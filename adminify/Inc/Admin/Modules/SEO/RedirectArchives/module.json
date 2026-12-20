@@ -1,0 +1,10 @@
+{
+  "slug": "redirect-archives",
+  "name": "Redirect Archives",
+  "description": "Send date, author, tag, category, post format archives and search results to the homepage.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\RedirectArchives\\RedirectArchives",
+  "links": {
+    "docs": "/adminify/seo/redirect-archives"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "auto-featured-image",
+  "name": "Automatic Featured Image",
+  "description": "A post with no featured image takes the first picture in its content as it is saved, and anything still without one falls back to an image you choose.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\AutoFeaturedImage\\AutoFeaturedImage",
+  "pro": true,
+  "related": ["media/thumbnails", "media/image-optimizer", "seo/social-share-image"]
+}

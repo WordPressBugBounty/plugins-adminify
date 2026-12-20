@@ -1,9 +1,16 @@
 <?php
 
+/**
+ * Upgrade to Pro campaigns on the dashboard.
+ *
+ * @package PXLBSAdminify\Inc\Classes
+ * @since 3.2.0
+ */
 namespace PXLBSAdminify\Inc\Classes;
 
-use PXLBSAdminify\Inc\Classes\Helper;
+use PXLBSAdminify\Inc\Helpers\Utils;
 use PXLBSAdminify\Inc\Classes\Notifications\Base\Date;
+use PXLBSAdminify\Inc\Helpers\NavigationHelper;
 // No, Direct access Sir !!!
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -26,14 +33,62 @@ class Pro_Upgrade {
 
     const DATA_OPTION = 'pxlbsadminify_sheet_promo_data';
 
+    /** The campaign's Dashboard box. */
+    const WIDGET_ID = 'pxlbsadminify_dashboard_widget';
+
     public function __construct() {
-        $this->slug = Helper::slug_cleanup();
+        $this->slug = Utils::slug_cleanup();
         add_action( self::SYNC_HOOK, array($this, 'sync_remote_data') );
         $this->maybe_schedule_sync();
         $this->set_data();
-        add_action( 'admin_footer', array($this, 'display_popup') );
+        add_action( 'admin_enqueue_scripts', array($this, 'enqueue_assets') );
         add_action( 'wp_dashboard_setup', array($this, 'dashboard_widget') );
         add_action( 'wp_network_dashboard_setup', array($this, 'dashboard_widget') );
+    }
+
+    /**
+     * Campaign assets, on the dashboard only: the one screen that shows a campaign.
+     *
+     * @param string $hook_suffix Current admin page.
+     * @return void
+     */
+    public function enqueue_assets( $hook_suffix ) {
+        if ( 'index.php' !== $hook_suffix || !$this->shows_campaign() ) {
+            return;
+        }
+        wp_enqueue_style(
+            'pxlbsadminify-upgrade-popup',
+            PXLBSADMINIFY_ASSETS . 'admin/css/upgrade-popup' . Utils::assets_ext( '.css' ),
+            array(),
+            PXLBSADMINIFY_VER
+        );
+        wp_enqueue_script(
+            'pxlbsadminify-upgrade-popup',
+            PXLBSADMINIFY_ASSETS . 'admin/js/upgrade-popup' . Utils::assets_ext( '.js' ),
+            array(),
+            PXLBSADMINIFY_VER,
+            true
+        );
+    }
+
+    /**
+     * Seconds until the campaign ends, in site-local time so the browser's timezone cannot shift it.
+     *
+     * @param string $end_date 'Y-m-d H:i:s'.
+     * @return int
+     */
+    public static function seconds_left( $end_date ) {
+        return ( $end_date ? strtotime( $end_date ) - current_time( 'timestamp' ) : 0 );
+        // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- compared with a site-local date.
+    }
+
+    /**
+     * Whether this user should see the live campaign.
+     *
+     * @return bool
+     */
+    private function shows_campaign() {
+        return current_user_can( 'manage_options' ) && wp_validate_boolean( $this->get_content( 'is_live' ) ) && !$this->is_hidden_for_user();
     }
 
     /**
@@ -69,7 +124,7 @@ class Pro_Upgrade {
         if ( !self::is_opted_in() ) {
             return;
         }
-        $response = wp_safe_remote_get( Helper::api_endpoint() . 'api/plugin/update/' . rawurlencode( $this->slug ), array(
+        $response = wp_safe_remote_get( Utils::api_endpoint() . 'api/plugin/update/' . rawurlencode( $this->slug ), array(
             'timeout' => 10,
             'headers' => array(
                 'Accept' => 'application/json',
@@ -159,16 +214,16 @@ class Pro_Upgrade {
      * Set merged data
      *
      * @return void
-     * @author Jewel Theme <support@jeweltheme.com>
+     * @author Pixar Labs <support@pixarlabs.com>
      */
     public function set_data() {
-        $this->data = Helper::get_merged_data( self::get_data() );
+        $this->data = Utils::get_merged_data( self::get_data() );
     }
 
     /**
      * Get stored campaign data; is_live is forced off outside start/end window.
      *
-     * @author Jewel Theme <support@jeweltheme.com>
+     * @author Pixar Labs <support@pixarlabs.com>
      */
     public static function get_data() {
         $data = get_option( self::DATA_OPTION );
@@ -193,10 +248,10 @@ class Pro_Upgrade {
      * Register promo dashboard widget while a campaign is live (hideable via Screen Options).
      */
     public function dashboard_widget() {
-        if ( !current_user_can( 'manage_options' ) || !wp_validate_boolean( $this->get_content( 'is_live' ) ) || $this->is_hidden_for_user() ) {
+        if ( !$this->shows_campaign() ) {
             return;
         }
-        wp_add_dashboard_widget( 'pxlbsadminify_dashboard_widget', esc_html__( 'Adminify Deals', 'adminify' ), array($this, 'dashboard_widget_render') );
+        wp_add_dashboard_widget( self::WIDGET_ID, esc_html__( 'Adminify Deals', 'adminify' ), array($this, 'dashboard_widget_render') );
     }
 
     /**
@@ -204,7 +259,7 @@ class Pro_Upgrade {
      */
     public function dashboard_widget_render() {
         ?>
-		<div class="wp-adminify-dashboard-promo" style="--wp-adminify-popup-color: <?php 
+		<div class="pxlbsadminify-dashboard-promo" style="--pxlbsadminify-popup-color: <?php 
         echo esc_attr( $this->get_content( 'btn_color' ) );
         ?>; text-align: center;">
 			<div style="position: relative;">
@@ -218,18 +273,17 @@ class Pro_Upgrade {
         ?>" style="width: 100%; height: auto; display: block;">
 			</a>
 			<?php 
-        // Both sides in site-local time, so no browser timezone drift.
-        $seconds_left = ( $this->get_content( 'end_date' ) ? strtotime( $this->get_content( 'end_date' ) ) - current_time( 'timestamp' ) : 0 );
+        $seconds_left = self::seconds_left( $this->get_content( 'end_date' ) );
         if ( $seconds_left > 0 ) {
-            // Reuses the upgrade popup countdown styles (dev/scss/common/_popup.scss), overlaid on the banner bottom.
+            // Reuses the popup's countdown styles, overlaid on the banner bottom.
             ?>
-				<div class="wp-adminify-popup-countdown wp-adminify-widget-countdown" data-seconds="<?php 
+				<div class="pxlbsadminify-popup-countdown pxlbsadminify-widget-countdown" data-seconds="<?php 
             echo esc_attr( $seconds_left );
             ?>" style="position: absolute; left: 0; right: 0; bottom: 15px; pointer-events: none;">
-					<span class="wp-adminify-popup-countdown-text"><?php 
+					<span class="pxlbsadminify-popup-countdown-text"><?php 
             esc_html_e( 'Deal Ends In', 'adminify' );
             ?></span>
-					<div class="wp-adminify-popup-countdown-time">
+					<div class="pxlbsadminify-popup-countdown-time">
 						<div><span data-counter="days">00</span><span><?php 
             esc_html_e( 'Days', 'adminify' );
             ?></span></div>
@@ -247,28 +301,6 @@ class Pro_Upgrade {
             ?></span></div>
 					</div>
 				</div>
-				<script>
-					( function () {
-						var el = document.querySelector( '.wp-adminify-widget-countdown' );
-						var left = parseInt( el.getAttribute( 'data-seconds' ), 10 );
-						function set( key, value ) {
-							el.querySelector( '[data-counter="' + key + '"]' ).textContent = value;
-						}
-						function tick() {
-							if ( left <= 0 ) {
-								el.style.display = 'none';
-								return clearInterval( timer );
-							}
-							set( 'days', Math.floor( left / 86400 ) );
-							set( 'hours', Math.floor( left % 86400 / 3600 ) );
-							set( 'minutes', Math.floor( left % 3600 / 60 ) );
-							set( 'seconds', left % 60 );
-							left--;
-						}
-						var timer = setInterval( tick, 1000 );
-						tick();
-					} )();
-				</script>
 			<?php 
         }
         ?>
@@ -282,7 +314,7 @@ class Pro_Upgrade {
 			<?php 
         }
         ?>
-			<a class="wp-adminify-popup-button" style="color: #fff !important;" target="_blank" rel="noopener" href="<?php 
+			<a class="pxlbsadminify-popup-button" style="color: #fff !important;" target="_blank" rel="noopener" href="<?php 
         echo esc_url( $this->get_content( 'button_url' ) );
         ?>">
 				<?php 
@@ -298,7 +330,7 @@ class Pro_Upgrade {
      *
      * @param [type] $key .
      *
-     * @author Jewel Theme <support@jeweltheme.com>
+     * @author Pixar Labs <support@pixarlabs.com>
      */
     public function get_content( $key ) {
         if ( empty( $this->data ) ) {
@@ -310,16 +342,16 @@ class Pro_Upgrade {
     /**
      * Display popup contents
      *
-     * @author Jewel Theme <support@jeweltheme.com>
+     * @author Pixar Labs <support@pixarlabs.com>
      */
     public function display_popup() {
         if ( $this->is_hidden_for_user() ) {
             return '';
         }
         if ( empty( $this->get_content( 'is_live' ) ) ) {
-            $image_url = PXLBSADMINIFY_ASSETS_IMAGE . 'promo-image.png';
+            $image_url = PXLBSADMINIFY_ASSETS_IMAGE . 'promo-image.webp';
             $notice = 'Use "SPECIAL40" to Get Flat 40% OFF';
-            $btn_url = 'https://wpadminify.com/pricing';
+            $btn_url = NavigationHelper::PRICING_URL;
             $btn_text = 'GET THE DEAL';
         } else {
             $image_url = $this->get_content( 'image_url' );
@@ -329,25 +361,25 @@ class Pro_Upgrade {
         }
         ?>
 
-		<div class="wp-adminify-popup wp-adminify-upgrade-popup" id="wp-adminify-popup" data-plugin="<?php 
+		<div class="pxlbsadminify-popup pxlbsadminify-upgrade-popup" id="pxlbsadminify-popup" data-plugin="<?php 
         echo esc_attr( $this->slug );
         ?>" tabindex="1" style="display: none;">
 
-			<div class="wp-adminify-popup-overlay"></div>
+			<div class="pxlbsadminify-popup-overlay"></div>
 
-			<div class="wp-adminify-popup-modal" style="background-image: url('<?php 
+			<div class="pxlbsadminify-popup-modal" style="background-image: url('<?php 
         echo esc_url( $image_url );
-        ?>'); --wp-adminify-popup-color: <?php 
+        ?>'); --pxlbsadminify-popup-color: <?php 
         echo esc_attr( $this->get_content( 'btn_color' ) );
         ?>;">
 
 				<!-- close  -->
-				<div class="wp-adminify-popup-modal-close popup-dismiss">×</div>
+				<div class="pxlbsadminify-popup-modal-close popup-dismiss">×</div>
 
 				<!-- content section  -->
-				<div class="wp-adminify-popup-modal-footer">
+				<div class="pxlbsadminify-popup-modal-footer">
 					<!-- countdown  -->
-					<div class="wp-adminify-popup-countdown" style="display: none;">
+					<div class="pxlbsadminify-popup-countdown" style="display: none;">
 
 						<?php 
         if ( !empty( $notice ) ) {
@@ -361,10 +393,10 @@ class Pro_Upgrade {
         }
         ?>
 
-						<span class="wp-adminify-popup-countdown-text"><?php 
+						<span class="pxlbsadminify-popup-countdown-text"><?php 
         echo esc_html__( 'Deal Ends In', 'adminify' );
         ?></span>
-						<div class="wp-adminify-popup-countdown-time">
+						<div class="pxlbsadminify-popup-countdown-time">
 							<div>
 								<span data-counter="days">00</span>
 								<span><?php 
@@ -396,17 +428,19 @@ class Pro_Upgrade {
 					</div>
 
 					<!-- button  -->
-					<a class="wp-adminify-popup-button" style="color: #fff!important;" target="_blank" href="<?php 
+					<a class="pxlbsadminify-popup-button" style="color: #fff!important;" target="_blank" href="<?php 
         echo esc_url( $btn_url );
-        ?>"><?php 
+        ?>">
+					<?php 
         echo esc_html( $btn_text );
-        ?></a>
+        ?>
+						</a>
 			</div>
 			</div>
 		</div>
 
 		<script>
-			var $container = jQuery('#wp-adminify-popup'),
+			var $container = jQuery('#pxlbsadminify-popup'),
 				plugin_data = <?php 
         echo wp_json_encode( $this->data );
         ?>,
@@ -414,7 +448,7 @@ class Pro_Upgrade {
 
 			// Update Counter
 			function updateCounter(seconds) {
-				const $counter = $container.find(".wp-adminify-popup-countdown-time");
+				const $counter = $container.find(".pxlbsadminify-popup-countdown-time");
 				const $days = $counter.find("[data-counter='days']");
 				const $hours = $counter.find("[data-counter='hours']");
 				const $minutes = $counter.find("[data-counter='minutes']");
@@ -443,7 +477,7 @@ class Pro_Upgrade {
 
 			// initCounter
 			function initCounter(last_date) {
-				$container.find(".wp-adminify-popup-countdown-time").show();
+				$container.find(".pxlbsadminify-popup-countdown-time").show();
 
 				const countdown = () => {
 
@@ -472,10 +506,10 @@ class Pro_Upgrade {
 
 				if (result) {
 					trigger("countdownStart", [plugin_data]);
-					$container.find(".wp-adminify-popup-countdown").show(0);
+					$container.find(".pxlbsadminify-popup-countdown").show(0);
 				} else {
 					trigger("countdownFinish", [plugin_data]);
-					$container.find(".wp-adminify-popup-countdown").hide(0);
+					$container.find(".pxlbsadminify-popup-countdown").hide(0);
 				}
 
 				// update counter every 1 second
@@ -486,7 +520,7 @@ class Pro_Upgrade {
 					if (!result) {
 						clearInterval(counter);
 						trigger("counter_end", [plugin_data]);
-						$container.find(".wp-adminify-popup-countdown").hide(0);
+						$container.find(".pxlbsadminify-popup-countdown").hide(0);
 					}
 
 				}, 1000);
@@ -503,7 +537,7 @@ class Pro_Upgrade {
     /**
      * Counter Date
      *
-     * @author Jewel Theme <support@jeweltheme.com>
+     * @author Pixar Labs <support@pixarlabs.com>
      */
     public function counter_date() {
         $endDate = $this->get_content( 'end_date' );

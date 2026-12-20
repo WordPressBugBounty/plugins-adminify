@@ -1,0 +1,8 @@
+{
+  "slug": "block-ai-bots",
+  "name": "Block AI Bots",
+  "description": "Keep AI crawlers away: robots.txt rules for the bots you choose, and an optional 403 for those that ignore it.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\BlockAiBots\\BlockAiBots",
+  "pro": true
+}

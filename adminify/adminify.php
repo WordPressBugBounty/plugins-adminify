@@ -1,16 +1,21 @@
 <?php
 
 /**
- * Plugin Name: Adminify – White Label, Admin Menu Editor, Login Customizer
+ * Plugin Name: Adminify – White Label, Admin Theme Builder, MCP & AI Assistant
  * Description: Customize the WordPress admin area with white-label branding, a drag-and-drop menu editor, login customizer, media folders, and security tools.
  * Plugin URI: https://wpadminify.com
- * Version: 4.3.6
+ * Version: 5.0.0
  * Author: Pixar Labs
  * Author URI: https://pixarlabs.com
  * License:     GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * Requires at least: 6.2
+ * Requires PHP: 7.4
  * Text Domain: adminify
  * Domain Path: /languages
+ *
+ * @package PXLBSAdminify
+ * @since 1.0.0
  *
  */
 // No, Direct access Sir !!!
@@ -26,7 +31,7 @@ $pxlbsadminify_plugin_data = get_file_data( __FILE__, array(
 ), false );
 if ( function_exists( 'jltwp_adminify' ) ) {
     jltwp_adminify()->set_basename( false, __FILE__ );
-} elseif ( !function_exists( 'jltwp_adminify' ) ) {
+} else {
     // Create a helper function for easy SDK access.
     function jltwp_adminify() {
         global $jltwp_adminify;
@@ -123,11 +128,6 @@ if ( !defined( 'PXLBSADMINIFY_URI' ) ) {
 if ( !class_exists( '\\PXLBSAdminify\\WP_Adminify' ) ) {
     // Autoload Files
     require_once __DIR__ . '/vendor/autoload.php';
-    // Custom options-framework field types. Loaded straight after the autoloader
-    // because that is where the framework bootstraps (and defines ADMINIFY_Fields);
-    // declaring the class here means the framework picks it up without needing any
-    // change inside Libs/adminify-framework.
-    require_once __DIR__ . '/Inc/Fields/adminify_icon.php';
     // Instantiate WP Adminify Class
     require_once __DIR__ . '/class-wp-adminify.php';
 }

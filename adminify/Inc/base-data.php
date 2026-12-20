@@ -1,4 +1,10 @@
 <?php
+/**
+ * Base for data objects with defaults.
+ *
+ * @package PXLBSAdminify\Inc
+ * @since 1.0.1
+ */
 
 namespace PXLBSAdminify\Inc;
 
@@ -6,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Base for data objects with defaults.
+ */
 abstract class Base_Data {
 
 	private $data;
@@ -29,26 +38,8 @@ abstract class Base_Data {
 		if ( $key ) {
 			unset( $this->data[ $key ] );
 		} else {
-			$this->data = [];
+			$this->data = array();
 		}
-	}
-
-	final public function set_recursive( $key, array $value ) {
-		$this->ensure_data();
-
-		$data = &$this->data[ $key ];
-
-		$data = $this->merge_properties( $data, $value );
-	}
-
-	final public function merge_properties( array $default_props, array $custom_props, array $allowed_props_keys = [] ) {
-		$props = array_replace_recursive( $default_props, $custom_props );
-
-		if ( $allowed_props_keys ) {
-			$props = array_intersect_key( $props, array_flip( $allowed_props_keys ) );
-		}
-
-		return $props;
 	}
 
 	final protected static function get_items( array $haystack, $needle = null ) {
@@ -60,28 +51,13 @@ abstract class Base_Data {
 	}
 
 	protected function get_defaults() {
-		return [];
+		return array();
 	}
 
 	private function ensure_data() {
 		if ( null === $this->data ) {
 			$this->data = $this->get_defaults();
 		}
-	}
-
-	public function has_own_method( $method_name, $base_class_name = null ) {
-		try {
-			$reflection_method = new \ReflectionMethod( $this, $method_name );
-			$declaring_class   = $reflection_method->getDeclaringClass();
-		} catch ( \Exception $e ) {
-			return false;
-		}
-
-		if ( $base_class_name ) {
-			return $base_class_name !== $declaring_class->name;
-		}
-
-		return get_called_class() === $declaring_class->name;
 	}
 
 }

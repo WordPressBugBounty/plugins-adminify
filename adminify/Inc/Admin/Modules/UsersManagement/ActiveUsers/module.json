@@ -1,0 +1,8 @@
+{
+  "slug": "active-users",
+  "name": "Who Is Online",
+  "description": "A toolbar item counting the accounts active in the last few minutes, with their names behind it.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\UsersManagement\\ActiveUsers\\ActiveUsers",
+  "pro": true
+}

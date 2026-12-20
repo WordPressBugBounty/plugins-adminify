@@ -1,0 +1,1 @@
+var e=/Mac|iPhone|iPad/.test(navigator.platform),t=e?`⌘`:`Ctrl`,n=t=>e?t.metaKey:t.ctrlKey;export{t as n,n as r,e as t};

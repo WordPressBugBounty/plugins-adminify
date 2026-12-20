@@ -1,0 +1,7 @@
+{
+  "slug": "last-updated-date",
+  "name": "Last Updated Date",
+  "description": "Shows “Last updated on …” above or below posts that were edited after they were published.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\LastUpdatedDate\\LastUpdatedDate"
+}

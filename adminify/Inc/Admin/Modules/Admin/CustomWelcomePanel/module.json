@@ -1,0 +1,10 @@
+{
+  "slug": "custom-welcome-panel",
+  "name": "Custom Welcome Panel",
+  "description": "Replace the Dashboard’s Welcome panel with a page or page-builder template of your own.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\CustomWelcomePanel\\CustomWelcomePanel",
+  "links": {
+    "docs": "/adminify/admin/custom-welcome-panel"
+  }
+}

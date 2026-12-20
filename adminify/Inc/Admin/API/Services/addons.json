@@ -1,0 +1,62 @@
+[
+    {
+        "icon": "https://ps.w.org/admin-bar/assets/icon.svg",
+        "name": "Admin Bar Editor",
+        "slug": "admin-bar",
+        "type": [
+            "all",
+            "featured",
+            "popular",
+            "favorites"
+        ],
+        "download_link"    : "https://downloads.wordpress.org/plugin/admin-bar.zip",
+        "view_details"     : "https://jeweltheme.com/admin-bar-editor",
+        "pricing_url"      : "https://jeweltheme.com/admin-bar-editor/pricing",
+        "short_description": "Customize your WordPress Admin Toolbar by adding, hiding, or modifying menu items. Set visibility by user roles and rearrange with drag-and-drop."
+    },
+    {
+        "icon"             : "https://ps.w.org/loginfy/assets/icon.svg",
+        "name"             : "Loginfy",
+        "short_description": "Customize every element of your WordPress login page. Enjoy responsive design, advanced options, and real-time previews for unique login experiences.",
+        "slug"             : "loginfy",
+        "type"             : [
+            "all",
+            "featured",
+            "popular",
+            "favorites"
+        ],
+        "view_details" : "https://wpadminify.com/loginfy",
+        "pricing_url"  : "https://wpadminify.com/loginfy/pricing",
+        "download_link": "https://downloads.wordpress.org/plugin/loginfy.zip"
+    },
+    {
+        "icon"             : "https://ps.w.org/rolemaster-suite/assets/icon.svg",
+        "name"             : "RoleMaster Suite",
+        "short_description": "User Role Editor plugin for WordPress that allows website administrators with the ability to fine-tune user roles and capabilities with precision.",
+        "slug"             : "rolemaster-suite",
+        "type"             : [
+            "all",
+            "featured",
+            "popular",
+            "favorites"
+        ],
+        "view_details" : "https://wpadminify.com/rolemaster-suite",
+        "pricing_url"  : "",
+        "download_link": "https://downloads.wordpress.org/plugin/rolemaster-suite.zip"
+    },
+    {
+        "icon": "https://raw.githubusercontent.com/jeweltheme/adminify-addons-assets/main/adminify-activity-logs/icon.svg",
+        "name": "Activity Logs",
+        "slug": "adminify-activity-logs",
+        "type": [
+            "all",
+            "featured",
+            "favorites"
+        ],
+        "view_details" : "https://wpadminify.com/activity-logs",
+        "pricing_url"  : "",
+        "download_link"    : "https://api.wpadminify.com/adminify-update-checker/?plugin_slug=adminify-activity-logs&action=download_plugin",
+        "short_description": "Enhance WP Adminify with detailed activity tracking. Monitor user actions, view logs, track changes, widgets, menus, comments, attachments, and more.",
+        "version"          : "1.0.9"
+    }
+]

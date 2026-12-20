@@ -1,0 +1,64 @@
+/**
+ * Admin footer: credit line (left) and system info (right).
+ * Loaded by Inc/Classes/AdminFooterText.php.
+ *
+ * Self-contained on purpose: common/variables.scss emits :root rules, so
+ * importing it would ship them in this file too.
+ */
+#wpfooter {
+  position: static;
+  clear: both;
+}
+
+#wpbody-content {
+  padding-bottom: 20px;
+}
+
+.adminify-copyright {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adminify-copyright p {
+  color: #736e91;
+}
+.adminify-copyright p a {
+  color: #3a3ae9;
+  color: var(--pxlbsadminify-primary, #3a3ae9);
+  -webkit-text-decoration: none;
+  text-decoration: none;
+}
+
+.adminify--footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.adminify--footer .adminify-footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adminify--footer .adminify-system-info-col {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.adminify--footer .adminify-system-info span {
+  color: #736e91;
+}
+.adminify--footer .adminify-system-info span .adminify-info-status {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 2px;
+  color: #fff;
+}
+.adminify--footer .adminify-system-info span:last-child {
+  font-weight: 500;
+}
+.adminify--footer > p,
+.adminify--footer > .clear {
+  display: none;
+}

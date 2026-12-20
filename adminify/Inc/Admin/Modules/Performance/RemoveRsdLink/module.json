@@ -1,0 +1,7 @@
+{
+  "slug": "remove-rsd-link",
+  "name": "Remove RSD Link",
+  "description": "Remove the Really Simple Discovery (RSD) link from the page head.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\RemoveRsdLink\\RemoveRsdLink"
+}

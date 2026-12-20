@@ -1,0 +1,10 @@
+{
+  "slug": "inline-edit",
+  "name": "Inline Editing",
+  "description": "Change a title, its author or the terms it is filed under from the list itself, a pencil on the cell, no editor to open.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Productivity\\InlineEdit\\InlineEdit",
+  "position": 6,
+  "pro": true,
+  "related": ["admin/admin-columns", "productivity/post-duplicator", "content/post-type-switcher"]
+}

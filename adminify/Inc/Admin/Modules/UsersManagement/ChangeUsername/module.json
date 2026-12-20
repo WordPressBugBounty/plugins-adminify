@@ -1,0 +1,12 @@
+{
+  "slug": "change-username",
+  "name": "Change Username",
+  "description": "Edit a user's username from their profile screen.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\UsersManagement\\ChangeUsername\\ChangeUsername",
+  "pro": true,
+  "page_url": "profile.php#change-username",
+  "links": {
+    "docs": "/adminify/users-management/change-username"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "sidebar-generator",
+  "name": "Sidebar Generator",
+  "description": "Create your own widget areas and fill them from Appearance › Widgets.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Developer\\SidebarGenerator\\SidebarGenerator",
+  "pro": true,
+  "links": {
+    "docs": "/adminify/developer/sidebar-generator"
+  }
+}

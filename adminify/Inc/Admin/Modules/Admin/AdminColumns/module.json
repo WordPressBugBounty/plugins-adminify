@@ -1,0 +1,12 @@
+{
+  "slug": "admin-columns",
+  "name": "Admin Columns",
+  "description": "Hide, reorder, rename and resize the columns of post and taxonomy lists, and add your own.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminColumns\\AdminColumns",
+  "page": "wp-adminify-admin-columns",
+  "position": 3,
+  "links": {
+    "docs": "/adminify/admin/admin-columns"
+  }
+}

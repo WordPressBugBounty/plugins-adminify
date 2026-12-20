@@ -1,0 +1,1 @@
+import{t as e}from"./utils-Cquwkit4.js";import{t}from"./vendor-react-Bss6qGM2.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`div`,{className:e(`animate-pulse rounded-ctl bg-wash`,t),...r})}export{r as t};

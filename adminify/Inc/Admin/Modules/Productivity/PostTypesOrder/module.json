@@ -1,0 +1,14 @@
+{
+  "slug": "post-types-order",
+  "name": "Post Types Order",
+  "description": "Drag and drop to reorder posts, pages, custom post types and media.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Productivity\\PostTypesOrder\\PostTypesOrder",
+  "legacy_path": [
+    "post_types_order",
+    "enable_pto"
+  ],
+  "links": {
+    "docs": "/adminify/productivity/post-types-order"
+  }
+}

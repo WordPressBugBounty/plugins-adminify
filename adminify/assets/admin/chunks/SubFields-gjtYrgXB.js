@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-react-Bss6qGM2.js";var t=e();function n({children:e}){return(0,t.jsx)(`div`,{className:`ml-1 flex flex-col gap-3 border-0 border-l-2 border-solid border-line pl-3.5 transition-[opacity,translate] duration-200 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none`,children:e})}export{n as t};

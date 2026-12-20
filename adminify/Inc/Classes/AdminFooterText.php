@@ -1,14 +1,21 @@
 <?php
+/**
+ * Admin footer text and server diagnostics.
+ *
+ * @package PXLBSAdminify\Inc\Classes
+ * @since 1.0.0
+ */
 
 namespace PXLBSAdminify\Inc\Classes;
 
-use PXLBSAdminify\Inc\Classes\ServerInfo;
-use PXLBSAdminify\Inc\Admin\AdminSettings;
-use PXLBSAdminify\Inc\Admin\AdminSettingsModel;
+use PXLBSAdminify\Inc\Admin\API\Services\SystemInfo;
+use PXLBSAdminify\Inc\Admin\Features\WhiteLabel\Settings;
+use PXLBSAdminify\Inc\Helpers\Utils;
+use PXLBSAdminify\Inc\Helpers\NavigationHelper;
 
 
 // no direct access allowed.
-if (!defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -16,24 +23,26 @@ if (!defined('ABSPATH')) {
  * Admin footer text
  *
  * @package WP Adminify
- * @author: Jewel Theme<support@jeweltheme.com>
+ * @author Pixar Labs <support@pixarlabs.com>
  */
-class AdminFooterText extends AdminSettingsModel
-{
-	/**
-	 * Server Info
-	 *
-	 * @var $server_info
-	 */
-	public $server_info;
+class AdminFooterText {
 
 	/**
-	 * Default admin_footer_text value supplied by WordPress core.
+	 * Diagnostics shown on the right side.
 	 *
-	 * Captured via the admin_footer_text filter at an early priority before
-	 * the plugin overrides it, so the standard "Thank you for creating with
-	 * WordPress." string can be rendered when the credit option is disabled
-	 * without hardcoding a copy of that string in the plugin.
+	 * @var string[]
+	 */
+	public $options = array();
+
+	/**
+	 * Server readings, built on first use via server_info().
+	 *
+	 * @var SystemInfo|null
+	 */
+	private $server_info = null;
+
+	/**
+	 * WordPress core's default footer text, captured early so it can be shown without hardcoding it.
 	 *
 	 * @var string
 	 */
@@ -41,32 +50,51 @@ class AdminFooterText extends AdminSettingsModel
 
 	/**
 	 * Constructor
+	 *
+	 * @param bool $hooks Hook into wp-admin's footer; false only renders (html()).
 	 */
-	public function __construct()
-	{
+	public function __construct( $hooks = true ) {
 
-        $this->options = (array) AdminSettings::get_instance()->get();
-        $this->options = !empty($this->options['white_label']['wordpress']['admin_footer']) ? $this->options['white_label']['wordpress']['admin_footer'] : '';
+		// What White Label picked; every diagnostic until it has been saved.
+		$this->options = (array) Settings::wordpress( 'admin_footer', array( 'ip_address', 'php_version', 'wp_version', 'memory_usage', 'memory_limit', 'memory_available' ) );
 
-		// Remove Admin Footer Version Number
-		if (!empty($this->options) && in_array('wp_version', $this->options)) {
-			add_action('admin_menu', [$this, 'remove_admin_footer_version']);
+		if ( ! $hooks ) {
+			return;
 		}
 
-		add_action('admin_menu', [$this, 'footer_version_remove']);
-		add_action('network_admin_menu', [$this, 'footer_version_remove']);
+		add_action( 'admin_menu', array( $this, 'footer_version_remove' ) );
+		add_action( 'network_admin_menu', array( $this, 'footer_version_remove' ) );
 		/** Admin Footer */
-		add_filter('update_footer', [$this, 'change_admin_footer'], 10, 3);
+		add_filter( 'update_footer', array( $this, 'change_admin_footer' ), 10, 3 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 
-		// Capture WordPress core's default admin_footer_text before
-		// suppressing it, so we can re-render it when the plugin's
-		// "Show Footer Credit" option is disabled.
-		add_filter('admin_footer_text', [$this, 'capture_wp_default_footer_text'], 1);
+		// Capture core's footer text first, to show it when "Show Footer Credit" is off.
+		add_filter( 'admin_footer_text', array( $this, 'capture_wp_default_footer_text' ), 1 );
 
 		add_filter( 'admin_footer_text', '__return_false', 999 );
 		add_filter( 'update_footer', '__return_false', 999 );
+	}
 
-		$this->server_info = new ServerInfo();
+	/**
+	 * Server readings, built only when a diagnostic is actually rendered.
+	 *
+	 * @return SystemInfo
+	 */
+	private function server_info() {
+		if ( null === $this->server_info ) {
+			$this->server_info = new SystemInfo();
+		}
+
+		return $this->server_info;
+	}
+
+	/**
+	 * Footer styles. Enqueued wherever this class renders the footer.
+	 *
+	 * @return void
+	 */
+	public function enqueue_styles() {
+		wp_enqueue_style( 'pxlbsadminify-footer', PXLBSADMINIFY_ASSETS . 'admin/css/adminify-footer' . Utils::assets_ext( '.css' ), array(), PXLBSADMINIFY_VER );
 	}
 
 	/**
@@ -76,9 +104,8 @@ class AdminFooterText extends AdminSettingsModel
 	 * @param string $text
 	 * @return string
 	 */
-	public function capture_wp_default_footer_text($text)
-	{
-		if (is_string($text) && $text !== '') {
+	public function capture_wp_default_footer_text( $text ) {
+		if ( is_string( $text ) && '' !== $text ) {
 			self::$wp_default_footer_text = $text;
 		}
 		return $text;
@@ -86,92 +113,81 @@ class AdminFooterText extends AdminSettingsModel
 
 
 
-	/**
-	 * Remove WordPress version
-	 *
-	 * @return void
-	 */
-	public function remove_admin_footer_version()
-	{
-		// Remove WordPress Version except Admin
-		if (!current_user_can('manage_options')) {
-			remove_filter('update_footer', 'core_update_footer');
-		}
-	}
-
-
 	// function footer_get_options()
 	// {
-	// 	$objects = isset($this->options) && is_array($this->options) ? $this->options : [];
-	// 	return $objects;
+	// $objects = isset($this->options) && is_array($this->options) ? $this->options : [];
+	// return $objects;
 	// }
 
-	public function footer_version_remove()
-	{
-		remove_filter('update_footer', 'core_update_footer');
+	public function footer_version_remove() {
+		remove_filter( 'update_footer', 'core_update_footer' );
 	}
 
 	/**
-	 * Default footer credit markup.
-	 *
-	 * Single source of truth for the "Developed by / Powered by" string,
-	 * used both as the default value of the white-label footer text option
-	 * and as the rendered fallback when the option is empty.
+	 * The "Developed by / Powered by" credit, shown when the credit is on and no footer text is set.
+	 * Uses the white label name when one is set.
 	 *
 	 * @return string
 	 */
-	public static function get_default_footer_credit()
-	{
+	public static function get_default_footer_credit() {
+		$name = (string) Settings::adminify( 'plugin_name', '' );
+		$url  = (string) Settings::adminify( 'plugin_url', '' );
+
+		if ( '' === $name ) {
+			$name = Utils::get_pro_label();
+			$url  = NavigationHelper::HOME_URL;
+		}
+
+		$developer = '' !== $url
+			? sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( $url ), esc_html( $name ) )
+			: esc_html( $name );
+
 		return sprintf(
-			/* translators: 1: WP Adminify website URL, 2: Plugin label, 3: WordPress.org URL */
-			__('<p>Developed by <a href="%1$s" target="_blank" title="Adminify by Jewel Theme">%2$s</a></p> <p>Powered by <a target="_blank" href="%3$s">WordPress</a></p>', 'adminify'),
-			esc_url('https://wpadminify.com/'),
-			AdminSettings::get_pro_label(),
-			esc_url('https://wordpress.org/')
+			/* translators: 1: plugin or agency name, linked when a URL is set, 2: WordPress.org URL */
+			__( '<p>Developed by %1$s</p> <p>Powered by <a target="_blank" href="%2$s">WordPress</a></p>', 'adminify' ),
+			$developer,
+			esc_url( 'https://wordpress.org/' )
 		);
 	}
 
 	/** Footer Credits */
-	public function footer_credits()
-	{ ?>
+	public function footer_credits() {
+		?>
 		<div class="adminify-copyright">
-			<?php echo wp_kses_post(self::get_default_footer_credit()); ?>
+			<?php echo wp_kses_post( self::get_default_footer_credit() ); ?>
 		</div>
 		<?php
 	}
 
 
-	public function change_admin_footer_text()
-	{
-		$footer_text = (array) AdminSettings::get_instance()->get();
-
-		// Attribution is opt-in only. When the site admin has not enabled
-		// the "Show Footer Credit" option, fall back to the standard
-		// WordPress admin footer text instead of plugin credits.
-		$show_credit = !empty($footer_text['white_label']['wordpress']['show_footer_credit']);
-		if (!$show_credit) {
+	public function change_admin_footer_text() {
+		// Attribution is opt-in: without "Show Footer Credit", show WordPress's own footer text.
+		$show_credit = ! empty( Settings::wordpress( 'footer_credit' ) );
+		if ( ! $show_credit ) {
 			$wp_default = self::$wp_default_footer_text;
-			if ($wp_default === '') {
+			if ( '' === $wp_default ) {
 				return;
 			}
 			?>
 			<div class="adminify-footer-left">
-				<?php echo wp_kses_post($wp_default); ?>
+				<?php echo wp_kses_post( $wp_default ); ?>
 			</div>
 			<?php
 			return;
 		}
 
-		if (!empty($footer_text['white_label']['wordpress']['footer_text'])) { ?>
+		$footer_text = (string) Settings::wordpress( 'footer_text', '' );
+		if ( '' !== trim( $footer_text ) ) {
+			?>
 			<div class="adminify-footer-left">
-				<?php echo wp_kses_post($footer_text['white_label']['wordpress']['footer_text']); ?>
+				<?php echo wp_kses_post( $footer_text ); ?>
 			</div>
 			<?php
 			return;
 		}
 
 		// Change the content of the left admin footer text.
-		apply_filters('pxlbsadminify_footer_credits', $this->footer_credits());
+		apply_filters( 'pxlbsadminify_footer_credits', $this->footer_credits() );
 	}
 
 
@@ -179,146 +195,160 @@ class AdminFooterText extends AdminSettingsModel
 	/**
 	 * IP Address
 	 */
-	public function ip_address() { ?>
+	public function ip_address() {
+
+		?>
 		<div class="adminify-system-info">
 			<?php
-				if (is_rtl()) {
-					echo sprintf(
-						wp_kses_post('<span>%2$s</span><span>%1$s</span>'),
-						esc_html__('IP: ', 'adminify'),
-						esc_html($this->server_info->get_ip_address())
-					);
-				} else {
-					echo sprintf(
-						wp_kses_post('<span>%1$s</span><span>%2$s</span>'),
-						esc_html__('IP: ', 'adminify'),
-						esc_html($this->server_info->get_ip_address())
-					);
-				}
+			if ( is_rtl() ) {
+				printf(
+					wp_kses_post( '<span>%2$s</span><span>%1$s</span>' ),
+					esc_html__( 'IP: ', 'adminify' ),
+					esc_html( $this->server_info()->ip_address() )
+				);
+			} else {
+				printf(
+					wp_kses_post( '<span>%1$s</span><span>%2$s</span>' ),
+					esc_html__( 'IP: ', 'adminify' ),
+					esc_html( $this->server_info()->ip_address() )
+				);
+			}
 			?>
 		</div>
-	<?php
+		<?php
 	}
 
 
 	/**
 	 * PHP Version
 	 */
-	public function php_version() { ?>
+	public function php_version() {
+
+		?>
 		<div class="adminify-system-info">
 			<?php
-				if (is_rtl()) {
-					echo sprintf(
-						'<span>%2$s</span><span>%1$s</span>',
-						esc_html__('PHP: ', 'adminify'),
-						esc_html($this->server_info->get_php_version_lite())
-					);
-				} else {
-					echo sprintf(
-						'<span>%1$s</span><span>%2$s</span>',
-						esc_html__('PHP: ', 'adminify'),
-						esc_html($this->server_info->get_php_version_lite())
-					);
-				}
+			if ( is_rtl() ) {
+				printf(
+					'<span>%2$s</span><span>%1$s</span>',
+					esc_html__( 'PHP: ', 'adminify' ),
+					esc_html( PHP_VERSION )
+				);
+			} else {
+				printf(
+					'<span>%1$s</span><span>%2$s</span>',
+					esc_html__( 'PHP: ', 'adminify' ),
+					esc_html( PHP_VERSION )
+				);
+			}
 			?>
 		</div>
-	<?php
+		<?php
 	}
 
 	/**
 	 * WordPress Version
 	 */
-	public function default_wp_version() { ?>
+	public function default_wp_version() {
+
+		?>
 		<div class="adminify-system-info">
 			<?php
-				if (is_rtl()) {
-					echo sprintf(
-						'<span>%2$s</span><span>%1$s</span>',
-						esc_html__('WordPress: v', 'adminify'),
-						esc_html($this->server_info->get_wp_version())
-					);
-				} else {
-					echo sprintf(
-						'<span>%1$s</span><span>%2$s</span>',
-						esc_html__('WordPress: v', 'adminify'),
-						esc_html($this->server_info->get_wp_version())
-					);
-				}
+			if ( is_rtl() ) {
+				printf(
+					'<span>%2$s</span><span>%1$s</span>',
+					esc_html__( 'WordPress: v', 'adminify' ),
+					esc_html( get_bloginfo( 'version' ) )
+				);
+			} else {
+				printf(
+					'<span>%1$s</span><span>%2$s</span>',
+					esc_html__( 'WordPress: v', 'adminify' ),
+					esc_html( get_bloginfo( 'version' ) )
+				);
+			}
 			?>
 		</div>
-	<?php
+		<?php
 	}
 
 	/**
 	 * Memory Usage
 	 */
 	public function memory_usage() {
-		$memory_usage        = $this->server_info->get_wp_memory_usage();
-		$memory_limit        = $memory_usage['MemLimitFormat'];
-		$memory_usage_format = $memory_usage['MemUsageFormat'];
-		// $memory_usage_percentage = $memory_usage['MemUsageCalc'];
-		$memory_usage_percentage = ServerInfo::memory_usage_percentage();
+		$memory                  = $this->server_info()->memory();
+		$memory_limit            = $this->memory_size( $memory['limit'] );
+		$memory_usage_format     = size_format( $memory['used'] );
+		$memory_usage_percentage = (int) $memory['percent'];
 
-		if ($memory_usage_percentage <= 65) {
+		if ( $memory_usage_percentage <= 65 ) {
 			$memory_status = '#00BA88';
-		} elseif ($memory_usage_percentage > 65 && $memory_usage_percentage < 85) {
+		} elseif ( $memory_usage_percentage < 85 ) {
 			$memory_status = '#ffe08a';
-		} elseif ($memory_usage_percentage > 85) {
+		} else {
 			$memory_status = '#f14668';
-		} ?>
+		}
+		?>
 		<div class="adminify-system-info">
 			<?php
-				if (is_rtl()) {
-					echo sprintf(
-						wp_kses_post('<span>%2$s of %3$s <span class="adminify-info-status" style="background:%4$s">%5$s</span></span><span>%1$s</span>'),
-						esc_html__('WP Memory Usage: ', 'adminify'),
-						esc_html($memory_usage_format),
-						esc_html($memory_limit),
-						esc_html($memory_status),
-						esc_html($memory_usage_percentage) . '%'
-					);
-				} else {
-					echo sprintf(
-						wp_kses_post('<span>%1$s</span><span>%2$s of %3$s <span class="adminify-info-status" style="background:%4$s">%5$s</span></span>'),
-						esc_html__('WP Memory Usage: ', 'adminify'),
-						esc_html($memory_usage_format),
-						esc_html($memory_limit),
-						esc_html($memory_status),
-						esc_html($memory_usage_percentage) . '%'
-					);
-				}
+			if ( is_rtl() ) {
+				printf(
+					wp_kses_post( '<span>%2$s of %3$s <span class="adminify-info-status" style="background:%4$s">%5$s</span></span><span>%1$s</span>' ),
+					esc_html__( 'WP Memory Usage: ', 'adminify' ),
+					esc_html( $memory_usage_format ),
+					esc_html( $memory_limit ),
+					esc_html( $memory_status ),
+					esc_html( $memory_usage_percentage ) . '%'
+				);
+			} else {
+				printf(
+					wp_kses_post( '<span>%1$s</span><span>%2$s of %3$s <span class="adminify-info-status" style="background:%4$s">%5$s</span></span>' ),
+					esc_html__( 'WP Memory Usage: ', 'adminify' ),
+					esc_html( $memory_usage_format ),
+					esc_html( $memory_limit ),
+					esc_html( $memory_status ),
+					esc_html( $memory_usage_percentage ) . '%'
+				);
+			}
 			?>
-			</span>
 		</div>
-	<?php
+		<?php
+	}
+
+	/**
+	 * A memory size for the footer; null is no limit.
+	 *
+	 * @param int|null $bytes Bytes.
+	 * @return string
+	 */
+	private function memory_size( $bytes ) {
+		return null === $bytes ? __( 'Unlimited', 'adminify' ) : (string) size_format( $bytes );
 	}
 
 	/**
 	 * Memory Limit
 	 */
 	public function memory_limit() {
-		$memory_limit = $this->server_info->get_wp_memory_usage();
-
-		$memory_limit = $memory_limit['MemLimitFormat']; ?>
+		$memory_limit = $this->memory_size( $this->server_info()->memory()['limit'] );
+		?>
 
 		<div class="adminify-system-info">
 			<?php
-			if (is_rtl()) {
-				echo sprintf(
+			if ( is_rtl() ) {
+				printf(
 					'<span>%2$s</span><span>%1$s</span>',
-					esc_html__('WP Memory Limit: ', 'adminify'),
-					esc_html($memory_limit)
+					esc_html__( 'WP Memory Limit: ', 'adminify' ),
+					esc_html( $memory_limit )
 				);
 			} else {
-				echo sprintf(
+				printf(
 					'<span>%1$s</span><span>%2$s</span>',
-					esc_html__('WP Memory Limit: ', 'adminify'),
-					esc_html($memory_limit)
+					esc_html__( 'WP Memory Limit: ', 'adminify' ),
+					esc_html( $memory_limit )
 				);
 			}
 			?>
 		</div>
-	<?php
+		<?php
 	}
 
 
@@ -326,71 +356,97 @@ class AdminFooterText extends AdminSettingsModel
 	 * Memory Limit
 	 */
 	public function memory_available() {
-		$memory_available = $this->server_info->get_wp_memory_usage();
-		$memory_available = rtrim($memory_available['MemLimitGet'], 'MB') - rtrim($memory_available['MemUsageFormat'], 'MB'); ?>
+		$memory           = $this->server_info()->memory();
+		$memory_available = $this->memory_size( null === $memory['limit'] ? null : max( 0, $memory['limit'] - $memory['used'] ) );
+		?>
 
 		<div class="adminify-system-info">
 			<?php
-			if (is_rtl()) {
-				echo sprintf(
+			if ( is_rtl() ) {
+				printf(
 					'<span>%2$s</span><span>%1$s</span>',
-					esc_html__('WP Memory Available: ', 'adminify'),
-					esc_html($memory_available)
+					esc_html__( 'WP Memory Available: ', 'adminify' ),
+					esc_html( $memory_available )
 				);
 			} else {
-				echo sprintf(
+				printf(
 					'<span>%1$s</span><span>%2$s</span>',
-					esc_html__('WP Memory Available: ', 'adminify'),
-					esc_html($memory_available)
+					esc_html__( 'WP Memory Available: ', 'adminify' ),
+					esc_html( $memory_available )
 				);
 			}
-			?>MB
+			?>
 		</div>
-	<?php
+		<?php
 	}
 
 
+	/**
+	 * The footer a screen prints, for UI Builder's canvas, where admin_footer_text never runs.
+	 *
+	 * @return string
+	 */
+	public static function html() {
+		if ( '' === self::$wp_default_footer_text ) {
+			// Core's own string and domain, so it reads as a real screen's, translated.
+			/* translators: %s: https://wordpress.org/ */
+			$thanks                       = __( 'Thank you for creating with <a href="%s">WordPress</a>.', 'default' ); // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch
+			self::$wp_default_footer_text = '<span id="footer-thankyou">' . sprintf( $thanks, esc_url( __( 'https://wordpress.org/', 'default' ) ) ) . '</span>'; // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch
+		}
+
+		ob_start();
+		( new self( false ) )->change_admin_footer( '' );
+
+		return (string) ob_get_clean();
+	}
+
 	/** Admin Footer Text **/
-	public function change_admin_footer($footer_text) { ?>
+	public function change_admin_footer( $footer_text ) {
+
+		?>
 
 		<div class="adminify--footer">
-			<?php $this->change_admin_footer_text();
-			if ( !empty($this->options) ) { ?>
+			<?php
+			$this->change_admin_footer_text();
+			if ( ! empty( $this->options ) ) {
+				?>
 
 				<div class="adminify-footer-right">
 					<div class="adminify-system-info-col">
 						<?php
-							if ( in_array('ip_address', $this->options ) ) {
-								$this->ip_address();
-							}
+						if ( in_array( 'ip_address', $this->options ) ) {
+							$this->ip_address();
+						}
 
-							if ( in_array('php_version', $this->options ) ) {
-								$this->php_version();
-							}
+						if ( in_array( 'php_version', $this->options ) ) {
+							$this->php_version();
+						}
 
-							if ( in_array('wp_version', $this->options ) ) {
-								$this->default_wp_version();
-							}
+						if ( in_array( 'wp_version', $this->options ) ) {
+							$this->default_wp_version();
+						}
 						?>
 					</div>
 					<div class="adminify-system-info-col">
 						<?php
-							if ( in_array('memory_usage', $this->options ) ) {
-								$this->memory_usage();
-							}
+						if ( in_array( 'memory_usage', $this->options ) ) {
+							$this->memory_usage();
+						}
 
-							if ( in_array('memory_limit', $this->options ) ) {
-								$this->memory_limit();
-							}
+						if ( in_array( 'memory_limit', $this->options ) ) {
+							$this->memory_limit();
+						}
 
-							if ( in_array('memory_available', $this->options ) ) {
-								$this->memory_available();
-							}
+						if ( in_array( 'memory_available', $this->options ) ) {
+							$this->memory_available();
+						}
 						?>
 					</div>
 				</div>
-				<?php return $footer_text;
-			} ?>
+				<?php
+				return $footer_text;
+			}
+			?>
 		</div>
 		<?php
 		// Nothing, return blank

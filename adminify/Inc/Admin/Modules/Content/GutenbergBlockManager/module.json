@@ -1,0 +1,7 @@
+{
+  "slug": "gutenberg-block-manager",
+  "name": "Gutenberg Block Manager",
+  "description": "Choose which blocks the editor offers, for everyone or for chosen roles, and start people off without fullscreen or the welcome guide.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\GutenbergBlockManager\\GutenbergBlockManager"
+}

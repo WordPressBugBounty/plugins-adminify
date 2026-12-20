@@ -1,0 +1,11 @@
+{
+  "slug": "replace-media",
+  "name": "Replace Media",
+  "description": "Swap a media file for a new one while its URL, ID and metadata stay the same.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\ReplaceMedia\\ReplaceMedia",
+  "pro": true,
+  "links": {
+    "docs": "/adminify/media/replace-media"
+  }
+}

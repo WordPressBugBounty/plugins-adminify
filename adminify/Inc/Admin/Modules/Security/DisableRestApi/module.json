@@ -1,0 +1,7 @@
+{
+  "slug": "disable-rest-api",
+  "name": "Disable REST API",
+  "description": "Restrict the REST API to logged-in users and remove its links from the page head, HTTP headers and RSD.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\DisableRestApi\\DisableRestApi"
+}

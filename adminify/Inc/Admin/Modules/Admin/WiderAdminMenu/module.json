@@ -1,0 +1,7 @@
+{
+  "slug": "wider-admin-menu",
+  "name": "Wider Admin Menu",
+  "description": "Widen the wp-admin sidebar menu so long menu names fit on one line.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\WiderAdminMenu\\WiderAdminMenu"
+}

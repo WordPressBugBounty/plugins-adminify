@@ -1,0 +1,1603 @@
+{
+    "schema_version": 1,
+    "database_version": "2026-08-13.001-bundled",
+    "generated_at": "2026-08-13T00:00:00Z",
+    "next_check_after": "2026-08-14T00:00:00Z",
+    "bots": [
+        {
+            "id": "openai-gptbot",
+            "name": "GPTBot",
+            "owner": "OpenAI",
+            "owner_url": "https://platform.openai.com/docs/gptbot",
+            "category": "training-crawler",
+            "description": "OpenAI's web crawler used to train and improve AI models. Respects robots.txt directives.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "GPTBot/"
+                }
+            ],
+            "verification": {
+                "method": "ip-list",
+                "source": "https://openai.com/gptbot.json",
+                "ttl_seconds": 86400
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block GPTBot may not appear in ChatGPT search results or be cited by ChatGPT.",
+            "robots_txt_token": "GPTBot",
+            "first_seen": "2023-08-08",
+            "schema_version": 1
+        },
+        {
+            "id": "openai-chatgpt-user",
+            "name": "ChatGPT-User",
+            "owner": "OpenAI",
+            "owner_url": "https://platform.openai.com/docs/bots",
+            "category": "retrieval-on-demand",
+            "description": "Fetches pages on behalf of a user who explicitly asked ChatGPT to read a URL. Not used for training.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "ChatGPT-User/"
+                }
+            ],
+            "verification": {
+                "method": "ip-list",
+                "source": "https://openai.com/chatgpt-user.json",
+                "ttl_seconds": 86400
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block ChatGPT-User cannot be read by ChatGPT when a user asks about your URL.",
+            "robots_txt_token": "ChatGPT-User",
+            "first_seen": "2023-08-08",
+            "schema_version": 1
+        },
+        {
+            "id": "openai-oai-searchbot",
+            "name": "OAI-SearchBot",
+            "owner": "OpenAI",
+            "owner_url": "https://platform.openai.com/docs/bots",
+            "category": "ai-search-index",
+            "description": "OpenAI's search-engine indexer. Drives traffic from ChatGPT and SearchGPT to your site.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "OAI-SearchBot/"
+                }
+            ],
+            "verification": {
+                "method": "ip-list",
+                "source": "https://openai.com/searchbot.json",
+                "ttl_seconds": 86400
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block OAI-SearchBot will not appear in ChatGPT search results.",
+            "robots_txt_token": "OAI-SearchBot",
+            "first_seen": "2024-08-08",
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-claudebot",
+            "name": "ClaudeBot",
+            "owner": "Anthropic",
+            "owner_url": "https://docs.anthropic.com/en/docs/agents-and-tools/claude-bot",
+            "category": "training-crawler",
+            "description": "Anthropic's web crawler used to train Claude. Respects robots.txt.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "ClaudeBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block ClaudeBot may not be cited by Claude.",
+            "robots_txt_token": "ClaudeBot",
+            "first_seen": "2024-04-01",
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-claudebot-user",
+            "name": "ClaudeBot-User",
+            "owner": "Anthropic",
+            "owner_url": "https://docs.anthropic.com/",
+            "category": "retrieval-on-demand",
+            "description": "Fetches pages on behalf of Claude users who explicitly request a URL.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "ClaudeBot-User/"
+                },
+                {
+                    "type": "substring",
+                    "value": "Claude-User/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Claude-User",
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-claude-web",
+            "name": "Claude-Web",
+            "owner": "Anthropic",
+            "owner_url": "https://docs.anthropic.com/",
+            "category": "retrieval-on-demand",
+            "description": "DEPRECATED, Anthropic has retired this UA. Superseded by ClaudeBot-User / claude-code. Retained in catalog to log any residual legacy traffic.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Claude-Web/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "log-only",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-ai",
+            "name": "anthropic-ai",
+            "owner": "Anthropic",
+            "owner_url": "https://docs.anthropic.com/",
+            "category": "training-crawler",
+            "description": "DEPRECATED, Anthropic has retired this UA. Superseded by ClaudeBot. Retained in catalog to log any residual legacy traffic.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "anthropic-ai/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "log-only",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "google-inspectiontool",
+            "name": "Google-InspectionTool",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers#google-inspectiontool",
+            "category": "search-index",
+            "description": "Google Search Console's URL Inspection tool, fires when a site owner tests a live URL from GSC. Uses the same IP ranges and reverse-DNS as Googlebot.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Google-InspectionTool/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".google.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "blocking_consequence": "Blocking Google-InspectionTool prevents site owners from validating their own URLs in Google Search Console.",
+            "robots_txt_token": "Google-InspectionTool",
+            "schema_version": 1
+        },
+        {
+            "id": "google-googlebot",
+            "name": "Googlebot",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/googlebot",
+            "category": "search-index",
+            "description": "Google's primary search engine crawler. Drives organic search traffic.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Googlebot/"
+                },
+                {
+                    "type": "regex",
+                    "value": "Googlebot(?!-)"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "blocking_consequence": "Sites that block Googlebot will be removed from Google Search results.",
+            "robots_txt_token": "Googlebot",
+            "schema_version": 1
+        },
+        {
+            "id": "google-googlebot-image",
+            "name": "Googlebot-Image",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/googlebot",
+            "category": "search-index",
+            "description": "Google's image search crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Googlebot-Image/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "robots_txt_token": "Googlebot-Image",
+            "schema_version": 1
+        },
+        {
+            "id": "google-google-extended",
+            "name": "Google-Extended",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "training-crawler",
+            "description": "Google's signal for training Bard, Gemini, and other AI models. Same crawler as Googlebot, block this in robots.txt to opt out of AI training without losing Search.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Google-Extended"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Blocking Google-Extended opts you out of Gemini training. Does not affect Google Search ranking.",
+            "robots_txt_token": "Google-Extended",
+            "schema_version": 1
+        },
+        {
+            "id": "google-googleother",
+            "name": "GoogleOther",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "training-crawler",
+            "description": "Google's general-purpose internal crawler. Used for one-off research, including AI model development.",
+            "ua_patterns": [
+                {
+                    "type": "regex",
+                    "value": "GoogleOther(?!-AI)"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "GoogleOther",
+            "schema_version": 1
+        },
+        {
+            "id": "microsoft-bingbot",
+            "name": "Bingbot",
+            "owner": "Microsoft",
+            "owner_url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use",
+            "category": "search-index",
+            "description": "Microsoft Bing's search engine crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "bingbot/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".search.msn.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "blocking_consequence": "Sites that block Bingbot will be removed from Bing Search and Copilot citations.",
+            "robots_txt_token": "bingbot",
+            "schema_version": 1
+        },
+        {
+            "id": "apple-applebot",
+            "name": "Applebot",
+            "owner": "Apple",
+            "owner_url": "https://support.apple.com/en-us/HT204683",
+            "category": "search-index",
+            "description": "Apple's web crawler powering Siri, Spotlight, and Safari Suggestions.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Applebot/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".applebot.apple.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "robots_txt_token": "Applebot",
+            "schema_version": 1
+        },
+        {
+            "id": "apple-applebot-extended",
+            "name": "Applebot-Extended",
+            "owner": "Apple",
+            "owner_url": "https://support.apple.com/en-us/119829",
+            "category": "ai-search-index",
+            "description": "Apple's signal for using crawled data in AI features (Apple Intelligence).",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Applebot-Extended"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".applebot.apple.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Blocking Applebot-Extended opts you out of Apple Intelligence training. Does not affect Spotlight or Siri Suggestions.",
+            "robots_txt_token": "Applebot-Extended",
+            "schema_version": 1
+        },
+        {
+            "id": "perplexity-bot",
+            "name": "PerplexityBot",
+            "owner": "Perplexity",
+            "owner_url": "https://docs.perplexity.ai/guides/bots",
+            "category": "ai-search-index",
+            "description": "Perplexity's search-engine indexer. Drives traffic from Perplexity citations to your site.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "PerplexityBot/"
+                }
+            ],
+            "verification": {
+                "method": "ip-list",
+                "source": "https://perplexity.ai/perplexitybot.json",
+                "ttl_seconds": 86400
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block PerplexityBot will not appear in Perplexity search results.",
+            "robots_txt_token": "PerplexityBot",
+            "schema_version": 1
+        },
+        {
+            "id": "perplexity-user",
+            "name": "Perplexity-User",
+            "owner": "Perplexity",
+            "owner_url": "https://docs.perplexity.ai/guides/bots",
+            "category": "retrieval-on-demand",
+            "description": "Fetches pages on behalf of Perplexity users who explicitly request a URL.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Perplexity-User/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Perplexity-User",
+            "schema_version": 1
+        },
+        {
+            "id": "bytedance-bytespider",
+            "name": "Bytespider",
+            "owner": "ByteDance",
+            "owner_url": "https://www.bytedance.com/",
+            "category": "training-crawler",
+            "description": "ByteDance's training crawler (parent of TikTok). Known for aggressive crawling.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Bytespider"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Bytespider",
+            "schema_version": 1
+        },
+        {
+            "id": "meta-facebookbot",
+            "name": "FacebookBot",
+            "owner": "Meta",
+            "owner_url": "https://developers.facebook.com/docs/sharing/bot/",
+            "category": "training-crawler",
+            "description": "Meta's training crawler for Llama and other Meta AI models.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "FacebookBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "FacebookBot",
+            "schema_version": 1
+        },
+        {
+            "id": "meta-external-agent",
+            "name": "Meta-ExternalAgent",
+            "owner": "Meta",
+            "owner_url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+            "category": "training-crawler",
+            "description": "Meta's training crawler for AI products including Llama.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "meta-externalagent"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "meta-externalagent",
+            "schema_version": 1
+        },
+        {
+            "id": "commoncrawl-ccbot",
+            "name": "CCBot",
+            "owner": "Common Crawl",
+            "owner_url": "https://commoncrawl.org/",
+            "category": "dataset-scraper",
+            "description": "Common Crawl's open dataset crawler. Used by many AI training pipelines.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "CCBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Common Crawl data feeds many AI training pipelines, including GPT, Claude, and Llama foundations.",
+            "robots_txt_token": "CCBot",
+            "schema_version": 1
+        },
+        {
+            "id": "duckduckgo-bot",
+            "name": "DuckDuckBot",
+            "owner": "DuckDuckGo",
+            "owner_url": "https://duckduckgo.com/duckduckbot",
+            "category": "search-index",
+            "description": "DuckDuckGo's search engine crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "DuckDuckBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "robots_txt_token": "DuckDuckBot",
+            "schema_version": 1
+        },
+        {
+            "id": "amazonbot",
+            "name": "Amazonbot",
+            "owner": "Amazon",
+            "owner_url": "https://developer.amazon.com/amazonbot",
+            "category": "training-crawler",
+            "description": "Amazon's crawler powering Alexa Answers and Amazon AI products.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Amazonbot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Amazonbot",
+            "schema_version": 1
+        },
+        {
+            "id": "you-com",
+            "name": "YouBot",
+            "owner": "You.com",
+            "owner_url": "https://about.you.com/youbot",
+            "category": "ai-search-index",
+            "description": "You.com's AI search engine crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "YouBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "YouBot",
+            "schema_version": 1
+        },
+        {
+            "id": "diffbot",
+            "name": "Diffbot",
+            "owner": "Diffbot",
+            "owner_url": "https://www.diffbot.com/dev/docs/",
+            "category": "dataset-scraper",
+            "description": "Commercial knowledge-graph crawler used by enterprises and AI systems.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Diffbot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Diffbot",
+            "schema_version": 1
+        },
+        {
+            "id": "petalbot",
+            "name": "PetalBot",
+            "owner": "Huawei",
+            "owner_url": "https://aspiegel.com/petalbot",
+            "category": "training-crawler",
+            "description": "Huawei's Petal search and AI crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "PetalBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "PetalBot",
+            "schema_version": 1
+        },
+        {
+            "id": "imagesift",
+            "name": "ImagesiftBot",
+            "owner": "Imagesift / TheHive.ai",
+            "owner_url": "https://imagesift.com/about",
+            "category": "dataset-scraper",
+            "description": "Image dataset crawler for reverse-image search and AI training.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "ImagesiftBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "ImagesiftBot",
+            "schema_version": 1
+        },
+        {
+            "id": "ai2-bot",
+            "name": "ai2bot",
+            "owner": "Allen Institute for AI",
+            "owner_url": "https://allenai.org/",
+            "category": "training-crawler",
+            "description": "Allen Institute for AI research crawler, used to build open datasets like Dolma.",
+            "ua_patterns": [
+                {
+                    "type": "regex",
+                    "value": "ai2bot(?!-dolma)"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "ai2bot",
+            "schema_version": 1
+        },
+        {
+            "id": "cohere-ai",
+            "name": "Cohere-AI",
+            "owner": "Cohere",
+            "owner_url": "https://cohere.com/",
+            "category": "training-crawler",
+            "description": "Cohere's training data crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "cohere-ai"
+                },
+                {
+                    "type": "substring",
+                    "value": "Cohere-AI"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Cohere-AI",
+            "schema_version": 1
+        },
+        {
+            "id": "duckduckgo-assist",
+            "name": "DuckAssistBot",
+            "owner": "DuckDuckGo",
+            "owner_url": "https://duckduckgo.com/duckassistbot",
+            "category": "ai-search-index",
+            "description": "DuckDuckGo's AI-assist crawler powering DuckAssist answers.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "DuckAssistBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "DuckAssistBot",
+            "schema_version": 1
+        },
+        {
+            "id": "microsoft-copilot",
+            "name": "MicrosoftCopilotBot",
+            "owner": "Microsoft",
+            "owner_url": "https://www.microsoft.com/en-us/bing/blog/article/m365-copilot-bot",
+            "category": "ai-search-index",
+            "description": "Microsoft Copilot's web crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "MicrosoftCopilotBot"
+                },
+                {
+                    "type": "substring",
+                    "value": "CopilotBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "MicrosoftCopilotBot",
+            "schema_version": 1
+        },
+        {
+            "id": "google-googlebot-video",
+            "name": "Googlebot-Video",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/googlebot",
+            "category": "search-index",
+            "description": "Google's video search crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Googlebot-Video/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "robots_txt_token": "Googlebot-Video",
+            "schema_version": 1
+        },
+        {
+            "id": "google-googlebot-news",
+            "name": "Googlebot-News",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/googlebot",
+            "category": "search-index",
+            "description": "Google News crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Googlebot-News"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": true,
+            "robots_txt_token": "Googlebot-News",
+            "schema_version": 1
+        },
+        {
+            "id": "google-storebot",
+            "name": "Storebot-Google",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "search-index",
+            "description": "Google's shopping graph crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Storebot-Google/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "Storebot-Google",
+            "schema_version": 1
+        },
+        {
+            "id": "google-apis",
+            "name": "APIs-Google",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "retrieval-on-demand",
+            "description": "Used to deliver push notifications from Google APIs to subscribed servers.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "APIs-Google"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "google-mediapartners",
+            "name": "Mediapartners-Google",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "search-index",
+            "description": "Crawler for Google AdSense relevance scoring.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Mediapartners-Google"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "google-adsbot",
+            "name": "AdsBot-Google",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "search-index",
+            "description": "Checks landing page quality for Google Ads.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "AdsBot-Google"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "AdsBot-Google",
+            "schema_version": 1
+        },
+        {
+            "id": "google-googleother-ai",
+            "name": "GoogleOther-AI",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "training-crawler",
+            "description": "Google's AI-specific training data crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "GoogleOther-AI"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "GoogleOther-AI",
+            "schema_version": 1
+        },
+        {
+            "id": "microsoft-bingpreview",
+            "name": "BingPreview",
+            "owner": "Microsoft",
+            "owner_url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use",
+            "category": "search-index",
+            "description": "Bing's page-preview rendering crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "BingPreview/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".search.msn.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "microsoft-adidxbot",
+            "name": "adidxbot",
+            "owner": "Microsoft",
+            "owner_url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use",
+            "category": "search-index",
+            "description": "Microsoft Advertising crawler for ad relevance.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "adidxbot/"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".search.msn.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "meta-external-fetcher",
+            "name": "Meta-ExternalFetcher",
+            "owner": "Meta",
+            "owner_url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+            "category": "retrieval-on-demand",
+            "description": "Fetches URLs on demand for Meta AI products (chat assistants etc.).",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "meta-externalfetcher"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "robots_txt_token": "meta-externalfetcher",
+            "schema_version": 1
+        },
+        {
+            "id": "meta-facebookexternalhit",
+            "name": "facebookexternalhit",
+            "owner": "Meta",
+            "owner_url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+            "category": "retrieval-on-demand",
+            "description": "Generates Facebook / Instagram / WhatsApp link previews.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "facebookexternalhit/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "bytedance-tiktokspider",
+            "name": "TikTokSpider",
+            "owner": "ByteDance",
+            "owner_url": "https://www.bytedance.com/",
+            "category": "training-crawler",
+            "description": "ByteDance's TikTok-branded training crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "TikTokSpider"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "openai-operator",
+            "name": "OperatorAgent",
+            "owner": "OpenAI",
+            "owner_url": "https://openai.com/index/introducing-operator/",
+            "category": "agent-browser",
+            "description": "OpenAI's autonomous browsing agent. Acts on behalf of a user, clicks links, fills forms, transacts.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "OperatorAgent/"
+                },
+                {
+                    "type": "substring",
+                    "value": "ChatGPT-Operator"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Blocking agent browsers prevents OpenAI users from using ChatGPT Agent / Operator to interact with your site.",
+            "schema_version": 1
+        },
+        {
+            "id": "openai-chatgpt-atlas",
+            "name": "ChatGPT-Atlas",
+            "owner": "OpenAI",
+            "owner_url": "https://platform.openai.com/docs/bots",
+            "category": "agent-browser",
+            "description": "OpenAI's Atlas-branded agent browser.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "ChatGPT-Atlas"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-computer-use",
+            "name": "Claude-Computer-Use",
+            "owner": "Anthropic",
+            "owner_url": "https://docs.anthropic.com/en/docs/build-with-claude/computer-use",
+            "category": "agent-browser",
+            "description": "Anthropic's computer-use agent that controls a browser on behalf of a Claude user.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Claude-Computer-Use"
+                },
+                {
+                    "type": "substring",
+                    "value": "ClaudeComputerUse"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "mistral-bot",
+            "name": "MistralBot",
+            "owner": "Mistral AI",
+            "owner_url": "https://docs.mistral.ai/robots",
+            "category": "training-crawler",
+            "description": "Mistral AI's user-initiated fetcher. Vendor-canonical UA is MistralAI-User; older builds also emit MistralBot.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "MistralAI-User"
+                },
+                {
+                    "type": "substring",
+                    "value": "MistralBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "phind",
+            "name": "PhindBot",
+            "owner": "Phind",
+            "owner_url": "https://phind.com/",
+            "category": "ai-search-index",
+            "description": "Developer-focused AI search engine crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "PhindBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "iask-ai",
+            "name": "iAsk",
+            "owner": "iAsk.ai",
+            "owner_url": "https://iask.ai/",
+            "category": "ai-search-index",
+            "description": "AI-powered answer engine crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "iAskAi"
+                },
+                {
+                    "type": "substring",
+                    "value": "iAsk-AI"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "komo",
+            "name": "Komo",
+            "owner": "Komo",
+            "owner_url": "https://komo.ai/",
+            "category": "ai-search-index",
+            "description": "AI search engine crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "KomoBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "liner",
+            "name": "Liner",
+            "owner": "Liner",
+            "owner_url": "https://getliner.com/",
+            "category": "ai-search-index",
+            "description": "AI search and reading assistant crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "LinerBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "brave-leo",
+            "name": "Brave Leo",
+            "owner": "Brave Software",
+            "owner_url": "https://brave.com/leo/",
+            "category": "ai-search-index",
+            "description": "Brave Browser's built-in AI assistant.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Brave-Leo"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "andi",
+            "name": "Andi",
+            "owner": "Andi",
+            "owner_url": "https://andisearch.com/",
+            "category": "ai-search-index",
+            "description": "Privacy-focused AI search engine.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "AndiBot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "timpibot",
+            "name": "Timpibot",
+            "owner": "Timpi",
+            "owner_url": "https://timpi.io/",
+            "category": "dataset-scraper",
+            "description": "Search index dataset crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Timpibot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "omgilibot",
+            "name": "Omgilibot",
+            "owner": "Webz.io",
+            "owner_url": "https://webz.io/",
+            "category": "dataset-scraper",
+            "description": "Webz.io commercial news / forum / blog dataset crawler.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Omgilibot"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "ai2-bot-dolma",
+            "name": "ai2bot-dolma",
+            "owner": "Allen Institute for AI",
+            "owner_url": "https://allenai.org/",
+            "category": "training-crawler",
+            "description": "Allen Institute's Dolma dataset crawler, open AI training data.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "ai2bot-dolma"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-claude-searchbot",
+            "name": "Claude-SearchBot",
+            "owner": "Anthropic",
+            "owner_url": "https://support.claude.com/en/articles/8896518",
+            "category": "ai-search-index",
+            "description": "Anthropic's search indexer. Feeds pages into Claude's search-with-citations results.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Claude-SearchBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block Claude-SearchBot will not be cited in Claude's search results.",
+            "robots_txt_token": "Claude-SearchBot",
+            "first_seen": "2026-02-01",
+            "schema_version": 1
+        },
+        {
+            "id": "anthropic-claude-code",
+            "name": "claude-code",
+            "owner": "Anthropic",
+            "owner_url": "https://docs.claude.com/en/docs/claude-code/overview",
+            "category": "retrieval-on-demand",
+            "description": "Claude Code CLI fetching a URL a developer explicitly asked about. User-initiated developer traffic.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "claude-code/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Developers using Claude Code cannot fetch pages from your site as part of coding tasks.",
+            "robots_txt_token": null,
+            "first_seen": "2025-02-24",
+            "schema_version": 1
+        },
+        {
+            "id": "moonshot-kimibot",
+            "name": "KimiBot",
+            "owner": "Moonshot AI",
+            "owner_url": "https://www.kimi.com/policies/kimi-crawlers",
+            "category": "training-crawler",
+            "description": "Moonshot AI's Kimi web crawler used to train Kimi models. Chinese AI vendor.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "KimiBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "log-only",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block KimiBot are excluded from Kimi's training corpus.",
+            "robots_txt_token": "KimiBot",
+            "first_seen": "2025-01-01",
+            "schema_version": 1
+        },
+        {
+            "id": "moonshot-kimi-user",
+            "name": "Kimi-User",
+            "owner": "Moonshot AI",
+            "owner_url": "https://www.kimi.com/policies/kimi-crawlers",
+            "category": "retrieval-on-demand",
+            "description": "Fetches pages on behalf of Kimi users who explicitly request a URL.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Kimi-User/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Kimi users cannot read your URL when they ask Kimi about it.",
+            "robots_txt_token": "Kimi-User",
+            "first_seen": "2025-01-01",
+            "schema_version": 1
+        },
+        {
+            "id": "moonshot-kimi-searchbot",
+            "name": "Kimi-SearchBot",
+            "owner": "Moonshot AI",
+            "owner_url": "https://www.kimi.com/policies/kimi-crawlers",
+            "category": "ai-search-index",
+            "description": "Moonshot AI's search indexer. Feeds pages into Kimi's search-with-citations results.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Kimi-SearchBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "log-only",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block Kimi-SearchBot will not be cited in Kimi's search results.",
+            "robots_txt_token": "Kimi-SearchBot",
+            "first_seen": "2025-01-01",
+            "schema_version": 1
+        },
+        {
+            "id": "mistral-ai-index",
+            "name": "MistralAI-Index",
+            "owner": "Mistral AI",
+            "owner_url": "https://docs.mistral.ai/robots",
+            "category": "ai-search-index",
+            "description": "Mistral AI's search indexer. Distinct from MistralAI-User (retrieval-on-demand).",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "MistralAI-Index/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block MistralAI-Index will not appear in Mistral's search results.",
+            "robots_txt_token": "MistralAI-Index",
+            "first_seen": "2026-01-01",
+            "schema_version": 1
+        },
+        {
+            "id": "yandex-additional",
+            "name": "YandexAdditional",
+            "owner": "Yandex",
+            "owner_url": "https://yandex.com/support/webmaster/en/robot-workings/user-agent.html",
+            "category": "ai-search-index",
+            "description": "Yandex's crawler for YandexGPT search grounding. Enforces AI-use robots.txt rules on already-indexed pages.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "YandexAdditional/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block YandexAdditional will not be cited in YandexGPT.",
+            "robots_txt_token": "YandexAdditional",
+            "first_seen": "2024-06-01",
+            "schema_version": 1
+        },
+        {
+            "id": "yandex-additional-bot",
+            "name": "YandexAdditionalBot",
+            "owner": "Yandex",
+            "owner_url": "https://yandex.com/support/webmaster/en/robot-workings/user-agent.html",
+            "category": "retrieval-on-demand",
+            "description": "Retrieves content for YandexGPT quick answers when a user asks about a specific URL.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "YandexAdditionalBot/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "YandexGPT cannot read your URL when a user asks about it.",
+            "robots_txt_token": "YandexAdditionalBot",
+            "first_seen": "2024-06-01",
+            "schema_version": 1
+        },
+        {
+            "id": "google-cloudvertexbot",
+            "name": "Google-CloudVertexBot",
+            "owner": "Google",
+            "owner_url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+            "category": "training-crawler",
+            "description": "Vertex AI Agent site-owner-requested crawler. Fetches your site on behalf of a Vertex AI agent you have configured.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Google-CloudVertexBot"
+                }
+            ],
+            "verification": {
+                "method": "reverse-dns",
+                "expected_suffix": ".googlebot.com",
+                "ttl_seconds": 3600
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Vertex AI agents you configure cannot fetch pages from your site.",
+            "robots_txt_token": "Google-CloudVertexBot",
+            "first_seen": "2024-11-01",
+            "schema_version": 1
+        },
+        {
+            "id": "meta-webindexer",
+            "name": "meta-webindexer",
+            "owner": "Meta",
+            "owner_url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+            "category": "ai-search-index",
+            "description": "Meta's AI search indexer. Distinct from FacebookBot (training) and Meta-ExternalAgent (also training).",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "meta-webindexer/"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block meta-webindexer will not appear in Meta AI search results.",
+            "robots_txt_token": "meta-webindexer",
+            "first_seen": "2025-01-01",
+            "schema_version": 1
+        },
+        {
+            "id": "baidu-baiduspider",
+            "name": "Baiduspider",
+            "owner": "Baidu",
+            "owner_url": "https://help.baidu.com/question?prod_id=99&class=0&id=3001",
+            "category": "search-index",
+            "description": "Baidu's general search crawler. Baidu's ERNIE AI grounds on Baidu's search index.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "Baiduspider"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "log-only",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block Baiduspider are removed from Baidu Search and ERNIE citations.",
+            "robots_txt_token": "Baiduspider",
+            "first_seen": "2004-01-01",
+            "schema_version": 1
+        },
+        {
+            "id": "cohere-training-data-crawler",
+            "name": "cohere-training-data-crawler",
+            "owner": "Cohere",
+            "owner_url": "https://cohere.com/",
+            "category": "training-crawler",
+            "description": "Cohere's training-data crawler. Distinct from Cohere-AI (general Cohere bot UA).",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "cohere-training-data-crawler"
+                }
+            ],
+            "verification": {
+                "method": "ua-only",
+                "source": null
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Sites that block cohere-training-data-crawler are excluded from Cohere's training corpus.",
+            "robots_txt_token": "cohere-training-data-crawler",
+            "first_seen": "2024-08-01",
+            "schema_version": 1
+        },
+        {
+            "id": "openai-oai-adsbot",
+            "name": "OAI-AdsBot",
+            "owner": "OpenAI",
+            "owner_url": "https://openai.com/adsbot",
+            "category": "retrieval-on-demand",
+            "description": "OpenAI's ads landing-page validator. Fetches pages that ChatGPT ads link to.",
+            "ua_patterns": [
+                {
+                    "type": "substring",
+                    "value": "OAI-AdsBot/"
+                }
+            ],
+            "verification": {
+                "method": "ip-list",
+                "source": "https://openai.com/adsbot.json",
+                "ttl_seconds": 86400
+            },
+            "default_policy": "allow",
+            "always_allow": false,
+            "blocking_consequence": "Ads linking to your site fail OpenAI's landing-page validation.",
+            "robots_txt_token": "OAI-AdsBot",
+            "first_seen": "2026-03-01",
+            "schema_version": 1
+        }
+    ],
+    "behavioral_rules": []
+}

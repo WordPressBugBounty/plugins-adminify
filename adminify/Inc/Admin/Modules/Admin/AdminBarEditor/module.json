@@ -1,0 +1,8 @@
+{
+  "slug": "admin-bar-editor",
+  "name": "Admin Bar Editor",
+  "description": "Hide the toolbar, per role or everywhere, and edit its items with Admin Bar Editor, installed and opened from here.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminBarEditor\\AdminBarEditor",
+  "related": ["admin/admin-ui-builder", "admin/light-dark-mode"]
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "llms-txt",
+  "name": "LLMs.txt",
+  "description": "Serves /llms.txt, a Markdown map of your site for AI assistants: a summary and links to the posts and terms you pick.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\LlmsTxt\\LlmsTxt",
+  "pro": true
+}

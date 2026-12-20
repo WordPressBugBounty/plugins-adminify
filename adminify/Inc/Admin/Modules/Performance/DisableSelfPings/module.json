@@ -1,0 +1,7 @@
+{
+  "slug": "disable-self-pings",
+  "name": "Disable Self Pings",
+  "description": "Stop WordPress pinging your own site when a post links to it.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\DisableSelfPings\\DisableSelfPings"
+}

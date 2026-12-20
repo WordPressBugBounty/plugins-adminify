@@ -1,0 +1,11 @@
+{
+  "slug": "custom-dashboard-widgets",
+  "name": "Custom Dashboard Widgets",
+  "description": "Add your own widgets to the Dashboard, text, icons, video, shortcodes, RSS feeds or scripts.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\CustomDashboardWidgets\\CustomDashboardWidgets",
+  "page": "wp-adminify-custom-dashboard-widgets",
+  "links": {
+    "docs": "/adminify/admin/custom-dashboard-widgets"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "disable-gutenberg",
+  "name": "Disable Gutenberg",
+  "description": "Turn off the block editor, and drop the block styles Gutenberg adds to the front end.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\DisableGutenberg\\DisableGutenberg",
+  "legacy_path": [
+    "disable_gutenberg",
+    "disable_gutenberg_enable"
+  ],
+  "links": {
+    "video": "https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8",
+    "docs": "/adminify/content/disable-gutenberg"
+  },
+  "related": ["productivity/folders"]
+}

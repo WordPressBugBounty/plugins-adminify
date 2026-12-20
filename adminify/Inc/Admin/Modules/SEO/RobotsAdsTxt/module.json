@@ -1,0 +1,8 @@
+{
+  "slug": "robots-ads-txt",
+  "name": "robots.txt & ads.txt",
+  "description": "Write the site's robots.txt, ads.txt and app-ads.txt here instead of uploading files, and see at once when a real file on disk is being served instead.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\RobotsAdsTxt\\RobotsAdsTxt",
+  "pro": true
+}

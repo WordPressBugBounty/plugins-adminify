@@ -1,0 +1,10 @@
+{
+  "slug": "revisions-control",
+  "name": "Revisions Control",
+  "description": "Cap how many revisions a post keeps, per post type, and slow the autosave interval.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\RevisionsControl\\RevisionsControl",
+  "pro": true,
+  "position": 12,
+  "related": ["performance/database-cleanup", "performance/heartbeat-control"]
+}

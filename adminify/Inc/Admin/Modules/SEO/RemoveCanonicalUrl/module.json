@@ -1,0 +1,7 @@
+{
+  "slug": "remove-canonical-url",
+  "name": "Remove Canonical URL",
+  "description": "Remove the canonical link from the page head, including the one an SEO plugin adds.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\RemoveCanonicalUrl\\RemoveCanonicalUrl"
+}

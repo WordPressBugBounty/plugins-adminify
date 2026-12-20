@@ -1,0 +1,8 @@
+{
+  "slug": "featured-image-column",
+  "name": "Featured Image Column",
+  "description": "Show each post's featured image as a column in post lists.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\FeaturedImageColumn\\FeaturedImageColumn",
+  "pro": true
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "login-redirect",
+  "name": "Login Redirect",
+  "description": "Your own login URL, wp-admin hidden from visitors, and where users land after login, logout or sign-up.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\UsersManagement\\LoginRedirect\\LoginRedirect",
+  "pro": true,
+  "legacy_path": ["redirect_urls_fields", "enable_redirect_urls"],
+  "links": {
+    "docs": "/adminify/users-management/login-redirect"
+  }
+}

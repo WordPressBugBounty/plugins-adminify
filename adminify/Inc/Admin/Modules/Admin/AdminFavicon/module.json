@@ -1,0 +1,11 @@
+{
+  "slug": "admin-favicon",
+  "name": "Admin Favicon",
+  "description": "Show your own favicon in the browser tab on every wp-admin screen.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminFavicon\\AdminFavicon",
+  "pro": true,
+  "links": {
+    "docs": "/adminify/admin/admin-favicon"
+  }
+}

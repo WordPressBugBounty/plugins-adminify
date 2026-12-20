@@ -1,0 +1,8 @@
+{
+  "slug": "missed-schedule",
+  "name": "Missed Schedule Publisher",
+  "description": "Publishes scheduled posts that missed their time because nobody visited when WP-Cron should have run, checked at most once a minute.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\MissedSchedule\\MissedSchedule",
+  "pro": true
+}

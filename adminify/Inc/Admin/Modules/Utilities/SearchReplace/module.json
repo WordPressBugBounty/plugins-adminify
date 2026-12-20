@@ -1,0 +1,9 @@
+{
+  "slug": "search-replace",
+  "name": "Search & Replace",
+  "description": "Find text across the database and replace it, serialized data stays intact, with a dry run first.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Utilities\\SearchReplace\\SearchReplace",
+  "pro": true,
+  "page": "wp-adminify-search-replace"
+}

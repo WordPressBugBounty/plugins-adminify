@@ -1,0 +1,12 @@
+{
+  "slug": "admin-ui-builder",
+  "name": "Admin UI Builder",
+  "description": "Replace the wp-admin sidebar and toolbar with Adminify's own, in a choice of layouts and colour presets, or keep WordPress's and restyle its menu.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminUiBuilder\\AdminUiBuilderModule",
+  "position": 1,
+  "page": "adminify-ui-builder",
+  "links": {
+    "docs": "/adminify/admin/admin-ui-builder"
+  }
+}

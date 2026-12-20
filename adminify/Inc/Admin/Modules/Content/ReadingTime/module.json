@@ -1,0 +1,8 @@
+{
+  "slug": "reading-time",
+  "name": "Reading Time",
+  "description": "Shows “4 min read” above or below posts, from their word count, with a shortcode for anywhere else.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\ReadingTime\\ReadingTime",
+  "pro": true
+}

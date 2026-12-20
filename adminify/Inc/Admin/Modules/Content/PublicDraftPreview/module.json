@@ -1,0 +1,8 @@
+{
+  "slug": "public-draft-preview",
+  "name": "Public Draft Preview",
+  "description": "Share an unpublished post with a link that needs no account: a token that expires, revoked whenever you like.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\PublicDraftPreview\\PublicDraftPreview",
+  "pro": true
+}

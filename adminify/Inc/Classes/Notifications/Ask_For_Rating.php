@@ -1,11 +1,19 @@
 <?php
+/**
+ * Notice asking for a plugin rating.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications
+ * @since 3.2.0
+ */
+
 namespace PXLBSAdminify\Inc\Classes\Notifications;
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly.
+	exit; // Exit if accessed directly.
 }
 
 use PXLBSAdminify\Inc\Classes\Notifications\Model\Notice;
+use PXLBSAdminify\Inc\Helpers\NavigationHelper;
 
 if ( ! class_exists( 'Ask_For_Rating' ) ) {
 	/**
@@ -18,7 +26,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		/**
 		 * Notice Content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function notice_content() {
 			printf(
@@ -31,26 +39,26 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		/**
 		 * Rate Plugin URL
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function plugin_rate_url() {
-			return 'https://wordpress.org/support/plugin/adminify/reviews/' ;
+			return NavigationHelper::REVIEW_URL;
 		}
 
 		/**
 		 * Footer content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function footer_content() {
 			?>
 			<a class="button button-primary rate-plugin-button" href="<?php echo esc_url( $this->plugin_rate_url() ); ?>" rel="nofollow" target="_blank">
 				<?php echo esc_html__( 'Rate Now', 'adminify' ); ?>
 			</a>
-			<a class="button button-secondary notice-review-btn review-later wp-adminify-notice-dismiss" href="#" rel="nofollow">
+			<a class="button button-secondary notice-review-btn review-later pxlbsadminify-notice-dismiss" href="#" rel="nofollow">
 				<?php echo esc_html__( 'Later', 'adminify' ); ?>
 			</a>
-			<a class="button button-secondary notice-review-btn review-done wp-adminify-notice-disable" href="#" rel="nofollow">
+			<a class="button button-secondary notice-review-btn review-done pxlbsadminify-notice-disable" href="#" rel="nofollow">
 				<?php echo esc_html__( 'I already did', 'adminify' ); ?>
 			</a>
 			<?php
@@ -59,7 +67,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		/**
 		 * Intervals
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function intervals() {
 			return array( 7, 11, 15, 15, 10, 20, 25, 30 );

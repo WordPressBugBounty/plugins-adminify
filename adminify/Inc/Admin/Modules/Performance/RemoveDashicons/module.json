@@ -1,0 +1,7 @@
+{
+  "slug": "remove-dashicons",
+  "name": "Remove Dashicons",
+  "description": "Stop loading the Dashicons stylesheet on the front end for logged-out visitors.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\RemoveDashicons\\RemoveDashicons"
+}

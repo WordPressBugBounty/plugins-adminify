@@ -1,0 +1,7 @@
+{
+  "slug": "show-taxonomy-id-column",
+  "name": "Show Taxonomy ID Column",
+  "description": "Display the term ID as a sortable column on every category, tag and custom taxonomy screen.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\ShowTaxonomyIdColumn\\ShowTaxonomyIdColumn"
+}

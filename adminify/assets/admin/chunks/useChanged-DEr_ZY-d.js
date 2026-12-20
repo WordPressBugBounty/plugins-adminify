@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{i as t}from"./vendor-react-Bss6qGM2.js";var n=e(t(),1);function r(e,t,r){let i=t??r;return(0,n.useMemo)(()=>e==null||i===void 0?!1:JSON.stringify(e)!==JSON.stringify(i),[e,i])}export{r as t};

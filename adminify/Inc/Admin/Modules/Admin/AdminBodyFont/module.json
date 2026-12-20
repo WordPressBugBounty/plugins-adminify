@@ -1,0 +1,11 @@
+{
+  "slug": "admin-body-font",
+  "name": "Admin Body Font",
+  "description": "Set wp-admin in a Google Font of your choice, served from your own site.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminBodyFont\\AdminBodyFont",
+  "pro": true,
+  "links": {
+    "docs": "/adminify/admin/admin-body-font"
+  }
+}

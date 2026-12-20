@@ -1,0 +1,7 @@
+{
+  "slug": "remove-shortlink",
+  "name": "Remove Shortlink",
+  "description": "Remove the shortlink from the page head and the HTTP response headers.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\RemoveShortlink\\RemoveShortlink"
+}

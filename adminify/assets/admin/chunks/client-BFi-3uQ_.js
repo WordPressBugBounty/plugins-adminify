@@ -1,0 +1,1 @@
+import{r as e}from"./vendor-query-4xdoVq_M.js";function t(){return new e({defaultOptions:{queries:{retry:1,refetchOnWindowFocus:!1}}})}export{t};

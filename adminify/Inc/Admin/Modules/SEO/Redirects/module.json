@@ -1,0 +1,9 @@
+{
+  "slug": "redirects",
+  "name": "Redirects",
+  "description": "Redirect old addresses to new ones (301, 302, 307) or mark them gone (410, 451), log the pages visitors cannot find, and redirect posts whose address changes.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\Redirects\\Redirects",
+  "page": "wp-adminify-redirects",
+  "pro": true
+}

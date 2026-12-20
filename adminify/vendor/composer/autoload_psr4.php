@@ -7,10 +7,10 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'enshrined\\svgSanitize\\' => array($vendorDir . '/enshrined/svg-sanitize/src'),
+    'Symfony\\Polyfill\\Php80\\' => array($vendorDir . '/symfony/polyfill-php80'),
+    'Symfony\\Component\\CssSelector\\' => array($vendorDir . '/symfony/css-selector'),
+    'Sabberworm\\CSS\\' => array($vendorDir . '/sabberworm/php-css-parser/src'),
+    'Pelago\\Emogrifier\\' => array($vendorDir . '/pelago/emogrifier/src'),
     'PXLBSAdminify\\Libs\\' => array($baseDir . '/Libs'),
-    'PXLBSAdminify\\Inc\\Modules\\' => array($baseDir . '/Inc/Modules'),
-    'PXLBSAdminify\\Inc\\Classes\\' => array($baseDir . '/Inc/classes'),
-    'PXLBSAdminify\\Inc\\Admin\\' => array($baseDir . '/Inc/Admin'),
     'PXLBSAdminify\\Inc\\' => array($baseDir . '/Inc'),
-    'PXLBSAdminify\\' => array($baseDir . '/adminify'),
 );

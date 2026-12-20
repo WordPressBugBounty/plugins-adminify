@@ -1,0 +1,8 @@
+{
+  "slug": "image-upload-control",
+  "name": "Image Upload Control",
+  "description": "Resize big uploads to a maximum size, set the quality, convert to WebP or AVIF and strip camera metadata as images come in.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\ImageUploadControl\\ImageUploadControl",
+  "pro": true
+}

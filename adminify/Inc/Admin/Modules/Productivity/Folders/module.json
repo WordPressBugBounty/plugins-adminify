@@ -1,0 +1,15 @@
+{
+  "slug": "folders",
+  "name": "Folders",
+  "description": "Folders for posts, pages, custom post types and the media library.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Productivity\\Folders\\Folders",
+  "legacy_path": [
+    "folders",
+    "enable_folders"
+  ],
+  "links": {
+    "video": "https://www.youtube.com/watch?v=8e1WHsjcWLA&list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8&index=5",
+    "docs": "/adminify/productivity/folders"
+  }
+}

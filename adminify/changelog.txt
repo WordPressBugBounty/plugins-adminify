@@ -1,6 +1,17 @@
 == Changelog ==
-= Adminify - 4.3.6 (11-12-2026) =
-* Improved: Verified compatibility with WordPress 7.2.
+= Adminify - 5.0.0 (20-12-2026) =
+* Release notes: every change in Adminify v5 is listed in the [Adminify v5 release notes](https://wpadminify.com/adminify-v5-release-notes?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify).
+* Major Release: Complete architectural rebuild into 90+ lightweight, on-demand modules.
+* Performance Optimization: Up to 80% faster admin page loads, 40% smaller build footprint, and reduced database queries.
+* Admin UI Builder: Create personalized, role-based admin dashboard layouts and custom drag-and-drop widgets.
+* MCP Server Integration: Built-in Model Context Protocol (MCP) server enabling AI tools (Claude, Cursor, ChatGPT) to interact securely via 27 core tools with OAuth 2.1 & API key auth.
+* AI Assistant: Native in-dashboard AI panel supporting Anthropic Claude, OpenAI, Google Gemini, DeepSeek, xAI Grok, and OpenRouter using your own API keys.
+* Desktop & 3D Room Modes: Transform wp-admin into windowed desktop interfaces (Glass Dock, Studio Dock, Taskbar, Activities) or an interactive 3D Room workspace.
+* Command Palette (Cmd/Ctrl + K): Quick access search for all admin screens, modules, settings, and navigation.
+* Redesigned Settings Panel: Clean module grid with drawer settings, category filtering, instant search, pre-built/custom collections, and action toasts with undo.
+* Add-ons Absorbed into Core: Integrated Admin Columns Editor, Header & Footer Scripts, Quick Menu, and Custom Sidebar Generator directly into core modules.
+* Technical & AI SEO Tools: Added LLMs.txt, LLMs-full.txt, IndexNow integration, Google Analytics 4 integration, and Redirects management.
+* Automatic Migration: Smooth transition mapping Adminify v4 settings to matching v5 modules with legacy rollback safety.
 
 = Adminify - 4.3.5 (11-11-2026) =
 * Fixed: Gravity Forms "New Form" and "Create Form" crashed the browser tab ("Aw, Snap!") in the Adminify UI.

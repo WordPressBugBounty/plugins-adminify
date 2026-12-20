@@ -1,0 +1,1 @@
+import{t as e}from"./utils-Cquwkit4.js";import{n as t}from"./badge-Douvcfrr.js";import{t as n}from"./vendor-react-Bss6qGM2.js";var r=n();function i({label:n,className:i}){return(0,r.jsxs)(`span`,{className:e(`ml-auto inline-flex items-center gap-1.5 pl-3 text-[11px] font-medium text-faint`,i),children:[(0,r.jsx)(t,{}),n]})}export{i as t};

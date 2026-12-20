@@ -1,0 +1,10 @@
+{
+  "slug": "post-type-switcher",
+  "name": "Post Type Switcher",
+  "description": "Change what a post is: a dropdown in the Publish box and in Quick Edit, so a page becomes a post without being written again.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\PostTypeSwitcher\\PostTypeSwitcher",
+  "pro": true,
+  "position": 7,
+  "related": ["productivity/post-types-order", "admin/admin-columns"]
+}

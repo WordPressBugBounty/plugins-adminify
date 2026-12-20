@@ -1,4 +1,11 @@
 <?php
+/**
+ * Base for popup notifications.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications\Model
+ * @since 3.2.0
+ */
+
 namespace PXLBSAdminify\Inc\Classes\Notifications\Model;
 
 // No, Direct access Sir !!!
@@ -18,7 +25,7 @@ abstract class Popup extends Notification {
 	/**
 	 * Get Key
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function get_key() {
 		return 'pxlbsadminify_popup_' . $this->get_id();

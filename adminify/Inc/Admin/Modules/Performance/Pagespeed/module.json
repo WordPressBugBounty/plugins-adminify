@@ -1,0 +1,13 @@
+{
+  "slug": "pagespeed",
+  "name": "Google PageSpeed",
+  "description": "Run Google's PageSpeed Insights against any page from the admin: mobile and desktop scores, Core Web Vitals, what to fix first, and a history of every report.",
+  "version": "1.1.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Performance\\Pagespeed\\Pagespeed",
+  "page": "wp-adminify-pagespeed",
+  "position": 13,
+  "related": ["performance/lazy-load"],
+  "links": {
+    "docs": "/adminify/performance/pagespeed"
+  }
+}

@@ -1,279 +1,320 @@
-=== Adminify – White Label, Admin Menu Editor, Login Customizer ===
+=== Adminify – White Label, Admin Theme Builder, MCP & AI Assistant ===
 Contributors: pixarlabs, litonice13
-Tags: white label, admin menu editor, login customizer, admin columns, dark mode
-Requires at least: 5.0
+Tags: admin theme, white label, admin menu editor, ai, tools
+Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 4.3.6
+Stable tag: 5.0.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-White label WordPress admin, admin menu editor, login page customizer, admin dark mode, media library folders, admin columns.
+Customize the WordPress dashboard with white label options, an admin menu editor, and an Admin UI Builder. Add a login customizer, dark mode, an AI Assistant, MCP, and 90+ modules.
 
 == Description ==
 
-Adminify is a white label WordPress admin customization plugin built for agencies, freelance developers, and site owners who want a custom WordPress admin without touching code. One plugin gives you a drag and drop admin menu editor, a login customizer, admin dark mode, a dashboard customizer, media library folders, and an admin columns editor - all controlled from a single admin panel. If you need to rebrand WordPress for a client, build a client portal, or simply run a cleaner admin interface for your own team, Adminify covers the whole job.
+Adminify is a WordPress admin customization plugin for agencies, freelancers, developers, and site owners. You can change the WordPress dashboard for your brand, your team, or your clients without editing theme files or writing custom code. Use the visual Admin UI Builder to set the admin appearance. Organize the admin menu. Customize dashboard widgets and columns. Manage content and media. Configure security, performance, SEO, and productivity tools from one control panel.
+
+Adminify also adds AI features to WordPress. Use the AI Assistant to work with supported AI providers in the admin area. Connect compatible AI clients through the Model Context Protocol (MCP) server. Adminify includes 90+ modules. You can enable only the modules that your site needs.
 
 [Upgrade to Adminify Pro](https://wpadminify.com/pricing/?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) | [Documentation](https://wpadminify.com/docs?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) | [Live Demo](https://demo.pixarlabs.com/?pl-product=adminify) | [Support](https://wpadminify.com/contact)
 
 **Video Overview**
 
-[youtube https://www.youtube.com/watch?v=wytlIbQY4SY]
+[youtube https://www.youtube.com/watch?v=nxMVtxWcgsw]
 
-= Why Choose Adminify for Admin Customization? =
+= Why Use Adminify =
 
-Most admin customization jobs need several single-purpose plugins stitched together: one for white label branding, one for the login screen, one for the dashboard, one for media folders, one for admin columns. Adminify replaces that whole stack with one custom admin panel. Every admin customization setting - menus, login screen, dashboard, colors, columns, notices - lives in the same place, so you're not hunting through five different settings pages to customize admin behavior across a site. Agencies use it to rebrand WordPress for clients and build a simplified client dashboard; solo site owners use it to get a calmer, more usable admin interface for themselves. Either way, the admin panel becomes the control center for the entire WordPress backend.
+WordPress admin customization often requires several plugins. You may need separate plugins for menu editing, white label branding, dashboard widgets, media organization, admin columns, and workflow utilities. Adminify groups these tools in one control panel. You can enable modules one by one to match your workflow, your team, or your clients.
 
-= White Label WordPress: Rebrand the Entire Admin Area =
+You can use Adminify to build a white label WordPress dashboard for clients. You can also simplify the admin area for editors, improve content workflows, or connect AI tools to WordPress.
 
-[White label WordPress](https://wpadminify.com/features/white-label?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) starts with the basics: replace the admin bar logo, the sidebar logo, and the favicon with your own branding. From there, Adminify lets you go further - customize the admin footer text with your own copy or copyright notice, and swap the default "Howdy" greeting for something that matches your agency or client's brand. This is what turns a stock install into a real white label dashboard for every client site you manage.
+= Build a Custom WordPress Admin UI =
 
-White label branding in Adminify isn't limited to the dashboard. Pair it with the login customizer for a white label login page (the white label login can be done with loginfy addon), and the result is a fully rebranded custom admin experience from the moment a client logs in to the moment they land on their dashboard. Agencies that need to rebrand WordPress across multiple client sites can apply the same white label settings consistently, so every custom admin panel feels like a product you built rather than a plugin someone installed. For teams that want white label WordPress without hiring a developer, this is the fastest route: no code, no child themes, just a settings screen for logo, favicon, footer text, and greeting text.
+The **[Admin UI Builder](https://wpadminify.com/module/admin-ui-builder?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** lets you create a custom WordPress admin appearance and assign it to users or roles. Start with a ready-made kit such as Agency Minimal, Content Studio, or Store Ops. You can also start with a blank layout. Customize the interface, choose who sees it, and publish it for the selected team.
 
-= Admin Menu Editor: Drag and Drop Menu Control =
+Use the **Admin Menu Editor** to drag and drop menu items into a new order. You can rename items, change icons, add custom links, and hide entries for selected roles. **Admin Menu Search** helps you find admin pages quickly. **Wider Admin Menu** gives long menu labels more space. The **Quick Menu** gives shortcuts to screens and actions that you use often.
 
-The [admin menu editor](https://wpadminify.com/features/admin-menu-editor?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) lets you visually rearrange, rename, and hide any admin menu item without writing a line of code. Drag a menu item up the list, rename it to something a client will actually understand, or hide admin menu entries that don't apply to a particular role. It's a menu editor built for real client work, not just a demo screen.
+You can also change the rest of the dashboard. Use **Custom Dashboard Widgets**, **Custom Welcome Panel**, **Disable Dashboard Widgets**, **Dashboard Columns**, **Hide Screen Options & Help Tab**, and **Hide Admin Notices**. The **Admin Columns** module lets you reorder, rename, resize, and add columns to supported WordPress list tables.
 
-Role based menu control is where the admin menu editor earns its keep. Build a different custom menu layout for each user role, including custom roles, so an editor sees a simplified admin menu while an administrator sees everything. Add custom menu items that link to internal pages, external URLs, or page builder pages, assign a Dashicon or upload your own SVG icon, group related items with separators, and set any item to open in a new tab. Combined with role based menu visibility, the admin menu editor is one of the fastest ways to hide admin menu clutter and restrict admin access for the roles that shouldn't see it - all without editing a single PHP file.
+= White Label WordPress and Customize the Login Experience =
 
-= Login Customizer: Build a Custom Login Screen =
+Use Adminify's **[White Label](https://wpadminify.com/feature/white-label?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** feature to change WordPress branding for your business or clients. You can customize supported WordPress, Elementor, and Adminify branding elements. You can replace the default greeting, remove admin bar items, and set footer text. These options help agencies give clients a consistent branded WordPress admin experience.
 
-Adminify's [login customizer, Loginfy](https://wpadminify.com/loginfy?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify), is a dedicated login page customizer for the WordPress login screen. Upload your own logo, choose a background color, image, gradient, or slideshow, and style the login form's width, background, border radius, shadow, buttons, and labels. Every change appears in a live preview, so you can see the custom login screen taking shape as you build it rather than saving blind.
+The **Login Customizer** module connects to Loginfy for login-page design options. These options include logos, backgrounds, layouts, templates, and typography. Loginfy is a separate plugin and you must install it to use its login design features. For access workflows, **Login Redirect** supports custom login, registration, and logout URLs. It also supports redirect rules based on roles, users, or capabilities.
 
-Because the login page customizer covers every visible element - logo, background, form styling, buttons, and error messages - it's straightforward to build a custom login page that matches a client's brand exactly, and to pair that custom login screen with your white label dashboard for one continuous brand experience from login to logout. Developers who want extra control can add custom CSS directly inside the login customizer. Security-conscious teams can also change the login URL to a custom slug, add a login attempt limiter, and set role based login redirects and logout redirects so each role lands on the right page after signing in or out - the login redirect and logout redirect settings work independently, so a client can log in to their custom dashboard and log out to a different page entirely.
+= AI Assistant and MCP Integration =
 
-= Admin Dark Mode and WordPress Admin Theme =
+The **[AI Assistant](https://wpadminify.com/feature/ai-assistant?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** opens from the WordPress admin bar or its keyboard shortcut. Connect a supported provider and use natural-language prompts to work with available Adminify actions and supported site context. The settings list these provider options: Anthropic Claude, OpenAI, Google Gemini, DeepSeek, xAI Grok, and OpenRouter. Adminify stores API keys in encrypted form.
 
-Adminify ships several ready-made [WordPress admin theme](https://wpadminify.com/features/dashboard-customization?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) skins - Light, Dark, Gradient, and Glass - so you can apply a different admin theme without writing custom CSS. On top of the theme skins sits a dedicated admin dark mode toggle: per-user dark mode preference, optional auto-scheduling between light and dark by time of day, and custom colors and fonts for teams that want their own look.
+The **[MCP Server](https://wpadminify.com/feature/mcp-server?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** feature lets compatible AI clients connect to your WordPress site through the Model Context Protocol. Enable the integration, configure its connection details, and follow the setup instructions for your client. Adminify controls the available tools through exposed capabilities. Activity logging, approvals, and undo controls help you review supported changes.
 
-This is real dark mode for the WordPress admin, not a CSS filter slapped over the default screens - the admin dark mode setting works alongside the block editor and every WordPress admin theme skin, so dark mode looks correct no matter which admin theme is active. Toggle it from the toolbar, schedule it automatically, or set it per user so each person on a team gets the dark mode or light mode they actually prefer.
+= Command Palette and Module Collections =
 
-= Dashboard Customizer: Build a Custom Dashboard =
+Open the **[Command Palette](https://wpadminify.com/feature/command-palette?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** with the configured keyboard shortcut, the search control, or the slash shortcut. Search for admin screens and modules. Jump directly to a destination. Use supported module actions without navigation through multiple menus.
 
-The [dashboard customizer](https://wpadminify.com/features/dashboard-customization?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) shapes a custom dashboard for every role - it's admin customization aimed squarely at the busiest screen in WordPress. Remove the default welcome panel, add your own dashboard widgets (text, RSS feed, or iframe embeds), and control colors, fonts, and layout entirely through the visual dashboard customizer, with no custom CSS and no theme files required.
+**[Module Collections](https://wpadminify.com/feature/module-collections?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** group modules for common tasks. These tasks include website speed, website security, SEO, content workflow, agency setup, and privacy and tidying. Enable a collection to apply its included modules together. You can also create and save a custom collection for your own workflow.
 
-A custom dashboard matters most on client sites: replace the welcome panel with onboarding content that actually helps a client, add dashboard widgets that show what they need to see, and remove the ones they don't. The result is a clean client dashboard rather than the stock WordPress screen full of plugin promotions. Agencies building a full client portal experience typically combine the dashboard customizer with the admin menu editor and white label settings so the custom dashboard, the menu, and the branding all match. Add dashboard widgets and that you prefer to keep on your admin.
+= Import and Export Adminify Settings =
 
-Customize admin can be your priority if you or your cleints prefer a cleaner WordPress Dashboard panel. 
+The **[Import / Export](https://wpadminify.com/feature/import-export?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)** feature lets you move supported Adminify configuration between sites. You can export modules, settings, collections, and white label configuration to an Adminify file. You can import a supported v5 `.adminify` file or a v4 `.json` file. Review the preview, then apply the configuration.
 
-= Media Library Folders and Media Management =
+= WordPress Admin Modules =
 
-[Media library folders](https://wpadminify.com/features/wordpress-media-folder?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) bring simple, drag-and-drop organization to the WordPress media library. Create folders and subfolders, drag files into media folders, filter and browse by folder, and bulk move files between them. If a site has years of uploads sitting in one flat list, media library folders turn that into something a client can actually navigate.
+Adminify includes more than 90 modules in clear categories. You can enable modules one by one so you can choose the features that fit each website.
 
-Media Replace, bundled with the media folders feature, swaps out any image or file while keeping its original URL and ID intact - useful for updating a logo or a PDF without breaking every link that points to it. Folder support isn't limited to the main media screen either: media folders work inside the Elementor media picker, the Classic Editor popup, and the Customizer, so the organization holds up everywhere media gets selected.
+== Admin and Dashboard ==
 
-= Admin Bar Editor and Toolbar Control =
+* **[Admin Menu Editor](https://wpadminify.com/module/admin-menu-editor?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Reorder, rename, and customize admin menu items. Add custom links and icons. Control menu visibility by user role.
+* **[Light/Dark Mode](https://wpadminify.com/module/dark-mode?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Switch between light, dark, and system modes. Use a per-user admin bar switcher and optional scheduling.
+* **[Admin UI Builder](https://wpadminify.com/module/admin-ui-builder?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Create custom admin themes from starter kits or a blank layout. Assign them to users or roles.
+* **[Admin Body Font](https://wpadminify.com/module/admin-body-font?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Choose a font family, weight, and style, with a preview.
+* **[Admin Favicon](https://wpadminify.com/module/admin-favicon?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Upload a custom favicon for WordPress admin browser tabs.
+* **[Admin Menu Search](https://wpadminify.com/module/admin-menu-search?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Search the admin menu to find menu items faster.
+* **[Custom Dashboard Widgets](https://wpadminify.com/module/custom-dashboard-widgets?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add dashboard widgets with text, icons, video, shortcodes, RSS feeds, or scripts.
+* **[Custom Welcome Panel](https://wpadminify.com/module/custom-welcome-panel?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Replace the default Welcome panel with a page, custom post type, or supported page-builder template. Set role visibility options.
+* **[Disable Dashboard Widgets](https://wpadminify.com/module/disable-dashboard-widgets?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Hide selected default and third-party dashboard widgets and remove empty columns.
+* **[Hide Admin Notices](https://wpadminify.com/module/hide-admin-notices?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Collect or hide admin notices. Control their visibility for selected roles.
+* **[Hide Screen Options & Help Tab](https://wpadminify.com/module/hide-screen-options-help-tab?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Hide the Screen Options and Help tabs.
+* **[Wider Admin Menu](https://wpadminify.com/module/wider-admin-menu?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Adjust the width of the WordPress admin sidebar.
+* **[Admin Columns](https://wpadminify.com/module/admin-columns?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Reorder, rename, resize, and add columns to supported post type, taxonomy, media, comment, and user lists.
+* **[Display Active Plugins First](https://wpadminify.com/module/active-plugins-first?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Display active plugins before inactive plugins in the Plugins list.
+* **[Hide Plugins](https://wpadminify.com/module/hide-plugins?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Hide selected plugins from specified roles or users.
+* **[Login Customizer](https://wpadminify.com/module/login-customizer?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Connect to Loginfy to customize the WordPress login page with supported branding and design options.
+* **[Quick Menu](https://wpadminify.com/module/quick-menu?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Open a floating shortcut menu for common admin destinations and custom links.
 
-The **Admin Bar Editor** addon puts the WordPress toolbar under full control. Rename admin bar links, reorder them, or hide admin bar items per user role - useful when a client's toolbar is cluttered with links only a developer needs. Combined with the admin menu editor and role based menu settings, the admin bar editor lets you hide admin bar clutter for clients while keeping full access for admins, closing the loop on a properly customized admin interface from top toolbar to side menu.
+== Content Management ==
 
-= Productivity: Notices, Username Changer, and More =
+* **[Folders](https://wpadminify.com/module/folders?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Organize supported content types and Media Library uploads with folders and subfolders.
+* **[Disable Comments](https://wpadminify.com/module/disable-comments?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Control comments by post type. Remove comment-related options from the admin area and front end.
+* **[Admin Pages](https://wpadminify.com/module/admin-pages?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Create custom admin pages with the block editor or a page builder. Place them in a menu with role-based visibility.
+* **[Disable Capital "P" Dangit](https://wpadminify.com/module/disable-capital-p-dangit?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Stop WordPress from automatically changing the capitalization of the word "WordPress" in content.
+* **[Disable Feed Links](https://wpadminify.com/module/disable-feed-links?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove feed discovery links from the page head and disable the related feed-link behavior.
+* **[Post Status Background Colors](https://wpadminify.com/module/post-status-colors?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Assign colors to published, pending, scheduled, private, draft, and trashed content statuses.
+* **[Post Types Order](https://wpadminify.com/module/post-types-order?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Reorder supported post types, media files, and taxonomies.
+* **[Redirect Archives](https://wpadminify.com/module/redirect-archives?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Redirect selected date, author, tag, category, post-format, or search archive requests to the homepage.
+* **[Show Comments ID Column](https://wpadminify.com/module/show-comments-id-column?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add comment ID and parent ID information to the Comments list.
+* **[Show Post URL Column](https://wpadminify.com/module/show-post-url-column?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add a URL Path column to selected post type lists.
+* **[Show Taxonomy ID Column](https://wpadminify.com/module/show-taxonomy-id-column?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add a sortable ID column to taxonomy lists.
+* **[Last Updated Date](https://wpadminify.com/module/last-updated-date?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Show a configurable last-updated date on supported content types.
+* **[Block Manager](https://wpadminify.com/module/block-manager?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Choose which Gutenberg blocks are available. Configure selected editor startup options.
+* **[Content Expiration](https://wpadminify.com/module/content-expiration?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Set content to become draft, private, or trashed on a configured date.
+* **[Inline Editing](https://wpadminify.com/module/inline-edit?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Edit supported titles, authors, and terms directly from list tables without opening each item.
+* **[Missed Schedule Publisher](https://wpadminify.com/module/missed-schedule?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Publish posts that missed their scheduled publication time.
+* **[Categories & Tags for Pages](https://wpadminify.com/module/page-taxonomies?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Enable category and tag taxonomies for selected post types, including pages.
+* **[Post Type Switcher](https://wpadminify.com/module/post-type-switcher?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Change a content item's post type from supported editor, Quick Edit, and Bulk Edit controls.
+* **[Public Draft Preview](https://wpadminify.com/module/public-draft-preview?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Share a time-limited preview link for a draft with people who do not have an account.
+* **[Reading Time](https://wpadminify.com/module/reading-time?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Show an estimated reading time on supported content types or through the `[adminify_reading_time]` shortcode.
+* **[Sidebar Generator](https://wpadminify.com/module/sidebar-generator?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Register additional widget areas for use in supported theme widget interfaces.
+* **[Own Content Only](https://wpadminify.com/module/own-content-only?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Restrict selected roles to their own posts, pages, and uploads.
+* **[Custom Post Statuses](https://wpadminify.com/module/post-statuses?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Create internal workflow statuses for supported post types. Use them in editor and list-table controls.
 
-Admin notices pile up fast - plugin update nags, theme promotions, core update reminders. Adminify's notices tool lets you hide admin notices with one toggle, or disable admin notices for specific user roles only, so clients never see upgrade prompts meant for developers. The hide admin notices setting covers the block editor as well as classic admin screens, and agencies commonly use it to disable admin notices across every client site they manage.
+== WordPress Security and Privacy ==
 
-Beyond admin notices, Adminify includes a built-in username changer that renames any WordPress login username directly, username changer is suitable for multi user websites, including administrator accounts, with no database edits and no need to create a new account. You can also replace the welcome panel with your own onboarding content, hide Screen Options and Help tabs for a cleaner admin interface, and use the instant admin menu search to jump straight to any settings screen.
+* **[Disable REST API](https://wpadminify.com/module/disable-rest-api?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Disable the WordPress REST API according to the module's behavior.
+* **[Disable Self Pings](https://wpadminify.com/module/disable-self-pings?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Prevent self-pingbacks and configure additional URLs to ignore.
+* **[Disable XML-RPC](https://wpadminify.com/module/disable-xml-rpc?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Disable the XML-RPC endpoint.
+* **[Header Security](https://wpadminify.com/module/header-security?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Configure selected HTTP security headers. Review the detected response headers with the live check.
+* **[Hide WP Version](https://wpadminify.com/module/hide-wp-version?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove WordPress version information from supported public output.
+* **[Remove Canonical URL](https://wpadminify.com/module/remove-canonical-url?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove the canonical URL link from the page head.
+* **[Remove RSD Link](https://wpadminify.com/module/remove-rsd-link?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove the RSD discovery link from the page head.
+* **[Remove Shortlink](https://wpadminify.com/module/remove-shortlink?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove the shortlink link and related header output.
+* **[Activity Log](https://wpadminify.com/module/activity-log?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Record supported events such as logins, content changes, plugin and theme activity, user changes, media activity, and settings changes. Search the log and configure retention.
+* **[Block AI Bots](https://wpadminify.com/module/block-ai-bots?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Configure rules for listed AI crawlers. Use available presets or refuse selected bots with an HTTP response.
+* **[Comment Spam Honeypot](https://wpadminify.com/module/comment-honeypot?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add a hidden honeypot field to help filter automated comment submissions without a CAPTCHA.
+* **[Email Address Protection](https://wpadminify.com/module/email-protection?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Obfuscate email addresses in public output to make automated harvesting harder.
+* **[Restrict Upload Types](https://wpadminify.com/module/restrict-uploads?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Choose which file types users may upload. Set options for WordPress defaults and administrator permissions.
 
-Adminify's duplicate post feature clones any post, page, or custom post type in one click - content, template, featured image, and metadata all carry over to the copy. Need a new landing page based on an existing one? Run duplicate post and edit the copy without ever touching the original. The same one-click cloning covers categories, tags, and custom taxonomies too, and editors who publish recurring layouts lean on the duplicate post button to skip rebuilding the same structure every time. Every duplicate post starts as a draft, so the live site never shows a half-edited copy.
+== WordPress Performance ==
 
-= Admin Columns Editor =
+* **[Heartbeat Control](https://wpadminify.com/module/heartbeat-control?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Configure WordPress Heartbeat behavior for the dashboard, post editor, and front end.
+* **[Disable Embeds](https://wpadminify.com/module/disable-embeds?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Disable WordPress embed-related functionality.
+* **[Disable Emojis](https://wpadminify.com/module/disable-emojis?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove WordPress emoji scripts and styles where supported.
+* **[Disable Gutenberg](https://wpadminify.com/module/disable-gutenberg?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Disable the block editor for selected workflows. Remove front-end block styles.
+* **[Disable jQuery Migrate](https://wpadminify.com/module/disable-jquery-migrate?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Disable jQuery Migrate on the front end or in the admin area.
+* **[Remove Dashicons](https://wpadminify.com/module/remove-dashicons?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove Dashicons styles from the front end where configured.
+* **[Remove Gravatar Query Strings](https://wpadminify.com/module/remove-gravatar-query-strings?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Remove query strings from Gravatar image URLs.
+* **[Revisions Control](https://wpadminify.com/module/revisions-control?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Set revision limits for selected post types and configure the autosave interval.
+* **[Local Google Fonts](https://wpadminify.com/module/local-google-fonts?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Download and serve supported Google Fonts locally. Set the font-display behavior.
+* **[Google PageSpeed](https://wpadminify.com/module/pagespeed?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Run mobile or desktop PageSpeed tests. Review scores, Core Web Vitals, and suggested improvements.
 
-The [admin columns editor](https://wpadminify.com/admin-columns-editor?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify) adds, removes, and reorders admin columns in post and page list views for any post type. Pull in custom fields from ACF, MetaBox, and Pods so the values that matter - a price, a status, a custom field - show up right in the list view instead of being buried inside each post.
+== Media Management ==
 
-Key columns are sortable, including the featured image column and custom field columns, which makes large list views far easier to scan and manage. WooCommerce sites get direct support too: show SKU, stock status, price, or weight as admin columns on the product list, so store admins can review inventory without opening every product individually.
+* **[Custom Default Gravatars](https://wpadminify.com/module/custom-default-gravatars?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add custom default avatar images to the WordPress Discussion settings.
+* **[Featured Image Column](https://wpadminify.com/module/featured-image-column?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Show featured-image thumbnails in supported post list tables.
+* **[Featured Images in RSS Feed](https://wpadminify.com/module/featured-images-in-rss-feed?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Include featured images in RSS feed output.
+* **[Replace Media](https://wpadminify.com/module/replace-media?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Replace an uploaded media file while you keep its existing URL and attachment ID. Use supported version recovery when needed.
+* **[Image Upload Control](https://wpadminify.com/module/image-upload-control?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Set image dimensions and quality. Convert new uploads to WebP or AVIF. Optionally keep originals and remove metadata.
+* **[SVG Upload](https://wpadminify.com/module/svg-upload?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Allow selected users to upload SVG files and clean uploaded SVG content.
+* **[Upload Filenames](https://wpadminify.com/module/upload-filenames?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Normalize uploaded filenames with configurable naming rules.
+* **[Automatic Featured Image](https://wpadminify.com/module/auto-featured-image?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Set a featured image from the first image in content or the first upload. You can set an optional fallback that does not overwrite a manually selected featured image.
 
-= Security Controls =
+== User Management ==
 
-Security settings round out the admin panel: change the default login URL to a custom slug to cut down on brute-force attempts, add a login attempt limiter, and disable comments globally across posts, pages, and media in one switch. Role based login redirects and logout redirects send each user to the right place after they sign in or sign out, admin access can be restricted by role, and the Heartbeat API can be tuned per screen area to reduce unnecessary admin-side requests. A cleanup toggle also removes unneeded head tags - RSS links, RSD, WLW Manifest, shortlinks, the generator tag, and emoji scripts - and can disable oEmbeds site-wide.
+* **[Login Redirect](https://wpadminify.com/module/login-redirect?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Configure custom login, registration, and logout URLs. Add redirect rules based on roles, users, or capabilities.
+* **[Change Username](https://wpadminify.com/module/change-username?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Edit a WordPress username from the user profile screen.
+* **[Last Login Column](https://wpadminify.com/module/last-login-column?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Show last-login information in the Users list.
+* **[Who Is Online](https://wpadminify.com/module/active-users?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Show recently active users and their names in the admin toolbar.
+* **[Registration Date Column](https://wpadminify.com/module/registration-date-column?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add a sortable registration date column to the Users list.
 
-= Built for Agencies: Client Portal and Client Dashboard =
+== SEO and Analytics ==
 
-Agencies managing several WordPress installs don't want to jump between five different plugins to customize admin screens - Adminify keeps the admin menu editor, white label branding, login customizer, and dashboard customizer in one custom admin panel. Used together, they turn the default WordPress backend into a genuine custom WordPress admin experience: a simplified client dashboard, or a fuller client portal, where every menu item, color, and widget is something you chose rather than something WordPress shipped by default.
+* **[External Links](https://wpadminify.com/module/external-links?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Configure external links to open in a new tab. Apply supported `nofollow` and `sponsored` attributes, with domain exceptions.
+* **[Google Analytics](https://wpadminify.com/module/google-analytics?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add a Google Analytics 4 measurement ID. Optionally display supported analytics summaries in the dashboard.
+* **[IndexNow](https://wpadminify.com/module/indexnow?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Submit URLs manually. Notify IndexNow when you publish, update, or trash supported content. Review submission history.
+* **[LLMs-full.txt](https://wpadminify.com/module/llms-full-txt?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Generate an `/llms-full.txt` file from selected WordPress content and settings.
+* **[LLMs.txt](https://wpadminify.com/module/llms-txt?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Generate an `/llms.txt` Markdown file with selected content, taxonomies, and links.
+* **[Redirects](https://wpadminify.com/module/redirects?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Create and test redirects. Review 404 requests. Configure supported redirect and gone status codes.
+* **[robots.txt & ads.txt](https://wpadminify.com/module/robots-ads-txt?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Manage lines served through WordPress for `robots.txt`, `ads.txt`, and `app-ads.txt`.
 
-Restrict admin access by user role, hide admin menu entries with role based menu rules, apply a WordPress admin theme that matches the client's brand, and set login redirects so each client lands on their own client dashboard the moment they sign in. The same custom admin tools work just as well for solo site owners who simply want a calmer, more organized admin interface for themselves - complete WordPress backend customization without writing code. Clients get a friendly, focused admin panel; you keep full control over every setting behind it.
+== Utilities ==
 
-= Addon System =
+* **[Plugin & Theme Rollback](https://wpadminify.com/module/plugin-theme-rollback?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Roll back supported WordPress.org plugins and themes to an available earlier version.
+* **[Change Admin Text](https://wpadminify.com/module/change-admin-text?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Replace selected admin interface text with your own wording. Use case-matching options.
+* **[Dashboard Columns](https://wpadminify.com/module/dashboard-columns?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Choose the number of dashboard columns and the default layout.
+* **[Search & Replace](https://wpadminify.com/module/search-replace?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Search and replace database content. Select tables and use a dry-run preview.
+* **[Updates Manager](https://wpadminify.com/module/updates-manager?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Configure automatic update behavior for WordPress core, plugins, themes, and translations. Set exceptions and frozen plugins.
+* **[Download as ZIP](https://wpadminify.com/module/download-zip?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Download plugin, theme, and media files as ZIP archives with supported row and bulk actions.
 
-Extend Adminify's admin tools with dedicated addon plugins:
+== Developer Tools ==
 
-* **[Admin Bar Editor](https://jeweltheme.com/admin-bar-editor):** Customize the WordPress toolbar - rename items or hide admin bar elements per role
-* **[Loginfy](https://wpadminify.com/loginfy):** Customize the WordPress login page - logo, background, form styling, custom login URL, and role based login redirects
-* **[Admin Columns Editor](https://wpadminify.com/admin-columns-editor):** Add, remove, reorder, and sort admin columns in list views, including ACF, MetaBox, Pods, and WooCommerce fields
-* **[Quick Menu](https://wpadminify.com/quick-menu):** Pin your most-used admin screens to a floating quick access menu and jump to any settings page in one click
-* **[Activity Logs](https://wpadminify.com/activity-logs):** Track user actions including logins, post edits, and plugin activity
-* **[Google PageSpeed Insights](https://wpadminify.com/google-pagespeed-insights):** Check site performance scores directly from the admin dashboard
-* **[RoleMaster Suite](https://wpadminify.com/rolemaster-suite):** Create, edit, clone, and manage user roles and capabilities
-* **[Header and Footer Scripts](https://wpadminify.com/header-footer-scripts):** Add analytics snippets or custom scripts without editing theme files
+* **[Code Snippets](https://wpadminify.com/module/code-snippets?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Add and manage PHP, HTML, CSS, and JavaScript snippets for the front end or admin area. Set priority, import and export snippets, and use a safe mode.
 
-These are some other admin tools competable with Adminify. 
+== Productivity ==
 
-[Get Adminify Pro - Unlock All Features](https://wpadminify.com/pricing/)
+* **[Post Duplicator](https://wpadminify.com/module/post-duplicator?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Clone supported posts, pages, custom post types, and taxonomies as drafts. Copy supported content and metadata.
+* **[Menu Duplicator](https://wpadminify.com/module/menu-duplicator?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify):** Duplicate an existing WordPress navigation menu.
+
 
 == Installation ==
 
-1. Navigate to `Plugins > Add New` within your WordPress admin.
-2. Search for **"Adminify"**.
-3. Click **"Install Now"** and then **"Activate"**.
-4. A new **"Adminify"** menu item will appear in the left sidebar. Click it to start customizing.
-5. For additional features, [upgrade to Adminify Pro](https://wpadminify.com/pricing/) to unlock all addons.
-
+1. Go to `Plugins > Add New` in your WordPress admin.
+2. Search for **Adminify**.
+3. Click **Install Now** and then **Activate**.
+4. Open the **Adminify** menu in the WordPress sidebar.
+5. Enable the modules and features that you want to use.
+6. For additional Pro features, [view Adminify plans](https://wpadminify.com/pricing/).
 
 == Frequently Asked Questions ==
 
-= Can I use the white label features for free? =
-Yes. The free version includes white label options for the logo, admin footer text, and admin bar. The Pro version unlocks the complete white label WordPress toolkit with advanced branding controls.
+= What is Adminify? =
 
-= Can I rebrand WordPress completely? =
-Yes. Adminify can rebrand WordPress across the login screen, admin area, and toolbar. Combine the white label settings, admin footer text, and a custom admin panel skin, then use the Admin Bar Editor addon for a fully custom WordPress admin. Pro adds even more rebrand WordPress options for agencies.
+Adminify is a WordPress admin customization plugin. It includes a visual Admin UI Builder, white label options, an admin menu editor, dashboard tools, an AI Assistant, and MCP integration. It also includes more than 90 modules for content, security, performance, media, SEO, user management, and productivity.
 
-= How do I hide admin notices? =
-Enable the Notices module to hide admin notices from plugins, themes, and core updates, or disable admin notices for specific roles so clients never see upgrade nags. Agencies often disable admin notices on every client site. The hide admin notices toggle covers the block editor too.
+= Can I build a custom WordPress admin dashboard? =
 
-= Does Adminify include dark mode? =
-Yes. Turn on admin dark mode from the toolbar toggle, or schedule WordPress dark mode by time of day. It is a complete WordPress dark mode for the admin area, including the block editor, and it pairs with every WordPress admin theme skin.
+Yes. Use Admin UI Builder to create a custom admin interface and assign it to selected users or roles. You can also combine custom dashboard widgets, a custom welcome panel, menu controls, and dashboard layout options.
+
+= Can I customize the WordPress admin menu for different user roles? =
+
+Yes. Admin Menu Editor lets you reorder, rename, and hide menu items. You can also add custom links and icons and control visibility for selected roles.
+
+= Does Adminify support white label WordPress branding? =
+
+Yes. Adminify's White Label feature provides branding controls for the WordPress admin area. These controls include greeting, admin bar, and footer options. Available branding controls depend on the version and plan.
+
+= Does Adminify include an AI assistant? =
+
+Yes. You can open the AI Assistant from the WordPress admin area. Configure one of the supported AI providers. Then use natural-language prompts with the actions and context available in Adminify.
+
+= What is the MCP Server feature? =
+
+The MCP Server feature lets compatible AI clients connect to supported Adminify tools through the Model Context Protocol. Enable the integration and follow the client-specific connection instructions in the settings.
+
+= Which AI providers can I connect? =
+
+The current settings show these provider options: Anthropic Claude, OpenAI, Google Gemini, DeepSeek, xAI Grok, and OpenRouter. Provider availability and model choices may vary.
+
+= Can I move Adminify settings between WordPress websites? =
+
+Yes. You can export supported Adminify settings, modules, collections, and white label configuration to an `.adminify` file. You can import a supported `.adminify` file or a legacy v4 `.json` file. Review the preview before you apply it.
+
+= What are Module Collections? =
+
+Module Collections group modules for common tasks. These tasks include website speed, security, SEO, content workflow, agency setup, and privacy. You can apply a ready-made collection or create your own.
 
 = Can I customize the WordPress login page? =
-Yes. The login customizer (Loginfy) styles the entire custom login screen: logo, background color, form styling, and buttons. The login page customizer includes a live preview, so you see the custom login page as you build it, with every change shown instantly on the custom login screen. You can also change the WordPress login URL for extra security.
 
-= Can I change a WordPress username? =
-Yes. The built-in username changer renames any username directly - no database edits, no new account needed. The username changer works on every account, including administrators.
+The Login Customizer module connects to Loginfy. Loginfy is a separate plugin for login page design. Install Loginfy to use its logo, background, layout, template, and typography options.
 
-= Can I customize the admin menu for clients? =
-Yes. Use the admin menu editor with role based menu controls to rename, reorder, and hide admin menu items, build custom menu structures, restrict admin access for specific roles, then set login redirects so clients land on their own custom dashboard.
+= Can I organize the WordPress Media Library into folders? =
 
-= Can I build a client dashboard or client portal? =
-Yes. The dashboard customizer, admin menu editor, and white label settings combine into a clean client dashboard or client portal - a custom WordPress admin experience where clients only see what they need. Swap the welcome panel for the dashboard widgets they actually use.
+Yes. The Folders module organizes supported content and media uploads into folders and subfolders. The Replace Media module can replace an existing file while it keeps the file URL and attachment ID.
 
-= Can I hide admin bar items? =
-Yes. The Admin Bar Editor addon lets you hide admin bar items - or restyle the whole bar - per user role.
+= Can I customize columns in WordPress admin lists? =
 
-= Can I add custom columns to post lists? =
-Yes. The admin columns editor works on all list views. Pull in custom fields from ACF, MetaBox, Pods, and WooCommerce without code.
+Yes. Admin Columns lets you reorder, rename, resize, and add supported columns to WordPress list tables. These tables include post types, taxonomies, media, comments, and users.
 
-= Can I redirect users after login or logout? =
-Yes. Set login redirects and logout redirects per role - point the logout redirect to any URL, pair it with a custom login URL, and send each role to the right page after signing in. Logout redirects can differ per role.
+= Does Adminify include WordPress security tools? =
 
-= Can I disable comments? =
-Yes. Disable comments globally with one switch - comments globally disappear from posts, pages, and media.
+Adminify includes modules for selected REST API, XML-RPC, HTTP security header, upload type, comment spam, email protection, activity logging, and AI crawler controls. Review each module's settings and your site's requirements before you enable security-related changes.
 
-= Can I organize the media library into folders? =
-Yes. Create unlimited media folders and subfolders, filter by folder, and bulk move files. Media library folders even work inside the Elementor and Classic Editor pickers. Need to swap a file? Media Replace keeps the original URL intact, and the media replace tool works right from the grid view.
+= Can Adminify help with WordPress SEO? =
 
-= Can I duplicate posts and pages? =
-Yes. One-click duplicate for posts, pages, custom post types, and taxonomies - each duplicate post keeps its content, template, and metadata.
+SEO-related modules include External Links, Google Analytics, IndexNow, LLMs.txt, LLMs-full.txt, Redirects, and robots.txt & ads.txt. These tools help you manage selected technical SEO and analytics tasks. They do not guarantee search rankings.
 
-= Will this plugin slow down my website? =
-No. Adminify only loads its assets on admin-facing pages. Your frontend site speed is not affected.
+= Will Adminify slow down my website? =
 
-= Is it compatible with my theme and other plugins? =
-Adminify is designed to be compatible with standard WordPress themes and most popular plugins, including WooCommerce, Elementor, and ACF - all styled to match the Adminify admin interface. Check the changelog for specific compatibility additions.
+Adminify provides separate modules for admin and front-end behavior. The impact depends on which modules you enable and how you configure them. Review the modules that affect front-end assets or requests. Test your site after you change performance settings.
 
-= Do I need coding skills to use it? =
-No coding required. Adminify provides a point-and-click settings interface for every admin customization option. Custom CSS and JavaScript fields are available for developers who want more control over the admin panel without editing theme files.
+= Is Adminify compatible with my theme and other plugins? =
+
+Adminify works with WordPress and supports common admin workflows. Compatibility can vary with individual themes, plugins, and configurations. If you find an issue, contact support with the affected plugin or theme details.
+
+= Do I need coding skills to use Adminify? =
+
+Most Adminify settings use a visual interface and do not require coding. The Code Snippets module and custom code options are available if you want to work with PHP, HTML, CSS, or JavaScript.
 
 = How do I get support? =
-[Contact us here](https://wpadminify.com/contact). Pro users receive priority support.
+
+Visit the [Adminify support page](https://wpadminify.com/contact). Pro users receive priority support.
 
 = Where do I report security bugs found in this plugin? =
+
 Please report security bugs found in the source code of this plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/e46a7f01-9fee-4047-9d43-2c4de76b2c7d). The Patchstack team will assist with verification, CVE assignment, and notifying the plugin developers.
 
 == Screenshots ==
 
-1. The main Adminify settings panel - the control center for all customization options.
-2. The drag and drop Admin Menu Editor in action.
-3. The Login Page Customizer (Loginfy) interface.
-4. WordPress admin security settings: custom login URL, redirects, and more.
-5. Media Library Folders - organizing files with a drag-and-drop folder system.
-6. The White Label settings page showing admin footer branding options.
-7. The module settings page showing available addons such as Activity Logs.
+1. Custom Analytics dashboard widgets
+2. Adminify dashboard and module management panel.
+3. Admin UI Builder with an admin interface kit and role assignment.
+4. Admin Menu Editor with drag-and-drop menu customization.
+5. AI Assistant panel in the WordPress admin.
+6. MCP Server settings and connection setup.
+7. White Label settings for WordPress admin branding.
+8. Dark mode applied to the WordPress dashboard & admin menu search.
 
 == Changelog ==
-= Adminify - 4.3.6 (11-12-2026) =
-* Improved: Verified compatibility with WordPress 7.2.
+= Adminify - 5.0.0 (20-12-2026) =
+* Release notes: every change in Adminify v5 is listed in the [Adminify v5 release notes](https://wpadminify.com/adminify-v5-release-notes?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify).
+* Major Release: Complete architectural rebuild into 90+ lightweight, on-demand modules.
+* Performance Optimization: Up to 80% faster admin page loads, 40% smaller build footprint, and reduced database queries.
+* Admin UI Builder: Create personalized, role-based admin dashboard layouts and custom drag-and-drop widgets.
+* MCP Server Integration: Built-in Model Context Protocol (MCP) server enabling AI tools (Claude, Cursor, ChatGPT) to interact securely via 27 core tools with OAuth 2.1 & API key auth.
+* AI Assistant: Native in-dashboard AI panel supporting Anthropic Claude, OpenAI, Google Gemini, DeepSeek, xAI Grok, and OpenRouter using your own API keys.
+* Desktop & 3D Room Modes: Transform wp-admin into windowed desktop interfaces (Glass Dock, Studio Dock, Taskbar, Activities) or an interactive 3D Room workspace.
+* Command Palette (Cmd/Ctrl + K): Quick access search for all admin screens, modules, settings, and navigation.
+* Redesigned Settings Panel: Clean module grid with drawer settings, category filtering, instant search, pre-built/custom collections, and action toasts with undo.
+* Add-ons Absorbed into Core: Integrated Admin Columns Editor, Header & Footer Scripts, Quick Menu, and Custom Sidebar Generator directly into core modules.
+* Technical & AI SEO Tools: Added LLMs.txt, LLMs-full.txt, IndexNow integration, Google Analytics 4 integration, and Redirects management.
+* Automatic Migration: Smooth transition mapping Adminify v4 settings to matching v5 modules with legacy rollback safety.
+
+
 
 = Adminify - 4.3.5 (11-11-2026) =
 * Fixed: Gravity Forms "New Form" and "Create Form" crashed the browser tab ("Aw, Snap!") in the Adminify UI.
 
 = Adminify - 4.3.4 (07-11-2026) =
-* Fixed: Download Monitor screens rendered blank with Hide Admin Notices on — DLM's notice-clearing left Adminify's wrapper unclosed, swallowing the page.
+* Fixed: Download Monitor screens rendered blank with Hide Admin Notices on. DLM's notice-clearing left Adminify's wrapper unclosed and hid the page.
 
 = Adminify - 4.3.3 (12-10-2026) =
 * Fixed: Elementor screens such as System Info and Form Submissions no longer render partially with page scrolling locked while Hide Admin Notices is on.
-
-= Adminify - 4.3.2 (17-09-2026) =
-* Security: Security Update.
-
-= Adminify - 4.3.1 (20-08-2026) =
-* Improved: WordPress 7.1 compatibility.
-* Improved: The Gutenberg Editor Logo option is now hidden on WordPress 7.1 and newer, where WordPress no longer provides the editor button it replaced. It keeps working on older versions.
-* Improved: The Infinite Scroll for Media Library option is now hidden on WordPress 7.1 and newer, where the Media Library already scrolls infinitely and each user can opt out from their own profile. It keeps working on older versions.
-* Improved: Dark mode in the block editor.
-* Improved: Disabled buttons now look disabled instead of appearing fully active.
-* Improved: Heartbeat intervals longer than 2 minutes are now marked as not recommended, and the post editor is capped at 2 minutes so post locks and autosave keep working.
-* Fixed: Custom Gravatar images now show up on Settings > Discussion and for users who do not have a Gravatar.
-* Fixed: The Light/Dark switcher in the admin bar now looks and works correctly on the Site Editor and Customizer screens.
-* Fixed: With Adminify UI on, publishing a post now updates the browser address bar, and the editor's back button returns to the post list.
-* Fixed: The block editor pre-publish panel no longer leaves a duplicate Publish button showing above it.
-* Fixed: The Control Heartbeat API interval settings now take effect. Picking 15 or 30 seconds previously changed nothing at all.
-* Fixed: Disabling the Heartbeat API no longer stops autosave and the session expiry check from loading, and the post editor setting now applies on WordPress installed in a subdirectory.
-
-= Adminify - 4.3.0 (18-08-2026) =
-* Improved: Performance improved.
-* Improved: Dashboard Widget & Admin Pages Icons Picker improved.
-* Improved: Adminify UI with Admin Bar Editor Secondary menu hidden for logo-out icon show.
-* Fixed: The tabs inside the Admin Page setting boxes now look like proper tabs instead of plain links.
-* Fixed: The code editor box for Custom CSS/JS now has a visible border again.
-* Fixed: Free version after update auto deactivate issue fixed.
-* Fixed: Adminify UI Admin Menu reload with auto collapse issue fixed.
-* Fixed: Footer text overlap content issue fixed.
-
-
-= Adminify - 4.2.26 (12-08-2026) =
-* Fixed: On phones and tablets, the menu items at the bottom of the sidebar were hidden behind the browser bar and could not be reached on sites with a lot of plugins. The menu now scrolls all the way to the last item.
-* Fixed: With the Two Step menu, opening a menu or a sub-item after scrolling down the sidebar hid the panel heading, so there was no way back to the main menu. The heading now always stays at the top of the panel.
-* Improved: On phones and tablets, the sidebar now slides closed by itself after you tap a menu or submenu link, so you land straight on the page you picked.
-
-= Adminify - 4.2.25 (11-08-2026) =
-* Fixed: The "Set featured image" button in the media library popup is now visible on mobile devices when the Adminify UI is enabled.
-* Fixed: Plugin details page not scroll, link, button click issue fixed.
-* Fixed: Search box extra margin top issue fixed.
-* Fixed: Duplicate Publish button in the block editor pre-publish panel on mobile devices.
-
-= Adminify - 4.2.24 (09-08-2026) =
-* Fixed: Playground duplicate sidebar & topbar issue fixed.
-* Improved: Dark mode color improve in gutenberg block editor.
-
-= Adminify - 4.2.23 (04-08-2026) =
-* Fixed: Ctrl+Click (Windows) and Cmd+Click (Mac) on admin links now open them in a new tab as expected - post and product lists, the sidebar menu, the top bar, and search results.
-* Fixed: The ID column for categories and tags now shows up on their list screens when the option is turned on.
-* Fixed: Shield Security plugin submenu active color issue fixed.
-
-= Adminify - 4.2.22 (25-07-2026) =
-* Fixed: The "Last Login" column on the Users page now shows the time in your site's own time zone and date format, instead of a different time.
-* Fixed: The profile picture in the top bar no longer shows a broken image when a user has no picture; a default one is shown instead.
-
-= Adminify - 4.2.21 (15-07-2026) =
-* Fixed: Drag-and-drop ordering for categories and tags now saves and stays in place after you reload the page.
-* Fixed: Reordering media files on the Media list view now saves; your new order is remembered.
-
-= Adminify - 4.2.20 (14-07-2026) =
-* Improved: "Disable Site Health checks" now hides Site Health completely - the Tools > Site Health page, the dashboard widget, and the weekly background check are all turned off, so your clients never see it.
-
-= Adminify - 4.2.19 (11-07-2026) =
-* Fixed: Uploading files from Media > Add New failed; uploads now finish normally.
-* Fixed: "Preview" and "View" on the posts list opened the site inside the admin area; they now open the site itself, like the default WordPress admin.
-* Fixed: The Elementor page in the admin had an extra gap above its header; the header now sits at the top where it belongs.
-* Updated: Freemius SDK to 2.13.4.
-
-= Adminify - 4.2.18 (09-07-2026) =
-* Fixed: Clicking "Edit with Elementor" in the block editor did nothing and kept you on the same page; it now takes you to the Elementor editor.
-* Fixed: The Setup Wizard now opens when you click it in the menu, and no longer shows a warning message on the page.
-* Fixed: The option that hides the "PHP update required" notice now actually hides it.
 
 [View Full Changelog](https://wpadminify.com/changelogs?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify)
 
 == Upgrade Notice ==
 
-= 4.2.0 =
-Adminify Update with major changes with Database Migrations, Please backup first
+= 5.0.0 =
+Major update: settings move to a new format. Back up your site (database and files) before you update. Update Adminify and Adminify Pro to 5.0 together.
 
 == Source Code ==
 
@@ -283,11 +324,9 @@ The full unminified source code is publicly available at: **https://github.com/l
 
 == External services ==
 
-Adminify relies on the following third-party / external services. Each entry describes what the service is, what data is sent, when it happens, and links to the provider's terms and privacy policy.
+Adminify uses the third-party services below. Except Pixar Labs and Freemius, Adminify uses each service only after an administrator enables the named module and adds their own account or key. Requests come from your server unless this section states otherwise.
 
-**Optional usage diagnostics (Pixar Labs)**
-This is OFF by default. Only if a site administrator explicitly opts in by clicking "Allow" on the "What we collect" admin notice does Adminify send the administrator email address and basic, non-sensitive site information (for example WordPress version, active plugins and site name) to help us understand how the plugin is used and improve it. Nothing is sent unless you opt in.
+= Plugin account =
 
-* Data sent: administrator email and basic site information — only after you click "Allow".
-* Triggered: only on the explicit "Allow" opt-in; never automatically.
-* [Pixar Labs Terms](https://pixarlabs.com/terms-of-use) | [Pixar Labs Privacy Policy](https://pixarlabs.com/privacy-policy)
+* **Pixar Labs** (pixarlabs.com, the plugin developer): never automatic. "Allow" on the "What we collect" notice sends this data: admin name and email, site name, URL, and language. It also sends WordPress settings, theme, plugins with versions, server details, and user counts per role. The subscribe notice sends the name and email typed in the form (or the admin's values if left empty) and the site URL. The deactivation survey sends the chosen reason and the site URL. [Terms](https://pixarlabs.com/terms-of-use), [Privacy](https://pixarlabs.com/privacy-policy)
+* **Freemius** (opt-in, licensing, checkout): only if you opt in. If you opt in, it sends your name, email, site URL, WordPress and PHP versions, plugin and theme list, and activation, deactivation, and uninstall events. Upgrade buttons load checkout.freemius.com with your email pre-filled. [Terms](https://freemius.com/terms/), [Privacy](https://freemius.com/privacy/)

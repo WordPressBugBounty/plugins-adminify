@@ -1,0 +1,8 @@
+{
+  "slug": "email-protection",
+  "name": "Email Address Protection",
+  "description": "Writes every email address in posts, comments and widgets as character codes, so visitors see and click it as usual but spam bots reading the page find none.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\EmailProtection\\EmailProtection",
+  "pro": true
+}

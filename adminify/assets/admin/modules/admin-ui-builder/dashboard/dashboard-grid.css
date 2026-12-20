@@ -1,0 +1,66 @@
+@charset "UTF-8";
+/*
+ * The Dashboard grid and Columns, by the room they have rather than the window's width: each is a
+ * container, so a sidebar, a rail or a tablet all give the same result for the same space.
+ * Loaded by Runtime/Dashboard.php; the builder's canvas imports the same file.
+ *
+ * Cells and columns carry their span as data-span; these override the inline span.
+ */
+[data-pxlbsadminify-grid] {
+  container-type: inline-size;
+}
+
+/* Medium (a tablet, a small laptop): two to a row, as WordPress's Dashboard has there. */
+@container (max-width: 1099px) {
+  /* Auto: what neither the widget (data-tablet on its cell) nor Columns (on the grid) set. */
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span]:where(:not([data-tablet])) {
+    grid-column: span 6 !important;
+  }
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span="7"]:where(:not([data-tablet])) {
+    grid-column: 1/-1 !important;
+  }
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span="8"]:where(:not([data-tablet])) {
+    grid-column: 1/-1 !important;
+  }
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span="9"]:where(:not([data-tablet])) {
+    grid-column: 1/-1 !important;
+  }
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span="10"]:where(:not([data-tablet])) {
+    grid-column: 1/-1 !important;
+  }
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span="11"]:where(:not([data-tablet])) {
+    grid-column: 1/-1 !important;
+  }
+  [data-pxlbsadminify-grid]:where(:not([data-tablet])) > [data-span="12"]:where(:not([data-tablet])) {
+    grid-column: 1/-1 !important;
+  }
+  /* Columns with one wide column: its narrow ones would be left half a row, so all stack. */
+  [data-pxlbsadminify-grid]:where([data-pxlbsadminify-grid=columns]:not([data-tablet])):has(> :is([data-span="7"], [data-span="8"], [data-span="9"], [data-span="10"], [data-span="11"])) > [data-span] {
+    grid-column: 1/-1 !important;
+  }
+  /* A widget's own span here (Settings → Tablet). */
+  [data-pxlbsadminify-grid] > [data-tablet="4"] {
+    grid-column: span 4 !important;
+  }
+  [data-pxlbsadminify-grid] > [data-tablet="6"] {
+    grid-column: span 6 !important;
+  }
+  [data-pxlbsadminify-grid] > [data-tablet="12"] {
+    grid-column: 1/-1 !important;
+  }
+  /* Columns' On tablet; Keep columns leaves their own spans. */
+  [data-pxlbsadminify-grid]:where([data-pxlbsadminify-grid=columns][data-tablet=two]) > [data-span] {
+    grid-column: span 6 !important;
+  }
+  [data-pxlbsadminify-grid]:where([data-pxlbsadminify-grid=columns][data-tablet=stack]) > [data-span] {
+    grid-column: 1/-1 !important;
+  }
+}
+/* Narrow (a phone, a narrow column): one to a row, whatever was picked for a tablet.
+   The rules above keep their qualifiers in :where(), so these, later, win. */
+@container (max-width: 639px) {
+  [data-pxlbsadminify-grid] > [data-span] {
+    grid-column: 1/-1 !important;
+    grid-row: auto !important;
+  }
+}

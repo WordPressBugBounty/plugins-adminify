@@ -1,0 +1,8 @@
+{
+  "slug": "content-expiration",
+  "name": "Content Expiration",
+  "description": "Give a post a date it stops being public: it becomes a draft, goes private or is trashed when that time comes, without anyone remembering to do it.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\ContentExpiration\\ContentExpiration",
+  "pro": true
+}

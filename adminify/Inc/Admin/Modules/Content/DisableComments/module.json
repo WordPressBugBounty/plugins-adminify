@@ -1,0 +1,14 @@
+{
+  "slug": "disable-comments",
+  "name": "Disable Comments",
+  "description": "Turn off comments per post type and remove comment menus, links and form fields.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\DisableComments\\DisableComments",
+  "legacy_path": [
+    "disable_comments",
+    "enable_disable_comments"
+  ],
+  "links": {
+    "docs": "/adminify/content/disable-comments"
+  }
+}

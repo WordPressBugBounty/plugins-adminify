@@ -1,0 +1,7 @@
+{
+  "slug": "show-post-url-column",
+  "name": "Show Post Url Column",
+  "description": "Show each post's URL path as a column in the post type lists you pick.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\ShowPostUrlColumn\\ShowPostUrlColumn"
+}

@@ -1,0 +1,103 @@
+@charset "UTF-8";
+/**
+ * Quick Menu — the floating button and the items it fans out.
+ * Items sit under the button and slide to the places quick-menu.js sets.
+ */
+#adminify-quick-menu {
+  --pxlbsadminify-quick-menu-color: var(--pxlbsadminify-primary, #3a3ae9);
+  position: fixed;
+  right: 2rem;
+  bottom: 6rem;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+}
+
+/* Fills the space between the button and its items, so crossing it does not close the menu. */
+#adminify-quick-menu.is-open::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--pxlbsadminify-quick-menu-radius));
+  bottom: calc(-1 * var(--pxlbsadminify-quick-menu-radius));
+  left: calc(-1 * var(--pxlbsadminify-quick-menu-radius));
+  right: 0;
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+}
+
+#adminify-quick-menu .adminify-quick-menu__trigger,
+#adminify-quick-menu .adminify-quick-menu__item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pxlbsadminify-quick-menu-color);
+  color: #fff;
+  -webkit-text-decoration: none;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(9, 9, 11, 0.18);
+}
+
+#adminify-quick-menu .adminify-quick-menu__trigger {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  padding: 0;
+  cursor: pointer;
+}
+
+#adminify-quick-menu .adminify-quick-menu__trigger .dashicons {
+  position: absolute;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#adminify-quick-menu .adminify-quick-menu__trigger .dashicons-no-alt,
+#adminify-quick-menu.is-open .adminify-quick-menu__trigger .dashicons-menu {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+#adminify-quick-menu.is-open .adminify-quick-menu__trigger .dashicons-no-alt {
+  opacity: 1;
+  transform: none;
+}
+
+#adminify-quick-menu .adminify-quick-menu__item {
+  top: 2px;
+  left: 2px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+#adminify-quick-menu.is-open .adminify-quick-menu__item {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#adminify-quick-menu .adminify-quick-menu__item:hover,
+#adminify-quick-menu .adminify-quick-menu__item:focus-visible {
+  filter: brightness(1.12);
+  color: #fff;
+}
+
+#adminify-quick-menu .adminify-quick-menu__item i,
+#adminify-quick-menu .adminify-quick-menu__item img {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #adminify-quick-menu .adminify-quick-menu__item,
+  #adminify-quick-menu .adminify-quick-menu__trigger .dashicons {
+    transition: none;
+  }
+}

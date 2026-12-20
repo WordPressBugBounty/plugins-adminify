@@ -1,0 +1,7 @@
+{
+  "slug": "show-comments-id-column",
+  "name": "Show Comments ID Column",
+  "description": "Display Comment ID and Parent Comment ID directly inside your WordPress Admin Comments table.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\ShowCommentsIdColumn\\ShowCommentsIdColumn"
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "google-analytics",
+  "name": "Google Analytics",
+  "description": "Add the GA4 tag to the site, and see visitors, top pages and sources on the Dashboard.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\GoogleAnalytics\\GoogleAnalytics",
+  "pro": true
+}

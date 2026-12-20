@@ -1,0 +1,15 @@
+{
+  "slug": "header-security",
+  "name": "Header Security",
+  "description": "Send the security headers a browser enforces, frame, referrer, HSTS, CSP, permissions, and drop the ones that give your server away.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\HeaderSecurity\\HeaderSecurity",
+  "related": [
+    "security/hide-wp-version",
+    "security/disable-xml-rpc",
+    "security/disable-rest-api"
+  ],
+  "links": {
+    "docs": "/adminify/security/header-security"
+  }
+}

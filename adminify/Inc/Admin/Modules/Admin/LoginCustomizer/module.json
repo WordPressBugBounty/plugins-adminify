@@ -1,0 +1,9 @@
+{
+  "slug": "login-customizer",
+  "name": "Login Customizer",
+  "description": "Put your logo, colours, backgrounds, layouts and templates on the wp-login screen with Loginfy, installed and opened from here.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\LoginCustomizer\\LoginCustomizer",
+  "position": 4,
+  "related": ["security/login-url", "security/login-captcha", "users_management/login-redirect"]
+}

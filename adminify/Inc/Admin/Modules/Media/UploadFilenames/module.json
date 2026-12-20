@@ -1,0 +1,8 @@
+{
+  "slug": "upload-filenames",
+  "name": "Upload Filenames",
+  "description": "Tidy the name of every file as it is uploaded: lower case, accents folded, spaces and underscores to dashes, odd characters dropped.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Media\\UploadFilenames\\UploadFilenames",
+  "pro": true
+}

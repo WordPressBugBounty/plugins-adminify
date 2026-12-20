@@ -1,0 +1,8 @@
+{
+  "slug": "updates-manager",
+  "name": "Updates Manager",
+  "description": "Decide what updates itself, core, plugins, themes, translations, with exceptions, and freeze the ones that must not move.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Utilities\\UpdatesManager\\UpdatesManager",
+  "pro": true
+}

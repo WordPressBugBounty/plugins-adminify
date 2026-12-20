@@ -1,0 +1,8 @@
+{
+  "slug": "post-statuses",
+  "name": "Custom Post Statuses",
+  "description": "Workflow statuses of your own, In progress, Needs review, offered in the editor, Quick Edit and bulk edit, which core never does.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\PostStatuses\\PostStatuses",
+  "pro": true
+}

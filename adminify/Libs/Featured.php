@@ -18,20 +18,13 @@ if (!class_exists('Featured')) {
 	{
 
 		/**
-		 * Constructor
+		 * Hook the Featured tab, if this is an admin request.
+		 *
+		 * Registered directly rather than on `plugins_loaded`: Admin::init()
+		 * constructs this on `init`, by which point that hook has fired and a
+		 * callback added to it would never run.
 		 */
 		public function __construct()
-		{
-			add_action('plugins_loaded', [$this, 'loaded_plgins']);
-		}
-
-
-		/**
-		 * Plugins Loaded Function
-		 *
-		 * @return void
-		 */
-		public function loaded_plgins()
 		{
 			if (is_admin()) {
 				add_filter('install_plugins_table_api_args_featured', array($this, 'featured_plugins_tab'));
@@ -86,9 +79,10 @@ if (!class_exists('Featured')) {
 				} // foreach
 			}
 
-			$plugin_info = new \stdClass();
-			if (get_transient('pxlbsadminify-plugin-info-' . $plugin_slug == $plugin_info)) {
-				array_unshift($res->plugins, $plugin_info);
+			$cached = get_transient('pxlbsadminify-plugin-info-' . $plugin_slug);
+
+			if (!empty($cached)) {
+				$res->plugins[] = $cached;
 			} else {
 				$plugin_info = plugins_api(
 					'plugin_information',

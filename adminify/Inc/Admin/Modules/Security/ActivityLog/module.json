@@ -1,0 +1,8 @@
+{
+  "slug": "activity-log",
+  "name": "Activity Log",
+  "description": "Keep a record of logins, post edits, plugin changes, user changes and media moves.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Security\\ActivityLog\\ActivityLog",
+  "position": 5
+}

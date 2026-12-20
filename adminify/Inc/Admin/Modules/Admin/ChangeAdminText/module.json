@@ -1,0 +1,8 @@
+{
+  "slug": "change-admin-text",
+  "name": "Change Admin Text",
+  "description": "Replace words WordPress and plugins show in the admin, “Posts” as “Articles”, “Media” as “Files”.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\ChangeAdminText\\ChangeAdminText",
+  "pro": true
+}

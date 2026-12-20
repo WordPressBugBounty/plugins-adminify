@@ -1,0 +1,8 @@
+{
+  "slug": "dashboard-columns",
+  "name": "Dashboard Columns",
+  "description": "Brings back “Number of columns” under the Dashboard's Screen Options, 1 to 4 columns of widgets, picked by each user.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\DashboardColumns\\DashboardColumns",
+  "pro": true
+}

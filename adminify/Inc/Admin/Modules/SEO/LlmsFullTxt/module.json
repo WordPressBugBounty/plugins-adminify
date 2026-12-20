@@ -1,0 +1,9 @@
+{
+  "slug": "llms-full-txt",
+  "name": "LLMs-full.txt",
+  "description": "Serves /llms-full.txt, the writing itself, in one file, for an assistant that will not fetch page by page.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\LlmsFullTxt\\LlmsFullTxt",
+  "pro": true,
+  "related": ["seo/llms-txt"]
+}

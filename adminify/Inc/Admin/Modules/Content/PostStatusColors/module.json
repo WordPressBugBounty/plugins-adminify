@@ -1,0 +1,11 @@
+{
+  "slug": "post-status-colors",
+  "name": "Post Status Background Colors",
+  "description": "Colour post list rows by status, published, draft, pending and more.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Content\\PostStatusColors\\PostStatusColors",
+  "pro": true,
+  "links": {
+    "docs": "/adminify/content/post-status-colors"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "light-dark-mode",
+  "name": "Light/Dark Mode",
+  "description": "Switch wp-admin between light and dark mode, site-wide, per user from the admin bar, or on a schedule.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\LightDarkMode\\LightDarkMode",
+  "links": {
+    "docs": "/adminify/admin/light-dark-mode"
+  }
+}

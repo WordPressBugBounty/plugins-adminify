@@ -1,0 +1,16 @@
+{
+  "slug": "admin-pages",
+  "name": "Admin Pages",
+  "description": "Build your own top-level or submenu admin pages with the block editor or a page builder.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminPages\\AdminPages",
+  "page_url": "edit.php?post_type=adminify_admin_page",
+  "pro": true,
+  "legacy_path": [
+    "admin_pages"
+  ],
+  "links": {
+    "video": "https://www.youtube.com/watch?v=Zyage9QT2D4",
+    "docs": "/adminify/admin/admin-pages"
+  }
+}

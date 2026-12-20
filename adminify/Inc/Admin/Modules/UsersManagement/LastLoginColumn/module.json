@@ -1,0 +1,8 @@
+{
+  "slug": "last-login-column",
+  "name": "Last Login Column",
+  "description": "Show when each user last logged in, as a column on the Users screen.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\UsersManagement\\LastLoginColumn\\LastLoginColumn",
+  "pro": true
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "code-snippets",
+  "name": "Code Snippets",
+  "description": "Add your own CSS and JavaScript to wp-admin and to your site's pages.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Developer\\CodeSnippets\\CodeSnippets",
+  "page": "wp-adminify-code-snippets",
+  "links": {
+    "docs": "/adminify/developer/code-snippets"
+  }
+}

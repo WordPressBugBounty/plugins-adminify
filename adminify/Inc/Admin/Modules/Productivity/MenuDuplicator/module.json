@@ -1,0 +1,11 @@
+{
+  "slug": "menu-duplicator",
+  "name": "Menu Duplicator",
+  "description": "Copy a whole menu, or one menu item, in a click on Appearance › Menus.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Productivity\\MenuDuplicator\\MenuDuplicator",
+  "links": {
+    "video": "https://www.youtube.com/watch?v=PoiFvK61_oI&list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8&index=9",
+    "docs": "/adminify/productivity/menu-duplicator"
+  }
+}

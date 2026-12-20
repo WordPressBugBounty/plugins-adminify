@@ -1,4 +1,11 @@
 <?php
+/**
+ * Registers every admin notice and popup.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications
+ * @since 3.2.0
+ */
+
 namespace PXLBSAdminify\Inc\Classes\Notifications;
 
 use PXLBSAdminify\Inc\Classes\Notifications\Base\Data;
@@ -18,7 +25,7 @@ class Manager extends Data {
 	/**
 	 * Constructor method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function __construct() {
 
@@ -36,9 +43,6 @@ class Manager extends Data {
 
 		// Register What we Collect Notice .
 		$this->register( new What_We_Collect() );
-
-		// Module_Conflicts
-		// $this->register( new Module_Conflicts() );
 
 		// Register Upgrade_Notice Notice for managing all notices .
 		$this->register( new Upgrade_Notice() );

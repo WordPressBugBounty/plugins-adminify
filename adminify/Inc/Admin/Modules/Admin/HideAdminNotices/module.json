@@ -1,0 +1,12 @@
+{
+  "slug": "hide-admin-notices",
+  "name": "Hide Admin Notices",
+  "description": "Collect admin notices into one admin bar panel and remove the Welcome panel, update notices and Site Health.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\HideAdminNotices\\HideAdminNotices",
+  "pro": true,
+  "links": {
+    "video": "https://www.youtube.com/watch?v=49Cd3dYzYHs",
+    "docs": "/adminify/admin/hide-admin-notices"
+  }
+}

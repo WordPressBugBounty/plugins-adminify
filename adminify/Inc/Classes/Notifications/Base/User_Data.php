@@ -1,6 +1,15 @@
 <?php
+/**
+ * Site, server and plugin details for opt-in data sharing.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications\Base
+ * @since 3.2.0
+ */
+
 namespace PXLBSAdminify\Inc\Classes\Notifications\Base;
-use PXLBSAdminify\Inc\Classes\Helper;
+
+use PXLBSAdminify\Inc\Helpers\Utils;
+use PXLBSAdminify\Inc\Helpers\NavigationHelper;
 
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +21,7 @@ trait User_Data {
 	/**
 	 * Get plugins list
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function get_plugins_list() {
 		if ( ! function_exists( 'get_plugins' ) ) {
@@ -58,7 +67,7 @@ trait User_Data {
 	/**
 	 * Get Server Info
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function get_server_info() {
 		global $wpdb;
@@ -88,7 +97,7 @@ trait User_Data {
 	/**
 	 * Get WP Info
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function get_wp_info() {
 		$wp_data = array();
@@ -111,31 +120,9 @@ trait User_Data {
 	}
 
 	/**
-	 * Get User Counts
-	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
-	 */
-	public function get_user_counts() {
-		$user_count          = array();
-		$user_count_data     = count_users();
-		$user_count['total'] = $user_count_data['total_users'];
-
-		// Get user count based on user role .
-		foreach ( $user_count_data['avail_roles'] as $role => $count ) {
-			if ( ! $count ) {
-				continue;
-			}
-
-			$user_count[ $role ] = $count;
-		}
-
-		return $user_count;
-	}
-
-	/**
 	 * Get Site Name
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function get_site_name() {
 		$site_name = get_bloginfo( 'name' );
@@ -156,7 +143,7 @@ trait User_Data {
 	 * Check if Local Server
 	 *
 	 * @return boolean
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function is_local_server() {
 		$host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : 'localhost';
@@ -177,34 +164,39 @@ trait User_Data {
 	/**
 	 * Get Collection Data
 	 *
+	 * @param bool $profile Add the site profile (plugins, server, WP info); only the "What we collect" opt-in may.
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
-	public function get_collect_data( $user_id, $arr = [] ){
-
-		$all_plugins               = $this->get_plugins_list();
-		$active_deactivate_plugins = $all_plugins['active_plugins'] . $all_plugins['deactivated_plugins'];
+	public function get_collect_data( $user_id, $arr = array(), $profile = true ) {
 
 		$data = array(
-			'server'                  => $this->get_server_info(),
-			'wp'                      => $this->get_wp_info(),
-			'site_language'           => \get_bloginfo( 'language' ),
-			'active_inactive_plugins' => $active_deactivate_plugins,
-			'site_name'               => $this->get_site_name(),
-			'site_source'             => 'https://wpadminify.com',
-			'is_local'                => $this->is_local_server(),
-			'ip_address'              => '',
-			'site_url'                => \get_site_url(),               // custom field end / need to be create this in .
-			'is_active_product'       => 1,
-			'list_id'                 => [3, 23],
-			'tag_id'                  => [103, 40, 45],
-			'installed_product_slug'  => PXLBSADMINIFY_SLUG,
+			'site_source'            => NavigationHelper::HOME_URL,
+			'site_url'               => \get_site_url(),               // custom field end / need to be create this in .
+			'is_active_product'      => 1,
+			'list_id'                => array( 3, 23 ),
+			'tag_id'                 => array( 103, 40, 45 ),
+			'installed_product_slug' => PXLBSADMINIFY_SLUG,
 		);
 
-		$payload_data =  array_merge( $arr, $data );
-		$endpoint_url = Helper::crm_endpoint();
+		if ( $profile ) {
+			$all_plugins = $this->get_plugins_list();
+
+			$data += array(
+				'server'                  => $this->get_server_info(),
+				'wp'                      => $this->get_wp_info(),
+				'site_language'           => \get_bloginfo( 'language' ),
+				'active_inactive_plugins' => $all_plugins['active_plugins'] . $all_plugins['deactivated_plugins'],
+				'site_name'               => $this->get_site_name(),
+				'is_local'                => $this->is_local_server(),
+				'ip_address'              => '',
+			);
+		}
+
+		$payload_data = array_merge( $arr, $data );
+		$endpoint_url = Utils::crm_endpoint();
 		if ( 'local' === wp_get_environment_type() ) {
-			$response     = wp_remote_post(
+			$response = wp_remote_post(
 				$endpoint_url,
 				array(
 					'body'      => json_encode( $payload_data ),
@@ -214,11 +206,11 @@ trait User_Data {
 			);
 		} else {
 			// 'production' === wp_get_environment_type() .
-			$response     = wp_safe_remote_post(
+			$response = wp_safe_remote_post(
 				$endpoint_url,
 				array(
-					'body'      => json_encode( $payload_data ),
-					'timeout'   => 100,
+					'body'    => json_encode( $payload_data ),
+					'timeout' => 100,
 				)
 			);
 		}

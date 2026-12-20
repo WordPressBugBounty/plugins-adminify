@@ -1,0 +1,1 @@
+import{A as e,k as t}from"./vendor-misc-DTBD22JH.js";var n=t({extend:{theme:{radius:[`card`,`box`,`ctl`,`chip`,`tag`]}}});function r(...t){return n(e(t))}export{r as t};

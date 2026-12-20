@@ -1,0 +1,10 @@
+{
+  "slug": "quick-menu",
+  "name": "Quick Menu",
+  "description": "A floating round button in wp-admin that fans out your own shortcuts.",
+  "version": "1.0.0",
+  "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Productivity\\QuickMenu\\QuickMenu",
+  "links": {
+    "docs": "/adminify/productivity/quick-menu"
+  }
+}
