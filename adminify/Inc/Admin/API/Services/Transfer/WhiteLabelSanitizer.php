@@ -8,8 +8,6 @@
 
 namespace PXLBSAdminify\Inc\Admin\API\Services\Transfer;
 
-use PXLBSAdminify\Inc\Admin\Features\WhiteLabel\Elementor;
-
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -32,15 +30,6 @@ class WhiteLabelSanitizer {
 		),
 	);
 
-	const ELEMENTOR = array(
-		'bool'   => array( 'hide_logo', 'hide_post_state', 'hide_upgrade_nags', 'hide_pro_widgets' ),
-		'text'   => array( 'post_state_text', 'edit_text' ),
-		'color'  => array( 'editor_primary', 'editor_secondary' ),
-		'images' => array( 'loading_logo' ),
-		// The editor's own items; the keys are Elementor::ITEMS.
-		'lists'  => array( 'hide_nav' => array() ),
-	);
-
 	const ADMINIFY = array(
 		'bool'   => array( 'hide_meta_links' ),
 		'text'   => array( 'plugin_name', 'menu_label', 'author_name' ),
@@ -57,16 +46,20 @@ class WhiteLabelSanitizer {
 	public static function clean( array $white_label ) {
 		$clean = array();
 
-		// The editor's items are named by Elementor::ITEMS, so the list is
-		// taken from there rather than written out a second time.
-		$elementor                      = self::ELEMENTOR;
-		$elementor['lists']['hide_nav'] = array_keys( Elementor::ITEMS );
+		/**
+		 * The white label groups a save keeps, group => field map. Pro adds `elementor`.
+		 *
+		 * @param array $groups Group => field map.
+		 */
+		$groups = (array) apply_filters(
+			'pxlbsadminify_white_label_fields',
+			array(
+				'wordpress' => self::WORDPRESS,
+				'adminify'  => self::ADMINIFY,
+			)
+		);
 
-		foreach ( array(
-			'wordpress' => self::WORDPRESS,
-			'elementor' => $elementor,
-			'adminify'  => self::ADMINIFY,
-		) as $group => $fields ) {
+		foreach ( $groups as $group => $fields ) {
 			if ( isset( $white_label[ $group ] ) && is_array( $white_label[ $group ] ) ) {
 				$clean[ $group ] = self::group( $white_label[ $group ], $fields );
 			}

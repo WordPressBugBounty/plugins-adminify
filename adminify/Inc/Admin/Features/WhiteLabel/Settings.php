@@ -56,13 +56,18 @@ final class Settings {
 	}
 
 	/**
-	 * A field of the Elementor group (free, like the WordPress group).
+	 * A field of the Elementor group.
+	 * Agency plan only: other sites get the default whatever is stored.
 	 *
 	 * @param string $key     Field name, e.g. 'hide_logo'.
-	 * @param mixed  $default Returned when unset.
+	 * @param mixed  $default Returned when not on the agency plan, or unset.
 	 * @return mixed
 	 */
 	public static function elementor( string $key, $default = null ) {
+		if ( ! self::is_agency() ) {
+			return $default;
+		}
+
 		$group = self::settings()['elementor'] ?? array();
 
 		return isset( $group[ $key ] ) ? $group[ $key ] : $default;

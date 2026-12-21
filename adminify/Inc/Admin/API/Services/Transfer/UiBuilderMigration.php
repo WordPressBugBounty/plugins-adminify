@@ -143,10 +143,11 @@ final class UiBuilderMigration {
 	 * @return string
 	 */
 	private static function first_layout( array $settings ): string {
-		if ( ! isset( $settings['layout'] ) && AdminUiBuilder::UI_ADMINIFY === ( $settings['ui'] ?? '' ) ) {
+		// Nothing stored (a fresh install) is today's Classic too; only a stored `classic` is the retired one.
+		if ( ! isset( $settings['layout'] ) ) {
 			return 'classic';
 		}
-		return self::old_layout( (string) ( $settings['layout'] ?? 'classic' ) );
+		return self::old_layout( (string) $settings['layout'] );
 	}
 
 	/**

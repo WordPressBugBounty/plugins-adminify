@@ -37,23 +37,6 @@ final class WhiteLabel {
 	private function __construct() {
 		// Read only on admin_bar_init, so pages without the bar never load the panel option.
 		add_action( 'admin_bar_init', array( $this, 'boot_admin_bar' ) );
-
-		// Elementor registers on `plugins_loaded`, so this waits for `init`
-		// rather than asking before it can answer.
-		add_action( 'init', array( $this, 'boot_elementor' ), 20 );
-	}
-
-	/**
-	 * Elementor's changes, when it is installed.
-	 *
-	 * @return void
-	 */
-	public function boot_elementor() {
-		if ( ! did_action( 'elementor/loaded' ) ) {
-			return;
-		}
-
-		new Elementor();
 	}
 
 	/**

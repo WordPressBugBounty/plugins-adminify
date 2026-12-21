@@ -29,9 +29,6 @@ class Manager extends Data {
 	 */
 	public function __construct() {
 
-		// Register Latest_Updates Notice.
-		$this->register( new Latest_Updates() );
-
 		// Register Ask_For_Rating Notice.
 		$this->register( new Ask_For_Rating() );
 

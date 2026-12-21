@@ -1,0 +1,1 @@
+import{t as e}from"./addons-B2HW2c63.js";import{t}from"./client-nEc__0DB.js";var{useAddons:n,useAddonAction:r,useInstallAddons:i,useCheckAddonUpdates:a}=e(t);export{n,a as r,r as t};

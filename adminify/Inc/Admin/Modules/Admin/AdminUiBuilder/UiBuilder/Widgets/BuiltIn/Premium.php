@@ -56,22 +56,10 @@ final class Premium {
 			'adminify/analytics',
 			array(
 				'title'       => __( 'Analytics', 'adminify' ),
-				'description' => __( 'Visits over a chosen range.', 'adminify' ),
+				'description' => __( 'Visitors per day from Google Analytics, over its chosen period.', 'adminify' ),
 				'category'    => 'google-analytics',
 				'icon'        => 'line-chart',
 				'pro'         => true,
-				'fields'      => array(
-					'range' => array(
-						'type'    => 'select',
-						'label'   => __( 'Range', 'adminify' ),
-						'default' => '30',
-						'options' => array(
-							'7'  => __( 'Last 7 days', 'adminify' ),
-							'30' => __( 'Last 30 days', 'adminify' ),
-							'90' => __( 'Last 90 days', 'adminify' ),
-						),
-					),
-				),
 				'render'      => BuiltIn::pro( 'adminify/analytics' ),
 			)
 		);

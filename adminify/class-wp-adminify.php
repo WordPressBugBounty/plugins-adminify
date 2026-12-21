@@ -235,9 +235,8 @@ if ( ! class_exists( 'WP_Adminify' ) ) {
 				update_option( 'pxlbsadminify_activation_time', strtotime( 'now' ) );
 			}
 
-			if ( 'dismissed' === get_option( 'pxlbsadminify_plugin_update_info_notice', true ) ) {
-				update_option( 'pxlbsadminify_plugin_update_info_notice', '' );
-			}
+			// The removed "latest updates" notice's dismissal.
+			delete_option( 'pxlbsadminify_plugin_update_info_notice' );
 
 			if ( is_null( $current_adminify_version ) ) {
 				update_option( 'pxlbsadminify_version', self::VERSION );

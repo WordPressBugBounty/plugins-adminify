@@ -1,4 +1,10 @@
 == Changelog ==
+= Adminify - 5.0.1 (21-12-2026) =
+* Fixed: Playground adminify UI issue fixed
+* Changed: Elementor white label is now part of the Agency plan. On other plans, saved Elementor settings are kept but no longer applied.
+* Improved: UI Builder's Analytics widget now shows Google Analytics users per day as a bar chart instead of a placeholder.
+* New: Each Google Analytics widget has its own period dropdown; the Period widget still sets them all.
+
 = Adminify - 5.0.0 (20-12-2026) =
 * Release notes: every change in Adminify v5 is listed in the [Adminify v5 release notes](https://wpadminify.com/adminify-v5-release-notes?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify).
 * Major Release: Complete architectural rebuild into 90+ lightweight, on-demand modules.

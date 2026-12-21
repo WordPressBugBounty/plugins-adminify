@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use PXLBSAdminify\Inc\Admin\API\Services\Transfer\CollectionSanitizer;
 use PXLBSAdminify\Inc\Admin\API\Services\Transfer\WhiteLabelSanitizer;
+use PXLBSAdminify\Inc\Admin\Settings\SettingsStore;
 use WP_Error;
 
 /**
@@ -66,7 +67,9 @@ class InputValidator {
 
 			switch ( $key ) {
 				case 'panel_white_label':
-					$clean[ $key ] = WhiteLabelSanitizer::clean( $value );
+					// A group this site may not save (Elementor without Pro) keeps what is stored.
+					$stored        = SettingsStore::instance()->panel()[ $key ] ?? array();
+					$clean[ $key ] = WhiteLabelSanitizer::clean( $value ) + array_intersect_key( (array) $stored, array_flip( array( 'elementor' ) ) );
 					break;
 
 				case 'panel_collections':

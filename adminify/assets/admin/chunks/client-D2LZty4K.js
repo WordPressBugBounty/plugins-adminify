@@ -1,1 +1,0 @@
-import{n as e,r as t}from"./client-DBiBZV8W.js";function n(){return t(`PXLBSAdminifySettings`,{})}var r=e(n);export{n,r as t};
