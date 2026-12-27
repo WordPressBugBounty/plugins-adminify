@@ -4,5 +4,8 @@
   "description": "Add the GA4 tag to the site, and see visitors, top pages and sources on the Dashboard.",
   "version": "1.0.0",
   "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\SEO\\GoogleAnalytics\\GoogleAnalytics",
-  "pro": true
+  "pro": true,
+  "links": {
+    "video": "https://www.youtube.com/watch?v=dMnJ4ZifZ4k"
+  }
 }

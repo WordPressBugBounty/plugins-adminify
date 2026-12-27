@@ -6,6 +6,7 @@
   "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\CustomDashboardWidgets\\CustomDashboardWidgets",
   "page": "wp-adminify-custom-dashboard-widgets",
   "links": {
+    "video": "https://www.youtube.com/watch?v=-j5IXYhvjGc",
     "docs": "/adminify/admin/custom-dashboard-widgets"
   }
 }

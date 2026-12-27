@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\LightDarkMode\\LightDarkMode",
   "links": {
+    "video": "https://www.youtube.com/watch?v=ZQ5KPkGii7U",
     "docs": "/adminify/admin/light-dark-mode"
   }
 }

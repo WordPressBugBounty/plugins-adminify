@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "class": "PXLBSAdminify\\Inc\\Admin\\Modules\\Admin\\AdminMenuEditor\\AdminMenuEditor",
   "links": {
+    "video": "https://www.youtube.com/watch?v=D82vnkivdFQ",
     "docs": "/adminify/admin/admin-menu-editor"
   },
   "position": 2

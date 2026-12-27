@@ -257,6 +257,7 @@ trait ThirdPartyCompat {
 	/**
 	 * Always. The Command Palette's search box is a plain text input, so the
 	 * preset's field focus ring (styles/theme/_controls.scss) lands on it.
+	 * Freemius's opt-in screen keeps its white text on its grey licence bar.
 	 *
 	 * @return string
 	 */
@@ -268,6 +269,10 @@ trait ThirdPartyCompat {
 				border: 0 !important;
 				outline: 0 !important;
 				box-shadow: none !important;
+			}
+			#fs_connect .fs-freemium-licensing p,
+			#fs_connect .fs-freemium-licensing a {
+				color: #fff !important;
 			}
 		';
 	}

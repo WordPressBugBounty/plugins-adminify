@@ -1,4 +1,9 @@
 == Changelog ==
+= Adminify - 5.0.2 (27-12-2026) =
+* Improved: Setup wizard shows the new Adminify UI on the Choose UI and Add Logo steps.
+* Changed: Setup wizard is shorter: the Recommended step is removed, and "Install Addons Plugins" is now "Addons".
+* Fixed: "Activate License" text was hard to read on the opt-in screen with the Adminify UI on.
+
 = Adminify - 5.0.1 (21-12-2026) =
 * Fixed: Playground adminify UI issue fixed
 * Changed: Elementor white label is now part of the Agency plan. On other plans, saved Elementor settings are kept but no longer applied.
