@@ -60,7 +60,7 @@ final class MCP
 		add_action('init', [$this, 'register_oauth_rewrites']);
 		add_filter('query_vars', [$this, 'register_oauth_query_var']);
 		add_action('parse_request', [$this, 'handle_oauth_request']);
-		add_filter('option_rewrite_rules', [OAuthServer::class, 'strip_get_only_rules']);
+		add_filter('option_rewrite_rules', [OAuthServer::class, 'strip_unclaimed_rules']);
 
 		// The MCP transport + the admin control plane for the settings panes.
 		add_action('rest_api_init', [$this, 'register_routes']);

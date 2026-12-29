@@ -3,7 +3,7 @@ Contributors: pixarlabs, litonice13
 Tags: admin theme, white label, admin menu editor, ai, tools
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 5.0.2
+Stable tag: 5.0.3
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -284,6 +284,9 @@ Please report security bugs found in the source code of this plugin through the 
 8. Dark mode applied to the WordPress dashboard & admin menu search.
 
 == Changelog ==
+= Adminify - 5.0.3 (29-12-2026) =
+* Fixed: Registration forms on a /register page failed with "Adminify MCP is currently disabled."
+
 = Adminify - 5.0.2 (27-12-2026) =
 * Improved: Setup wizard shows the new Adminify UI on the Choose UI and Add Logo steps.
 * Changed: Setup wizard is shorter: the Recommended step is removed, and "Install Addons Plugins" is now "Addons".

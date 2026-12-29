@@ -10,6 +10,7 @@
 namespace PXLBSAdminify\Inc\Admin\Features\MCP\OAuth;
 
 use PXLBSAdminify\Inc\Admin\Features\MCP\MCP;
+use PXLBSAdminify\Inc\Admin\Features\MCP\Settings;
 use PXLBSAdminify\Inc\Admin\Features\MCP\LogStore;
 
 // No, Direct access Sir !!!
@@ -417,38 +418,50 @@ class Server
 		return 'https' === strtolower($parts['scheme']);
 	}
 
-	// GET/HEAD rule stripping for POST-only endpoints
+	// Leaving the site its own /register, /token and /authorize
 
 	/**
-	 * On GET/HEAD, drop the /register and /token rewrite rules so real pages at those slugs render.
+	 * Drop the OAuth rewrite rules this request is not for, so the site's own pages at those slugs work.
 	 * Hooks option_rewrite_rules, never rewrite_rules_array, which would persist the removal.
 	 *
 	 * @param mixed $rules
 	 * @return mixed
 	 */
-	public static function strip_get_only_rules($rules)
+	public static function strip_unclaimed_rules($rules)
 	{
 		if (!is_array($rules)) {
 			return $rules;
 		}
-		$method = isset($_SERVER['REQUEST_METHOD'])
-			? strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])))
-			: 'GET';
-		if ('GET' !== $method && 'HEAD' !== $method) {
-			return $rules;
-		}
-		$paths = MCP::oauth_rewrite_paths();
-		foreach (['register', 'token'] as $action) {
-			$slug = isset($paths[$action]) ? ltrim(trim((string) $paths[$action]), '/') : '';
-			if ('' === $slug) {
-				continue;
-			}
-			$rule_key = $slug . '/?$';
-			if (isset($rules[$rule_key]) && false !== strpos((string) $rules[$rule_key], MCP::OAUTH_QUERY_VAR . '=' . $action)) {
+		foreach (MCP::oauth_rewrite_paths() as $action => $slug) {
+			$rule_key = ltrim(trim((string) $slug), '/') . '/?$';
+			if (isset($rules[$rule_key]) && false !== strpos((string) $rules[$rule_key], MCP::OAUTH_QUERY_VAR . '=' . $action) && !self::claims_request($action)) {
 				unset($rules[$rule_key]);
 			}
 		}
 		return $rules;
+	}
+
+	/** Whether this request can be an MCP client calling the given endpoint. */
+	private static function claims_request(string $action): bool
+	{
+		if (!Settings::is_enabled()) {
+			return false;
+		}
+		if ('authorize' === $action) {
+			return true;
+		}
+		$method = isset($_SERVER['REQUEST_METHOD'])
+			? strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])))
+			: 'GET';
+		if ('GET' === $method || 'HEAD' === $method) {
+			return false;
+		}
+		// Clients register with JSON; a form post is the site's own signup form.
+		if ('register' === $action && 'POST' === $method) {
+			$type = isset($_SERVER['CONTENT_TYPE']) ? sanitize_text_field(wp_unslash($_SERVER['CONTENT_TYPE'])) : '';
+			return wp_is_json_media_type($type);
+		}
+		return true;
 	}
 
 	// Helpers

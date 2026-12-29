@@ -32,7 +32,7 @@ class NavigationHelper {
 	const DOCS_ROOT			= self::HOME_URL . '/docs';
 	const DOCS_URL      = self::DOCS_ROOT . '/adminify/getting-started/install-and-activate';
 	const CHANGELOG_URL = self::HOME_URL . '/changelogs';
-	const TUTORIALS_URL = 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8';
+	const TUTORIALS_URL = 'https://www.youtube.com/playlist?list=PLChZOZGIeJdM';
 	const PRIVACY_URL   = self::HOME_URL . '/privacy-policy';
 
 	/** Where the "Rate Now" notice sends the user. */

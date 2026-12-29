@@ -1,4 +1,7 @@
 == Changelog ==
+= Adminify - 5.0.3 (29-12-2026) =
+* Fixed: Registration forms on a /register page failed with "Adminify MCP is currently disabled."
+
 = Adminify - 5.0.2 (27-12-2026) =
 * Improved: Setup wizard shows the new Adminify UI on the Choose UI and Add Logo steps.
 * Changed: Setup wizard is shorter: the Recommended step is removed, and "Install Addons Plugins" is now "Addons".
